@@ -53,10 +53,29 @@ test("earlier repost additions remain present while newer Library imports lead R
   ];
   expect(latestIds.every(id => resources.some(resource => resource.id === id && resource.addedAt))).toBe(true);
   const dates = new Map(resources.map(resource => [resource.id, libraryAddedTimestamp(resource) ?? 0]));
-  const newest = [...resources].sort((a, b) => compareRecentlyAdded(a, b, dates)).slice(0, 135);
-  expect(newest).toHaveLength(135);
-  expect(newest.every(resource => resource.id.startsWith("linkedin-saved-"))).toBe(true);
+  const novemberXIds = [
+    "llm-architecture-scaling-laws__looped-transformers-thinking-twice",
+    "llm-architecture-scaling-laws__interpreting-inkling-2-small",
+    "llm-architecture-scaling-laws__marin-535b-architecture-decisions",
+    "llm-architecture-scaling-laws__perplexity-and-intelligence",
+    "reinforcement-learning__mixed-precision-mixed-accelerator-samplers",
+    "reinforcement-learning__what-does-score-centering-optimize",
+    "reinforcement-learning__deadly-triad-off-policy-policy-gradient",
+    "reinforcement-learning__agentic-judge-credit-assignment",
+    "efficient-inference-serving__speculative-encoding-many-to-many-cache-translation",
+    "efficient-inference-serving__building-inference-server-streaming",
+    "synthetic-data-evaluation__pretraining-index",
+    "synthetic-data-evaluation__marin-mochi-pretraining-checkpoints",
+  ];
+  const sorted = [...resources].sort((a, b) => compareRecentlyAdded(a, b, dates));
+  const newest = sorted.slice(0, novemberXIds.length);
+  expect(new Set(newest.map(resource => resource.id))).toEqual(new Set(novemberXIds));
+  const linkedinBatch = sorted.slice(novemberXIds.length, novemberXIds.length + 135);
+  expect(linkedinBatch).toHaveLength(135);
+  expect(linkedinBatch.every(resource => resource.id.startsWith("linkedin-saved-"))).toBe(true);
   expect(Math.min(...newest.map(resource => dates.get(resource.id)!)))
+    .toBeGreaterThan(Math.max(...linkedinBatch.map(resource => dates.get(resource.id)!)));
+  expect(Math.min(...linkedinBatch.map(resource => dates.get(resource.id)!)))
     .toBeGreaterThan(Math.max(...latestIds.map(id => dates.get(id)!)));
 });
 
