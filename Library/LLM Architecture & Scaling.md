@@ -249,3 +249,25 @@ Model architecture, attention mechanisms, scaling laws, and end-to-end pre-train
 - **[I've asked GPT-6-Astra to read the DeepSeek v4.1 Flash paper and compare it to the original Transformer architecture in 3D - you can zoom in an inspec](https://transformer-architecture.petergostev.chatgpt.site/)** · `Blog` · Peter Gostev / LinkedIn · *2026-09-11* · ⚠️unverified
   Saved by the owner from a LinkedIn post by Peter Gostev. The post exposed 2 source links; the first is used above; the LinkedIn permalink is retained in provenance.
   *Key concepts:* LLM architecture, LinkedIn saved post
+
+### X review · November 2026
+
+<!-- resource-id: llm-architecture-scaling-laws__looped-transformers-thinking-twice -->
+- **[Looped Transformers: Thinking twice with the same weights](https://dlouapre-looped-transformers.hf.space/)** · `Blog` · David Louapre · *2026-11-25* · ⭐
+  Explains how Inkling 2 Mini and GLM-5.4 reuse a middle block to trade extra inference compute for fewer stored weights. Small controlled experiments show that more passes extend multi-step reasoning but do not add memorized knowledge; gating prevents repeated passes from blowing up the hidden state, and gains flatten beyond the loop depths seen in training.
+  *Key concepts:* Looped transformers, Weight sharing, Test-time compute, Latent reasoning, Adaptive computation
+
+<!-- resource-id: llm-architecture-scaling-laws__interpreting-inkling-2-small -->
+- **[Interpreting Inkling 2 Small](https://sunt-ing.github.io/en/p/inkling-2-small/)** · `Blog` · Ting Sun · *2026-11-24*
+  A detailed independent synthesis of Inkling 2 Small's 594B-total/17B-active MoE, attention and cross-depth mixing, end-to-end FP4 recipe, DSpark decoding head, mixed RL, StableReinforce, safety interventions, and post-training customizability. It is especially useful for connecting scattered model-card and team disclosures, while its architecture interpretations and benchmark comparisons remain the author's analysis.
+  *Key concepts:* Inkling 2 Small, Mixture of experts, FP4 training, StableReinforce, Model customizability
+
+<!-- resource-id: llm-architecture-scaling-laws__marin-535b-architecture-decisions -->
+- **[Architecture Decisions for Marin 535B-A23B](https://openathena.ai/blog/marin-535b-architecture/)** · `Blog` · Larry Dial / Open Athena · *2026-11-09* · ⭐
+  An unusually transparent account of choosing and de-risking a 535B-total/23B-active MoE for an 18T-token run on 768 GB200s. The article ties each component—LatentMoE, expert parallelism, gated norm, XSA, QK scaling, local/global attention, Hyperball optimizers, and linear LR decay—to measured MFU, stability, inference, deadline, and token-dropping trade-offs rather than presenting the final recipe as universally optimal.
+  *Key concepts:* Large-scale pretraining, LatentMoE, Expert parallelism, Hyperball optimizer, Training stability
+
+<!-- resource-id: llm-architecture-scaling-laws__perplexity-and-intelligence -->
+- **[Perplexity and Intelligence](https://openai.com/index/perplexity-and-intelligence/)** · `Blog` · Jakub Pachocki / OpenAI · *2026-11-22*
+  Argues that held-out pretraining cross-entropy remains a durable measure of the latent capability substrate beneath prompting and post-training, and proposes cross-lab perplexity transparency as one input to shared safety pacing limits. The post also states the metric's major weaknesses: incompatible datasets and mixtures, no direct mapping to valued tasks, omission of post-training gains, and an unknown entropy floor.
+  *Key concepts:* Perplexity, Cross-entropy loss, Pretraining progress, Emergent capabilities, AI safety pacing

@@ -603,3 +603,15 @@ Inference engines, speculative decoding, KV-cache management, quantization, and 
 - **[We made DeepSeek V4 Flash 3× faster on the same hardware It’s now available in the RunInfra (YC F26) Catalog No retraining.](https://www.linkedin.com/feed/update/urn:li:activity:7489751313518333953/)** · `Blog` · Osama Jaber / LinkedIn · *2026-08-02* · ⚠️unverified
   Saved by the owner from a LinkedIn post by Osama Jaber. No external source URL was exposed in the expanded card, so the post permalink is retained as the resource URL.
   *Key concepts:* Inference and serving, LinkedIn saved post
+
+### X review · November 2026
+
+<!-- resource-id: efficient-inference-serving__speculative-encoding-many-to-many-cache-translation -->
+- **[Speculative Encoding: Many-to-Many Cache Translation](https://labs.baseten.co/articles/speculative-encoding-many-to-many-cache-translation)** · `Blog` · Ben Geist, Thomas Villeneuve / Base Labs & Ramp Labs · *2026-11-25* · ⭐
+  Introduces one shared 2.35B encoder–decoder that translates hidden states among seven models from four families, covering all 42 directions without training one translator per pair. The reported experiments retain 96.9% of native target accuracy up to 8K tokens; at longer contexts translation reduces time-to-first-token, and a query-conditioned cache compressor can shrink the transferred cache by up to 128×, with results tied to the paper's tasks and hardware.
+  *Key concepts:* KV-cache translation, Cross-model communication, Prefill reuse, Cache compression, Multi-agent systems
+
+<!-- resource-id: efficient-inference-serving__building-inference-server-streaming -->
+- **[Building an inference server from scratch, Part #2: streaming](https://adityabharadwaj198.github.io/blog/2026/11/14/building-an-inference-server-from-scratch-2.html)** · `Blog` · Aditya Bharadwaj · *2026-11-14*
+  Adds server-sent-event token streaming to a small Qwen3-4B server and carefully separates perceived latency from total generation time: first text arrives in about 0.24 seconds in the author's Mac setup, but throughput is unchanged. The article also fixes a multi-byte Unicode streaming bug, measures the negligible cost of re-decoding the completion, and shows why unbatched concurrent requests divide rather than increase aggregate throughput.
+  *Key concepts:* Token streaming, Time to first token, Server-sent events, Unicode tokenization, Continuous batching

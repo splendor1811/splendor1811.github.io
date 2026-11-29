@@ -173,3 +173,15 @@ Training data generation, expert data curation, verifiers, judges, and evaluatio
 - **[NeMo Gym](https://github.com/NVIDIA-NeMo/Gym)** · `Repo` · NVIDIA / NeMo Gym contributors · *—*
   Organizes agent evaluation and training around tasks, harnesses, verifiers, and per-task state. Provides environment and server interfaces intended to reuse the same interactions across evaluation and RL, with adapters for external harnesses and training libraries. Its design distinguishes stateful environment evaluation from a simple stateless output-scoring script.
   *Key concepts:* Agent environments, Verifiers, Stateful evaluation, Agent harnesses, Training trajectories
+
+### X review · November 2026
+
+<!-- resource-id: synthetic-data-evaluation__pretraining-index -->
+- **[Pre-training Index](https://eliebak.com/pretraining-index)** · `Blog` · Elie Bakouch · *2026-11-25*
+  An interactive comparison of base and post-trained models using bits per byte, head-to-head document wins, domain slices, AI-written-text performance, and a residual score that factors out document difficulty and model skill to flag possible memorization. It is useful as a transparent exploratory index, but its rankings depend on the selected corpus, labels, model access, and loss-comparison methodology rather than providing a universal measure of intelligence.
+  *Key concepts:* Pretraining evaluation, Bits per byte, Model comparison, Memorization detection, Domain analysis
+
+<!-- resource-id: synthetic-data-evaluation__marin-mochi-pretraining-checkpoints -->
+- **[Initial Pre-Training Checkpoints for Marin “Mochi” 535B-A23B](https://openathena.ai/blog/marin-mochi-pretraining-checkpoints/)** · `Blog` · David Hall / Open Athena · *2026-11-17*
+  Announces 57 intermediate checkpoints across an 18.2T-token run, including ten long-context checkpoints, for researchers studying large-model learning dynamics. The team also reports missed benchmark contamination, limits comparative eval claims, and distinguishes these raw base checkpoints from safety- or instruction-tuned assistants while explaining its artifact-release risk assessment.
+  *Key concepts:* Intermediate checkpoints, Pretraining dynamics, Benchmark contamination, Open science, Release risk

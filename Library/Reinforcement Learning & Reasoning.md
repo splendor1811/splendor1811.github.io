@@ -496,3 +496,25 @@ Training Agents 3: Reinforcement Learning
 - **[📲 We release LFM2.5-2.6B, the first agentic model of its kind This is the first model that supports agentic tasks in any harness you can (realistical](https://www.linkedin.com/feed/update/urn:li:activity:7490414481831968768/)** · `Blog` · Maxime Labonne / LinkedIn · *2026-08-04* · ⚠️unverified
   Saved by the owner from a LinkedIn post by Maxime Labonne. No external source URL was exposed in the expanded card, so the post permalink is retained as the resource URL.
   *Key concepts:* Reinforcement learning, LinkedIn saved post
+
+### X review · November 2026
+
+<!-- resource-id: reinforcement-learning__mixed-precision-mixed-accelerator-samplers -->
+- **[Toward RL on mixed-precision, mixed-accelerator samplers](https://modal.com/blog/toward-rl-on-mixed-precision-mixed-accelerator-samplers)** · `Blog` · Nan Jiang / Modal · *2026-10-13* · ⭐
+  Trains Qwen3.6-35B-A3B asynchronously for coding with samplers spanning six accelerator types and several precisions. Plain GRPO collapses even with homogeneous BF16 samplers; score centering plus masked importance sampling, optionally with top-p mask replay, keeps sampler–trainer mismatch bounded, matches homogeneous-sampler quality, and cuts sampling cost by about 15% in this setup.
+  *Key concepts:* Asynchronous RL, Training–inference mismatch, Score centering, Masked importance sampling, Heterogeneous accelerators
+
+<!-- resource-id: reinforcement-learning__what-does-score-centering-optimize -->
+- **[What Does Score Centering Really Optimize?](https://stacx-lab.github.io/blog/score-centering/)** · `Blog` · STACX Lab · *2026-11-24*
+  Derives score centering in logit space: subtracting the sampler-expected trainer score yields the sampler's own score, so a constant reward can no longer create policy drift. The resulting update is valid and low-variance but still biased relative to the trainer; importance sampling removes that bias at higher variance, explaining why score centering plus masked importance sampling is effective under stale asynchronous rollouts.
+  *Key concepts:* Score centering, Off-policy correction, Policy gradient, Importance sampling, Asynchronous training
+
+<!-- resource-id: reinforcement-learning__deadly-triad-off-policy-policy-gradient -->
+- **[The Deadly Triad of Off-policy Policy Gradient](https://nanjiang.cs.illinois.edu/2026/11/17/off-pg.html)** · `Blog` · Nan Jiang · *2026-11-17*
+  Gives a two-state counterexample showing that policy-gradient-style learning can retain regret when data are substantially off-policy, updates are built only from the observed state distribution, and the actor and critic representations are incompatible—even when the dataset covers every state. It uses the example to motivate compatibility conditions and natural-policy-gradient-style updates, while clearly labeling the construction as limited and partly contrived.
+  *Key concepts:* Off-policy policy gradient, State-distribution mismatch, Actor–critic compatibility, Natural policy gradient, Counterexample
+
+<!-- resource-id: reinforcement-learning__agentic-judge-credit-assignment -->
+- **[Honey I judged the rollouts: How your RL Judge affects your model's reasoning](https://chinmaykarkar.com/blog/llm_credit_assignment/)** · `Blog` · Chinmay Karkar · *2026-11-07* · ⭐
+  Tests whether an agentic judge can assign span-level credit inside math rollouts instead of giving every token the same outcome reward. In a small Qwen3.5-4B study, judge scores correlate with an independent answer-confidence probe and reduce post-solution repetition by roughly 500 more tokens than outcome-only RL, but do not materially improve benchmark accuracy or make the underlying mathematics visibly smarter.
+  *Key concepts:* Credit assignment, Agentic judges, GRPO, Process rewards, Reasoning efficiency

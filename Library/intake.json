@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-11-03T01:40:00Z",
+  "updatedAt": "2026-11-29T03:29:40Z",
   "coverage": {
     "edgeWindows": 4,
     "edgeTabs": 198,
     "edgeUniqueUrls": 190,
-    "xStatus": "Earlier inventory remains on record. On November 2 the 25 newest visible repost roots were opened in the authenticated Splendor1811 timeline; 23 rendered successfully, exact-author comments were checked with bounded scrolling, and linked primary sources were resolved. Eleven useful resources were imported, known items were linked without duplication, and unresolved posts remain queued. The unrelated iPhone giveaway was excluded. Exact repost dates, hidden or ranked replies, and archive-level completeness are not asserted.",
+    "xStatus": "Earlier inventory remains on record. On November 29 the authenticated Splendor1811 repost timeline was sampled for 120 bounded scroll frames, yielding 314 unique visible observations before the page limit. Twelve linked primary articles were read in full and imported with concise summaries. Exact repost dates, hidden or ranked replies, and archive-level completeness are not asserted; the original-post timestamp is not treated as the repost timestamp.",
     "xComplete": false,
-    "linkedinStatus": "Captured 144 saved posts dated August 3 through November 3, 2026. Nine duplicates were omitted; one previously reviewed item and all 135 newly captured items are now first-class Library resources, with original LinkedIn permalinks retained for provenance.",
-    "linkedinComplete": true
+    "linkedinStatus": "The November 3 inventory remains on record: 144 saved posts dated August 3 through November 3, with nine duplicates omitted and 136 records represented in the Library/intake. A November 29 refresh was attempted in the signed-in Edge profile, but LinkedIn returned ERR_CONNECTION_RESET both in Edge and over a direct connection, so saves after November 3 were not inventoried.",
+    "linkedinComplete": false
   },
   "entries": [
     {"id":"linkedin-saved-7522302801239183362","capturedAt":"2026-11-03T01:20:11.271Z","title":"At the infrastructure layer, GPU cluster orchestration handles multiple concurrent operations, including.","url":"https://www.linkedin.com/feed/update/urn:li:activity:7522302801239183362/","source":"LinkedIn Saved · Manny Vergara","domainSlug":"distributed-parallel-training","status":"imported","note":"Saved post created 2026-10-31; activity timestamp decoded from its LinkedIn URN. No external source URL was exposed in the expanded card. Technical claims and linked material are inventoried, not silently marked as reviewed.","resourceId":"linkedin-saved-7522302801239183362"},
@@ -6182,6 +6182,150 @@
       "domainSlug": "reinforcement-learning",
       "status": "needs-review",
       "note": "No external source link in the observed main tweet; media, quotes, and author replies may contain the source. Sampled exact-author replies checked; not an exhaustive thread export. Original post predates June; repost date remains unresolved."
+    },
+    {
+      "id": "x-repost-2126251081487523994",
+      "capturedAt": "2026-11-29T03:22:35Z",
+      "verifiedAt": "2026-11-29T03:29:40Z",
+      "title": "Looped Transformers: Thinking twice with the same weights",
+      "url": "https://x.com/BarathAnandan7/status/2126251081487523994",
+      "source": "X · @BarathAnandan7",
+      "domainSlug": "llm-architecture-scaling-laws",
+      "status": "imported",
+      "resourceId": "llm-architecture-scaling-laws__looped-transformers-thinking-twice",
+      "note": "The linked interactive article was read in full and summarized; its small experiments were not rerun."
+    },
+    {
+      "id": "x-repost-2125051056736632916",
+      "capturedAt": "2026-11-29T03:22:35Z",
+      "verifiedAt": "2026-11-29T03:29:40Z",
+      "title": "Interpreting Inkling 2 Small",
+      "url": "https://x.com/Sunt_ing/status/2125051056736632916",
+      "source": "X · @Sunt_ing",
+      "domainSlug": "llm-architecture-scaling-laws",
+      "status": "imported",
+      "resourceId": "llm-architecture-scaling-laws__interpreting-inkling-2-small",
+      "note": "The complete independent technical analysis was reviewed; model claims were not independently reproduced."
+    },
+    {
+      "id": "x-repost-2119924094473023877",
+      "capturedAt": "2026-11-29T03:22:35Z",
+      "verifiedAt": "2026-11-29T03:29:40Z",
+      "title": "Architecture Decisions for Marin 535B-A23B",
+      "url": "https://x.com/classiclarryd/status/2119924094473023877",
+      "source": "X · @classiclarryd",
+      "domainSlug": "llm-architecture-scaling-laws",
+      "status": "imported",
+      "resourceId": "llm-architecture-scaling-laws__marin-535b-architecture-decisions",
+      "note": "The complete architecture article and ablations were reviewed; the training runs were not reproduced."
+    },
+    {
+      "id": "x-repost-2124549218995949967",
+      "capturedAt": "2026-11-29T03:22:35Z",
+      "verifiedAt": "2026-11-29T03:29:40Z",
+      "title": "Perplexity and Intelligence",
+      "url": "https://x.com/merettm/status/2124549218995949967",
+      "source": "X · @merettm",
+      "domainSlug": "llm-architecture-scaling-laws",
+      "status": "imported",
+      "resourceId": "llm-architecture-scaling-laws__perplexity-and-intelligence",
+      "note": "The complete OpenAI essay and its limitations were reviewed; internal evaluation data were not independently audited."
+    },
+    {
+      "id": "x-repost-2125522829106159972",
+      "capturedAt": "2026-11-29T03:22:35Z",
+      "verifiedAt": "2026-11-29T03:29:40Z",
+      "title": "Toward RL on mixed-precision, mixed-accelerator samplers",
+      "url": "https://x.com/lu__jasper/status/2125522829106159972",
+      "source": "X · @lu__jasper",
+      "domainSlug": "reinforcement-learning",
+      "status": "imported",
+      "resourceId": "reinforcement-learning__mixed-precision-mixed-accelerator-samplers",
+      "note": "The complete Modal article, ablations, limitations, and cost discussion were reviewed; results were not reproduced."
+    },
+    {
+      "id": "x-repost-2125074867376525379",
+      "capturedAt": "2026-11-29T03:22:35Z",
+      "verifiedAt": "2026-11-29T03:29:40Z",
+      "title": "What Does Score Centering Really Optimize?",
+      "url": "https://x.com/wenhaocha1/status/2125074867376525379",
+      "source": "X · @wenhaocha1",
+      "domainSlug": "reinforcement-learning",
+      "status": "imported",
+      "resourceId": "reinforcement-learning__what-does-score-centering-optimize",
+      "note": "The complete derivation and distributed-training interpretation were reviewed; the math was not independently formal-checked."
+    },
+    {
+      "id": "x-repost-2122921903719604277",
+      "capturedAt": "2026-11-29T03:22:35Z",
+      "verifiedAt": "2026-11-29T03:29:40Z",
+      "title": "The Deadly Triad of Off-policy Policy Gradient",
+      "url": "https://x.com/nanjiang_cs/status/2122921903719604277",
+      "source": "X · @nanjiang_cs",
+      "domainSlug": "reinforcement-learning",
+      "status": "imported",
+      "resourceId": "reinforcement-learning__deadly-triad-off-policy-policy-gradient",
+      "note": "The full article and its author-stated limits were reviewed; the linked formal paper was not represented as fully reviewed."
+    },
+    {
+      "id": "x-repost-2119086565138022844",
+      "capturedAt": "2026-11-29T03:22:35Z",
+      "verifiedAt": "2026-11-29T03:29:40Z",
+      "title": "Honey I judged the rollouts: How your RL Judge affects your model's reasoning",
+      "url": "https://x.com/ChinmayKak/status/2119086565138022844",
+      "source": "X · @ChinmayKak",
+      "domainSlug": "reinforcement-learning",
+      "status": "imported",
+      "resourceId": "reinforcement-learning__agentic-judge-credit-assignment",
+      "note": "The complete report, methodology, controls, appendices, and a documented judge error were reviewed; results were not reproduced."
+    },
+    {
+      "id": "x-repost-2125627940855755240",
+      "capturedAt": "2026-11-29T03:22:35Z",
+      "verifiedAt": "2026-11-29T03:29:40Z",
+      "title": "Speculative Encoding: Many-to-Many Cache Translation",
+      "url": "https://x.com/baselabs/status/2125627940855755240",
+      "source": "X · @baselabs",
+      "domainSlug": "efficient-inference-serving",
+      "status": "imported",
+      "resourceId": "efficient-inference-serving__speculative-encoding-many-to-many-cache-translation",
+      "note": "The full article, methods, results, limitations, and appendices were reviewed; experiments were not reproduced."
+    },
+    {
+      "id": "x-repost-2124797892926079199",
+      "capturedAt": "2026-11-29T03:22:35Z",
+      "verifiedAt": "2026-11-29T03:29:40Z",
+      "title": "Building an inference server from scratch, Part #2: streaming",
+      "url": "https://x.com/ad1tyabharadwaj/status/2124797892926079199",
+      "source": "X · @ad1tyabharadwaj",
+      "domainSlug": "efficient-inference-serving",
+      "status": "imported",
+      "resourceId": "efficient-inference-serving__building-inference-server-streaming",
+      "note": "The full tutorial, code walkthrough, Unicode fix, benchmarks, concurrency results, and limitations were reviewed."
+    },
+    {
+      "id": "x-repost-2125403710931005852",
+      "capturedAt": "2026-11-29T03:22:35Z",
+      "verifiedAt": "2026-11-29T03:29:40Z",
+      "title": "Pre-training Index",
+      "url": "https://x.com/eliebakouch/status/2125403710931005852",
+      "source": "X · @eliebakouch",
+      "domainSlug": "synthetic-data-evaluation",
+      "status": "imported",
+      "resourceId": "synthetic-data-evaluation__pretraining-index",
+      "note": "The public interactive index and methodology copy were reviewed; its client-side dataset was not independently audited."
+    },
+    {
+      "id": "x-repost-2122799840057004296",
+      "capturedAt": "2026-11-29T03:22:35Z",
+      "verifiedAt": "2026-11-29T03:29:40Z",
+      "title": "Initial Pre-Training Checkpoints for Marin Mochi 535B-A23B",
+      "url": "https://x.com/dlwh/status/2122799840057004296",
+      "source": "X · @dlwh",
+      "domainSlug": "synthetic-data-evaluation",
+      "status": "imported",
+      "resourceId": "synthetic-data-evaluation__marin-mochi-pretraining-checkpoints",
+      "note": "The complete release article, contamination disclosure, safety rationale, and intended-use limits were reviewed."
     }
   ]
 }
