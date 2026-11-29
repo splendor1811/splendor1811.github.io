@@ -16,6 +16,10 @@ A Library organized into 13 AI research domains and one separate area for life, 
 - **[Looped Transformers: Thinking twice with the same weights](https://dlouapre-looped-transformers.hf.space/)** — experiments separating reasoning depth from parameter memory → [[LLM Architecture & Scaling]]
 - **[Speculative Encoding: Many-to-Many Cache Translation](https://labs.baseten.co/articles/speculative-encoding-many-to-many-cache-translation)** — moving computed context across model families without re-prefill → [[Inference & Serving]]
 - **[Honey I judged the rollouts](https://chinmaykarkar.com/blog/llm_credit_assignment/)** — controlled evidence on span-level judge credit and reasoning efficiency → [[Reinforcement Learning & Reasoning]]
+- **[Predicting LoRA size for any dataset](https://engram.com/blog/lora-size)** — sizing adapter rank from dataset information content and measured capacity → [[Post-Training & Alignment]]
+- **[Learning from Rewards](https://bearbearyu1223.github.io/posts/llm-architectures-learning-from-rewards/)** — GRPO from scratch with shuffled-reward controls → [[Reinforcement Learning & Reasoning]]
+- **[AsyncGRPOTrainer is stable](https://huggingface.co/spaces/trl-lib/async-grpo-stable)** — practical asynchronous RL with vLLM, agents, and LoRA → [[Reinforcement Learning & Reasoning]]
+- **[Rollout–Training Mismatch in LLM RL](https://zhoutongfu.github.io/zhoutong-ai-blog/posts/rl-mismatch-mitigation/)** — a careful map of correction, alignment, and stale-trajectory limits → [[Reinforcement Learning & Reasoning]]
 
 ## 🗂️ Domains
 
@@ -23,20 +27,20 @@ A Library organized into 13 AI research domains and one separate area for life, 
 |---|---|---:|
 | [[Foundations & Math]] | Math, ML/LLM courses, interviews, engineering foundations | 27 |
 | [[LLM Architecture & Scaling]] | Attention, architectures, scaling laws, pretraining | 52 |
-| [[Post-Training & Alignment]] | SFT, preference optimization, LoRA, distillation, alignment | 64 |
-| [[Reinforcement Learning & Reasoning]] | RL algorithms, reasoning, rewards, RL infrastructure | 97 |
+| [[Post-Training & Alignment]] | SFT, preference optimization, LoRA, distillation, alignment | 65 |
+| [[Reinforcement Learning & Reasoning]] | RL algorithms, reasoning, rewards, RL infrastructure | 100 |
 | [[Diffusion & Flow Matching]] | Diffusion theory, flow matching, VAEs, text and video generation | 47 |
 | [[Voice & Audio]] | ASR, TTS, audio representations, streaming speech | 45 |
 | [[Vision & Multimodal]] | Vision encoders, video architectures, OCR, multimodal interaction | 13 |
 | [[Agents, Memory & Retrieval]] | Agent foundations, harnesses, context, memory, tool use | 26 |
-| [[Inference & Serving]] | Inference engines, decoding, KV caches, distributed serving | 118 |
+| [[Inference & Serving]] | Inference engines, decoding, KV caches, distributed serving | 119 |
 | [[Distributed Training]] | DDP/FSDP, ZeRO, tensor and pipeline parallelism, training systems | 40 |
 | [[GPU, CUDA & Kernels]] | CUDA, Triton, matmul, FlashAttention, profiling, hardware | 75 |
 | [[Decision Models]] | Typed decisions, Jev, routing, calibration, thresholds, failure analysis | 16 |
 | [[Data & Evaluation]] | Training data, human annotation, judges, verifiers, evaluation | 34 |
 | [[Life, Career & Finance]] | Personal finance, career growth, habits, reflective self-development | 3 |
 
-*Total: 657 entries across 14 topics. All original resource IDs are retained when an entry moves domains, preserving notes, highlights, favorites, and reading progress. Existing duplicate entries remain separate for the same reason.*
+*Total: 662 entries across 14 topics. All original resource IDs are retained when an entry moves domains, preserving notes, highlights, favorites, and reading progress. Existing duplicate entries remain separate for the same reason.*
 
 Publishers are sources, not domains: use the Source filter to collect Thinking Machines, Lilian Weng, or other publishers. Each resource has one primary subject; cross-domain relationships are stored in provenance. RL is a method and post-training is a training stage, so a resource may connect to both without being duplicated.
 
@@ -48,11 +52,13 @@ The Edge capture contains 198 tabs across four windows, representing 190 normali
 
 The X browser timeline yielded 420 unique observed reposts across 241 frames, ending after eight frames with no new items and extending beyond May; the user accepted this visible boundary. Every observation is retained in a separate private ledger, including 87 posts whose original publication predates June and whose repost date remains unresolved. Exact repost timestamps and archive-level completeness are not claimed.
 
-The public Sources & inbox currently contains 803 records: 394 linked to imported resources, 116 matching existing resources, and 293 still awaiting promotion. This includes 483 X observations and 136 LinkedIn saved-post records. These counts are derived from the current intake rather than an earlier snapshot. Three unrelated observations from the original research pass remain private; the unrelated iPhone giveaway from October 25 is retained only in the ignored local audit. A post may link to several sources: matching one does not mark its other links, videos, quoted posts, or author replies as reviewed.
+The public Sources & inbox currently contains 863 records: 399 linked to imported resources, 121 matching existing resources, and 343 still awaiting promotion. This includes 523 X observations and 156 LinkedIn saved-post records. These counts are derived from the current intake rather than an earlier snapshot. Three unrelated observations from the original research pass remain private; the unrelated iPhone giveaway from October 25 is retained only in the ignored local audit. A post may link to several sources: matching one does not mark its other links, videos, quoted posts, or author replies as reviewed.
 
 The November 3 LinkedIn saved-post pass supports both LinkedIn layouts, expands truncated cards, and follows the page's explicit “Show more results” pagination. It captured 144 posts whose activity timestamps fall from August 3 through November 3, 2026. Nine already-inventoried items were omitted after exact-source or high-confidence title matching; the previously reviewed AI Next Labs lesson and all 135 additional posts are now first-class Library resources. Eighty open their exposed original destinations, while 55 retain the LinkedIn post because no external URL was visible. Original saved-post permalinks remain in provenance and private raw captures remain ignored.
 
-The November 29 refresh sampled 314 unique visible observations from 120 bounded X timeline frames and read twelve linked primary articles in full before importing them. The set covers looped Transformers, pretraining evaluation, heterogeneous asynchronous RL, score centering, agentic-judge credit assignment, cache translation, inference streaming, and Marin/Inkling training disclosures. The capture stopped at the configured page limit and does not establish archive completeness or exact repost times. A same-day LinkedIn refresh was attempted in the signed-in Edge profile, but LinkedIn returned `ERR_CONNECTION_RESET` both in Edge and over a direct connection; saved posts after November 3 therefore remain unverified and LinkedIn coverage is explicitly incomplete.
+The November 29 X refresh was extended to 207 visible timeline frames and yielded 500 unique repost roots, stopping after eight consecutive frames added nothing rather than at the 300-frame ceiling. Forty of 43 newly observed roots are now public intake records: four connect to already reviewed resources and 36 remain queued; the previously excluded iPhone giveaway and two non-resource personal posts stay private. Twelve linked primary articles from the earlier pass were read in full and imported, covering looped Transformers, pretraining evaluation, heterogeneous asynchronous RL, score centering, agentic-judge credit assignment, cache translation, inference streaming, and Marin/Inkling disclosures. This is a stable visible-UI boundary, not proof of archive completeness or exact repost times.
+
+The same-day LinkedIn Saved Posts refresh loaded 657 unique visible posts through the page's explicit pagination and re-observed all 136 prior public IDs. The 20 posts above the first earlier checkpoint form the recent delta: five linked primary articles were read in full and imported, one matches an existing MOPD resource, and fourteen remain in the review inbox. Another 501 newly observed IDs are older archive material below the checkpoint and were deliberately not presented as recent additions or bulk-promoted without review. Visible UI capture still cannot prove archive completeness.
 
 The October 18, 2026 recent-only pass reviewed 25 visible repost roots and 243 rendered comments, including 32 same-author comments. Eighteen threads reached a visible recommendation boundary; seven stopped at a bounded scroll limit and may have further comments. Fourteen source resources were added from twelve newly observed roots, while four roots were queued with specific review limitations. Three of the added resources are explicitly metadata-only. Nine of the 25 roots already had Library/intake records. Exact repost times, hidden or ranked replies, and complete comment coverage are not claimed.
 

@@ -615,3 +615,10 @@ Inference engines, speculative decoding, KV-cache management, quantization, and 
 - **[Building an inference server from scratch, Part #2: streaming](https://adityabharadwaj198.github.io/blog/2026/11/14/building-an-inference-server-from-scratch-2.html)** · `Blog` · Aditya Bharadwaj · *2026-11-14*
   Adds server-sent-event token streaming to a small Qwen3-4B server and carefully separates perceived latency from total generation time: first text arrives in about 0.24 seconds in the author's Mac setup, but throughput is unchanged. The article also fixes a multi-byte Unicode streaming bug, measures the negligible cost of re-decoding the completion, and shows why unbatched concurrent requests divide rather than increase aggregate throughput.
   *Key concepts:* Token streaming, Time to first token, Server-sent events, Unicode tokenization, Continuous batching
+
+### LinkedIn review · November 2026
+
+<!-- resource-id: efficient-inference-serving__validated-kubernetes-runtime-nvidia-dynamo -->
+- **[Build a Validated Kubernetes Runtime for NVIDIA Dynamo](https://developer.nvidia.com/blog/build-a-validated-kubernetes-runtime-for-nvidia-dynamo/)** · `Blog` · Stefan Schimanski, Jamie Li, Yuan Chen / NVIDIA · *2026-10-30*
+  Shows how NVIDIA AICR packages Dynamo 1.4.2 with pinned GPU drivers, DRA, gang scheduling, health checks, Prometheus, and optional Gateway API components, then snapshots, renders, deploys, and validates that runtime before model workloads are installed. It also distinguishes Dynamo Frontend routing from Gateway API/EPP routing while both consume live KV-cache events; the concrete versions and topology are a reproducible vendor recipe, not timeless Kubernetes guidance.
+  *Key concepts:* NVIDIA Dynamo, Kubernetes, KV-cache routing, AICR, Inference infrastructure

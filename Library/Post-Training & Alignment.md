@@ -346,3 +346,10 @@ Supervised fine-tuning, preference optimization, parameter-efficient adaptation,
 - **[Just saw that the LLMs-from-scratch repository passed 100,000 stars on GitHub!](https://www.linkedin.com/feed/update/urn:li:activity:7491503038625599488/)** · `Blog` · Sebastian Raschka, PhD / LinkedIn · *2026-08-07* · ⚠️unverified
   Saved by the owner from a LinkedIn post by Sebastian Raschka, PhD. No external source URL was exposed in the expanded card, so the post permalink is retained as the resource URL.
   *Key concepts:* Post-training, LinkedIn saved post
+
+### LinkedIn review · November 2026
+
+<!-- resource-id: post-training-alignment__predicting-lora-size-for-any-dataset -->
+- **[Predicting LoRA size for any dataset](https://engram.com/blog/lora-size)** · `Blog` · Engram · *2026-11-24* · ⭐
+  Treats both training data and adapter capacity as information measured in bits, derives a diminishing-return capacity curve for a rank-r update to one weight matrix, then calibrates full-transformer capacity with synthetic datasets of known code length. On Qwen3.5-0.8B, the resulting curves predict the minimum LoRA rank needed to store 95% of several real datasets within roughly 5% error, but the claim rests on the tested model, optimizer, modules, and long-training extrapolation rather than establishing a universal rank rule.
+  *Key concepts:* LoRA rank, Information theory, Adapter capacity, Dataset entropy, Parameter-efficient fine-tuning

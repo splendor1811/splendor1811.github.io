@@ -67,13 +67,25 @@ test("earlier repost additions remain present while newer Library imports lead R
     "synthetic-data-evaluation__pretraining-index",
     "synthetic-data-evaluation__marin-mochi-pretraining-checkpoints",
   ];
+  const novemberLinkedInIds = [
+    "post-training-alignment__predicting-lora-size-for-any-dataset",
+    "reinforcement-learning__learning-from-rewards-grpo-from-scratch",
+    "reinforcement-learning__async-grpo-trainer-stable-trl",
+    "reinforcement-learning__rollout-training-mismatch-llm-rl",
+    "efficient-inference-serving__validated-kubernetes-runtime-nvidia-dynamo",
+  ];
   const sorted = [...resources].sort((a, b) => compareRecentlyAdded(a, b, dates));
-  const newest = sorted.slice(0, novemberXIds.length);
-  expect(new Set(newest.map(resource => resource.id))).toEqual(new Set(novemberXIds));
-  const linkedinBatch = sorted.slice(novemberXIds.length, novemberXIds.length + 135);
+  const newest = sorted.slice(0, novemberLinkedInIds.length);
+  expect(new Set(newest.map(resource => resource.id))).toEqual(new Set(novemberLinkedInIds));
+  const novemberXBatch = sorted.slice(novemberLinkedInIds.length, novemberLinkedInIds.length + novemberXIds.length);
+  expect(new Set(novemberXBatch.map(resource => resource.id))).toEqual(new Set(novemberXIds));
+  const linkedinOffset = novemberLinkedInIds.length + novemberXIds.length;
+  const linkedinBatch = sorted.slice(linkedinOffset, linkedinOffset + 135);
   expect(linkedinBatch).toHaveLength(135);
   expect(linkedinBatch.every(resource => resource.id.startsWith("linkedin-saved-"))).toBe(true);
   expect(Math.min(...newest.map(resource => dates.get(resource.id)!)))
+    .toBeGreaterThan(Math.max(...novemberXBatch.map(resource => dates.get(resource.id)!)));
+  expect(Math.min(...novemberXBatch.map(resource => dates.get(resource.id)!)))
     .toBeGreaterThan(Math.max(...linkedinBatch.map(resource => dates.get(resource.id)!)));
   expect(Math.min(...linkedinBatch.map(resource => dates.get(resource.id)!)))
     .toBeGreaterThan(Math.max(...latestIds.map(id => dates.get(id)!)));

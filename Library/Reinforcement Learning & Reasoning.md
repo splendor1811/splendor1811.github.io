@@ -518,3 +518,20 @@ Training Agents 3: Reinforcement Learning
 - **[Honey I judged the rollouts: How your RL Judge affects your model's reasoning](https://chinmaykarkar.com/blog/llm_credit_assignment/)** · `Blog` · Chinmay Karkar · *2026-11-07* · ⭐
   Tests whether an agentic judge can assign span-level credit inside math rollouts instead of giving every token the same outcome reward. In a small Qwen3.5-4B study, judge scores correlate with an independent answer-confidence probe and reduce post-solution repetition by roughly 500 more tokens than outcome-only RL, but do not materially improve benchmark accuracy or make the underlying mathematics visibly smarter.
   *Key concepts:* Credit assignment, Agentic judges, GRPO, Process rewards, Reasoning efficiency
+
+### LinkedIn review · November 2026
+
+<!-- resource-id: reinforcement-learning__learning-from-rewards-grpo-from-scratch -->
+- **[LLM Architecture Refresh [8]: Learning from Rewards](https://bearbearyu1223.github.io/posts/llm-architectures-learning-from-rewards/)** · `Blog` · Han Yu · *2026-11-21* · ⭐
+  Implements GRPO and its token-level objective from scratch around Qwen2.5-0.5B-Instruct, LoRA, and a two-digit multiplication verifier. Three real-reward runs improve held-out greedy accuracy from 37.5% to 50.5–59.0%, while shuffled-reward controls reach 42–47%; the gap supports learning from reward–answer correspondence, but seed spread, many zero-advantage groups, and evidence that training mostly sharpens answers the model could already sample keep the result deliberately modest.
+  *Key concepts:* GRPO, Verifiable rewards, Control experiments, Policy gradients, LoRA
+
+<!-- resource-id: reinforcement-learning__async-grpo-trainer-stable-trl -->
+- **[AsyncGRPOTrainer is stable: async RL in TRL](https://huggingface.co/spaces/trl-lib/async-grpo-stable)** · `Blog` · Sergio Paniego et al. / Hugging Face · *2026-11-13* · ⭐
+  Documents TRL's stable asynchronous GRPO API, which overlaps vLLM rollout generation and training on separate GPUs, queues useful groups, corrects stale samples, and supports custom rewards, environments, external agent harnesses, and LoRA. In one matched two-H200, 45-minute run it reports 215 versus 87 optimizer steps and about 29M versus 9.3M generated tokens relative to synchronous GRPO; the authors explicitly flag the reward curves as single-run evidence and explain differences in queue warm-up and zero-signal group filtering.
+  *Key concepts:* Asynchronous RL, GRPO, vLLM, Agent harnesses, Weight synchronization
+
+<!-- resource-id: reinforcement-learning__rollout-training-mismatch-llm-rl -->
+- **[Rollout–Training Mismatch in LLM RL](https://zhoutongfu.github.io/zhoutong-ai-blog/posts/rl-mismatch-mitigation/)** · `Blog` · Zhoutong Fu · *2026-11-08* · ⭐
+  Separates a token's current trainer-to-rollout ratio into weight movement and same-version forward disagreement, then compares TIS/MIS, forward quantization alignment, score centering, sampler KL, and TII plus unclipped importance sampling. Its central caution is that token-level correction can repair action frequencies at recorded histories but cannot recreate current-policy histories, continuations, cached state, or terminal credit; complete recipes therefore need numerical, staleness, variance, and learning-quality checks at a defined compute budget.
+  *Key concepts:* Training–inference mismatch, Importance sampling, Score centering, Trainer–inference invariance, Asynchronous RL
