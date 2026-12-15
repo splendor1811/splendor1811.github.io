@@ -22,9 +22,17 @@ with sync_playwright() as p:
         page = context.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        # A login screen can also return HTTP 200. Check the actual workspace
+        # with a fresh browser profile, without relying on a stored session.
+        account_requests = []
+        def record_account_request(request):
+            url = urlparse(request.url)
+            if (url.hostname or "").endswith(".supabase.co") or (url.hostname == "github.com" and url.path.startswith("/login")):
+                account_requests.append(url.hostname)
+        page.on("request", record_account_request)
         for route in paths:
             response=page.goto(base+route,wait_until="networkidle")
-            page.locator("main h1").wait_for()
+            page.locator("main#main-scroll h1").wait_for()
             # Unicode subsets are loaded on demand. Load Vietnamese glyphs before
             # checking them, rather than misreporting an unused subset as missing.
             fonts = page.evaluate("""async () => {
@@ -53,7 +61,7 @@ with sync_playwright() as p:
         # Mobile drawer must trap focus, close with Escape, and return focus.
         if width < 1024:
             page.goto(base+"/",wait_until="networkidle")
-            trigger=page.get_by_role('button',name='Open menu',exact=True)
+            trigger=page.get_by_role('button',name='Open all navigation',exact=True)
             trigger.click()
             dialog=page.get_by_role('dialog',name='Workspace navigation')
             dialog.wait_for()
@@ -70,9 +78,14 @@ with sync_playwright() as p:
             expect(trigger).to_be_focused()
             restored=trigger.evaluate('(el) => el === document.activeElement')
             results.append({"width":width,"test":"mobile drawer returns focus to its trigger","pass":restored})
+        # The old account bookmark should now lead directly to backups.
+        page.goto(base+"/account/",wait_until="networkidle")
+        expect(page.locator("main h1")).to_have_text("Settings")
+        results.append({"width":width,"test":"legacy account link opens local backup settings","pass":urlparse(page.url).path.rstrip("/").endswith("/settings") and page.get_by_role("button",name="Export backup").is_visible()})
         # Theme preference should survive reload.
+        page.keyboard.press("Shift+T")
+        expect(page.locator("html")).to_have_class("dark")
         page.goto(base+"/",wait_until="networkidle")
-        page.get_by_role('button',name='Switch to dark theme',exact=True).click()
         page.reload(wait_until="networkidle")
         dark = page.locator('html').get_attribute('class')=='dark'
         results.append({"width":width,"test":"dark theme persists","pass":dark})
@@ -122,6 +135,7 @@ with sync_playwright() as p:
         if more.count():
             initial=page.locator('main article').count()
             more.click()
+            expect(page.locator('main article')).to_have_count(100)
             expanded=page.locator('main article').count()
             page.get_by_role('searchbox',name='Search source inventory').fill('Lilian')
             page.wait_for_timeout(150)
@@ -131,17 +145,24 @@ with sync_playwright() as p:
         page.wait_for_timeout(150)
         domain_links=page.locator('main article a[href*="/topics/"]').evaluate_all('(links) => links.map(link => link.getAttribute("href"))')
         results.append({"width":width,"test":"source domain filter is URL-backed and consistent","pass":'domain=reinforcement-learning' in page.url and len(domain_links)>0 and all(href.endswith('/topics/reinforcement-learning') for href in domain_links)})
-        page.get_by_role('button',name='Clear filters',exact=True).click()
+        def clear_source_filters():
+            clear=page.get_by_role('button',name='Clear filters',exact=True)
+            clear.click()
+            # React Router commits the URL and the new results asynchronously.
+            expect(clear).to_have_count(0)
+            expect(page).to_have_url(re.compile(r'/sources/?$'))
+        clear_source_filters()
         results.append({"width":width,"test":"clear source filters","pass":'?' not in page.url and page.get_by_label('Research domain',exact=True).input_value()==''})
         # Acquisition origins are independent of publisher/domain and survive direct links.
-        for origin in ['edge', 'x', 'linkedin', 'lilianweng', 'followup']:
+        for origin in ['edge', 'x', 'bookmarks', 'linkedin', 'lilianweng', 'followup']:
             page.goto(base+'/sources?origin='+origin,wait_until='networkidle')
             origins=page.locator('main article').evaluate_all('(rows) => rows.map(row => row.dataset.sourceOrigin)')
             control=page.get_by_label('Collected from',exact=True)
             height=control.bounding_box()['height']
             results.append({"width":width,"test":"source origin direct filter: "+origin,"pass":control.input_value()==origin and len(origins)>0 and all(value==origin for value in origins) and height>=44})
-        page.get_by_role('button',name='Clear filters',exact=True).click()
+        clear_source_filters()
         page.get_by_role('button',name='Show 50 more sources',exact=True).click()
+        expect(page.locator('main article')).to_have_count(100)
         expanded=page.locator('main article').count()
         page.get_by_label('Collected from',exact=True).select_option('x')
         page.wait_for_timeout(150)
@@ -162,12 +183,13 @@ with sync_playwright() as p:
         query_params=parse_qs(urlparse(page.url).query)
         matches=page.locator('main article').evaluate_all('(rows) => rows.map(row => row.dataset.sourceId)')
         results.append({"width":width,"test":"source origin combines with domain, status, and pasted URL search","pass":combined and matches==[source_id] and query_params.get('origin')==['x'] and query_params.get('domain')==['reinforcement-learning'] and query_params.get('status')==['imported'] and query_params.get('q')==[source_url]})
-        page.get_by_role('button',name='Clear filters',exact=True).click()
+        clear_source_filters()
         results.append({"width":width,"test":"clear all source filters including acquisition origin","pass":'?' not in page.url and page.get_by_label('Collected from',exact=True).input_value()=='' and page.get_by_label('Research domain',exact=True).input_value()=='' and page.get_by_role('searchbox',name='Search source inventory').input_value()=='' and page.get_by_role('button',name=re.compile(r'^All sources')).get_attribute('aria-pressed')=='true'})
         resource_href=page.locator('main article h2 a[href*="/resource/"]').first.get_attribute('href')
         resource_response=page.goto(base+resource_href,wait_until="networkidle")
         page.locator('main h1').wait_for()
         results.append({"width":width,"test":"direct resource navigation returns HTTP 200","pass":bool(resource_response and resource_response.status==200)})
+        results.append({"width":width,"test":"anonymous browsing without account requests","pass":not account_requests})
         context.close()
     browser.close()
 

@@ -3,8 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "sonner";
-import { AuthProvider } from "@/features/auth/AuthProvider";
-import { AuthGate } from "@/features/auth/AuthGate";
+import { App } from "@/App";
 import "@/styles/globals.css";
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -13,7 +12,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <BrowserRouter basename={basename}>
       <TooltipProvider delayDuration={300}>
-        <AuthProvider><AuthGate /></AuthProvider>
+        <App />
         <Toaster
           theme="system"
           position="bottom-right"

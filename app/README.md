@@ -11,16 +11,12 @@ publication dates. Resource and topic counts are calculated from the actual libr
 
 - **Content is Markdown, canonical.** `scripts/parse-content.ts` parses `../Library/*.md` into
   `src/data/content.json` at build/dev time. Edit the Markdown → the app updates.
-- **Personal state is private.** Previously saved guest progress remains in this browser's IndexedDB;
-  the configured public site now presents a GitHub sign-in gate before opening the UI. Signed-in users get a separate
-  local cache and a private, revisioned cloud snapshot for cross-device sync. RLS limits cloud rows
-  to their owner, and concurrent edits require an explicit choice instead of silent overwrites.
-  The public Markdown library remains shared and read-only to visitors. Back up personal data from
-  **Settings → Export backup**; GitHub/AI credentials and sync metadata are excluded from downloads.
-- **Static-hostable.** Builds to plain files for GitHub Pages.
-
-The GitHub sign-in gate hides the UI from signed-out visitors, **not** the static files or bundled
-Library data served by GitHub Pages. Do not put confidential documents in the public Library.
+- **The library opens directly.** Anyone with the site URL can read its published resources
+  and source list. Keep confidential material out of the public Markdown and JSON files.
+- **Personal data stays in this browser profile.** Progress, notes, favorites, reviews and local
+  edits use the existing `second-brain` IndexedDB database. The site leaves former per-account
+  caches and cloud snapshots untouched. Anyone using the same browser profile can access its local data.
+- **Static hosting.** GitHub Pages serves the web app without an account service.
 
 ## Develop
 
@@ -55,33 +51,15 @@ Unknown and newly published resource IDs retain the `404.html` fallback until th
 For a project site, use `BASE_PATH=/Second_Brain/ bun run build`. Route shells preserve
 Vite's built absolute asset paths unchanged; the hosting base is not duplicated inside `dist/`.
 
-## Enable private accounts
+## Personal backups and publishing
 
-The account UI is deliberately inactive until the database security rules are installed.
-The project URL and publishable key alone cannot create tables or policies. Never put a database
-password, service-role key, or Supabase secret key into `VITE_*`, Git, or a public issue.
+Use **Settings → Export backup** before clearing browser storage or switching devices.
+Use **Settings → Import backup** in the destination profile to merge an existing backup.
+Backups exclude GitHub and AI credentials and previous cloud sync metadata.
+The old `/account` route opens Settings.
 
-1. In the project's **Supabase Dashboard → SQL Editor**, run the entire
-   [`supabase/migrations/20261012_personal_snapshots.sql`](supabase/migrations/20261012_personal_snapshots.sql).
-   Confirm `public.personal_snapshots` has RLS enabled and four owner-only policies. Do not
-   enable the browser config before this step.
-2. In **Authentication → URL Configuration**, set Site URL to
-   `https://splendor1811.github.io/` and add that exact URL to Redirect URLs. For local testing,
-   add `http://localhost:5273/` as another allowed redirect. Enable GitHub under **Authentication
-   → Sign In / Providers** after creating a GitHub OAuth App with callback URL
-   `https://<project-ref>.supabase.co/auth/v1/callback`. Keep its Client Secret only in Supabase.
-3. For development, copy `.env.example` to `.env.local` and fill the public project URL and
-   publishable key. For GitHub Pages, set repository **Settings → Secrets and variables → Actions
-   → Variables**: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. The workflow already
-   reads them. Rebuild/redeploy after setting the variables.
-4. Sign in with two test emails in separate browser profiles. Confirm each sees only its own
-   Done/Favorite/notes, then edit the same account on two devices and check the conflict prompt.
-   Existing guest data is *not* silently merged into an account; export/import a backup if desired.
-
-GitHub OAuth does not use email Magic Links, so custom SMTP is not required for this sign-in path.
-If adding email sign-in later, configure custom SMTP before inviting arbitrary public users;
-also review Auth rate limits and CAPTCHA for a public deployment. Signed-in data is still cached in that browser profile: avoid shared
-profiles, and use **Sign out** to clear that account's local cache.
+Publishing to the shared library still requires write access to the GitHub repository.
+Only configure publishing credentials in a browser profile you control.
 
 ## Sources and ongoing curation
 

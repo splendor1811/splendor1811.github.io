@@ -9,7 +9,6 @@ import {
   Star,
   Settings,
   Inbox,
-  CircleUserRound,
   type LucideIcon,
 } from "lucide-react";
 
@@ -33,6 +32,5 @@ export const PRIMARY_NAV: NavItem[] = [
 ];
 
 export const FOOTER_NAV: NavItem[] = [
-  { to: "/account", label: "Account", icon: CircleUserRound },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
