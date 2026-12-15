@@ -1,9 +1,12 @@
 # 📚 Library — Frontier AI Research Atlas
 
-A Library organized into 13 AI research domains and one separate area for life, career, and finance. Entries contain a source, a concise learning note, and a publication date when it can be established. Source review, publication time, and capture time are different things.
+A Library organized into 14 AI research domains and one separate area for life, career, and finance. Entries contain a source, a concise learning note, and a publication date when it can be established. Source review, publication time, and capture time are different things.
 
 ## ⭐ Priority queue (read/watch first)
 
+- **[Building RL Environments for Superintelligence](https://preferencemodel.com/blog/building-rl-environments-for-superintelligence/)** — Matching each instruction to a checkable outcome → [[RL Environments & Verifiers]]
+- **[Jev-enomics](https://witheveryday.ai/field-notes/jev-enomics)** — Why a more accurate supplier matcher accepted more wrong answers → [[Decision Models]]
+- **[Current RL Paradigm](https://www.yuggupta.com/blog/current-rl-paradigm)** — Four distillation methods tested against small, revealing baselines → [[Post-Training & Alignment]]
 - **[On-Policy Distillation](https://thinkingmachines.ai/blog/on-policy-distillation/)** — Thinking Machines' OPD research and experiments → [[Post-Training & Alignment]]
 - **[How GPT, Claude, and Gemini are actually trained and served — Reiner Pope](https://www.youtube.com/watch?v=xmkSf5IS-zw)** — training and serving systems talk → [[Post-Training & Alignment]]
 - **[Is Frontier Asynchronous RL Solved?](https://luk-huang.github.io/personal-website/blog/is-frontier-asynchronous-rl-solved.html)** — the training–inference mismatch, surveyed → [[Reinforcement Learning & Reasoning]]
@@ -27,24 +30,35 @@ A Library organized into 13 AI research domains and one separate area for life, 
 |---|---|---:|
 | [[Foundations & Math]] | Math, ML/LLM courses, interviews, engineering foundations | 27 |
 | [[LLM Architecture & Scaling]] | Attention, architectures, scaling laws, pretraining | 52 |
-| [[Post-Training & Alignment]] | SFT, preference optimization, LoRA, distillation, alignment | 65 |
-| [[Reinforcement Learning & Reasoning]] | RL algorithms, reasoning, rewards, RL infrastructure | 100 |
+| [[Post-Training & Alignment]] | SFT, preference optimization, LoRA, distillation, alignment | 66 |
+| [[Reinforcement Learning & Reasoning]] | RL algorithms, reasoning, rewards, RL infrastructure | 102 |
+| [[RL Environments & Verifiers]] | Task design, grading, environment quality and transfer | 4 |
 | [[Diffusion & Flow Matching]] | Diffusion theory, flow matching, VAEs, text and video generation | 47 |
-| [[Voice & Audio]] | ASR, TTS, audio representations, streaming speech | 45 |
+| [[Voice & Audio]] | ASR, TTS, audio representations, streaming speech | 46 |
 | [[Vision & Multimodal]] | Vision encoders, video architectures, OCR, multimodal interaction | 13 |
 | [[Agents, Memory & Retrieval]] | Agent foundations, harnesses, context, memory, tool use | 26 |
 | [[Inference & Serving]] | Inference engines, decoding, KV caches, distributed serving | 119 |
 | [[Distributed Training]] | DDP/FSDP, ZeRO, tensor and pipeline parallelism, training systems | 40 |
 | [[GPU, CUDA & Kernels]] | CUDA, Triton, matmul, FlashAttention, profiling, hardware | 75 |
-| [[Decision Models]] | Typed decisions, Jev, routing, calibration, thresholds, failure analysis | 16 |
+| [[Decision Models]] | Typed decisions, Jev, routing, calibration, thresholds, failure analysis | 17 |
 | [[Data & Evaluation]] | Training data, human annotation, judges, verifiers, evaluation | 34 |
-| [[Life, Career & Finance]] | Personal finance, career growth, habits, reflective self-development | 3 |
+| [[Life, Career & Finance]] | Personal finance, career growth, habits, reflective self-development | 4 |
 
-*Total: 662 entries across 14 topics. All original resource IDs are retained when an entry moves domains, preserving notes, highlights, favorites, and reading progress. Existing duplicate entries remain separate for the same reason.*
+*Total: 672 entries across 15 topics. All original resource IDs are retained when an entry moves domains, preserving notes, highlights, favorites, and reading progress. Existing duplicate entries remain separate for the same reason.*
 
 Publishers are sources, not domains: use the Source filter to collect Thinking Machines, Lilian Weng, or other publishers. Each resource has one primary subject; cross-domain relationships are stored in provenance. RL is a method and post-training is a training stage, so a resource may connect to both without being duplicated.
 
 ## Source review and intake
+
+### December 15, 2026
+
+The latest check added 47 X reposts and 13 LinkedIn saves above the November 29 checkpoints. The X timeline and date-filtered searches together identified 47 distinct reposts. Each appeared under the owner’s repost filter in a single calendar day in Vietnam. LinkedIn showed 668 saved posts and exposed their order without a save timestamp.
+
+For this first X Bookmarks check, the two posts published since November 29 are included in bookmark order. Publication is used only to limit coverage. The save dates remain unknown. Future checks can stop at the previous checkpoint.
+
+Of 62 new references, ten have new reading notes, two lead to resources already listed, and 50 are queued for review. The ten notes cover eight complete articles, a repository README and a project collection. The inbox preserves separate discovery links for the same work. Coverage is limited to visible results.
+
+### Earlier checks
 
 The October 10, 2026 refresh added 74 substantive sources from the captured Edge tabs, 9 missing Lilian Weng articles, and 2 separately identified official-documentation alternatives. Notes were grounded in inspected abstracts, documentation, READMEs, or relevant article sections. This does **not** mean every paper, lecture, experiment, or linked resource was fully read or reproduced.
 

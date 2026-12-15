@@ -6,6 +6,12 @@ Speech recognition, speech synthesis, audio representations, and spoken interact
 
 ### Speech recognition
 
+<!-- resource-id: voice-audio__giving-speech-understanding-to-text-llms -->
+- **[Giving Speech Understanding to Text LLMs Without Training](https://erogol.substack.com/p/giving-speech-understanding-to-text)** · `Blog` · Eren Gölge · *2026-12-14*
+  A linear map fitted on 60 text documents transfers speech representations into frozen language models. Qwen3 answered 13 of 15 spoken questions correctly. Transcribing first still did better, and the map lost cues such as music and applause.
+  *Key concepts:* Speech recognition, Representation transfer, Ridge regression, Audio encoders
+
+
 <!-- resource-id: voice-audio__speech-to-text-from-scratch -->
 - **[Speech-to-Text Transformer from Scratch](https://blogs.mayankpratapsingh.in/chapters/speech-to-text-from-scratch)** · `Blog` · Mayank Pratap Singh · *—*
   A PyTorch-oriented walkthrough of an ASR pipeline combining acoustic feature processing, convolutional and Transformer components, vector quantization, and CTC training. It is useful for following data and tensor transformations through a speech recognizer; training results were not reproduced.

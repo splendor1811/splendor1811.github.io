@@ -16,6 +16,7 @@ export const TOPIC_STYLES: TopicStyle[] = [
   { slug: "llm-architecture-scaling-laws", title: "LLM Architecture & Scaling", color: "#EF78B7", icon: "Layers", short: "Architecture" },
   { slug: "post-training-alignment", title: "Post-Training & Alignment", color: "#A35BF0", icon: "GitFork", short: "Post-training" },
   { slug: "reinforcement-learning", title: "Reinforcement Learning & Reasoning", color: "#62C889", icon: "Target", short: "RL & reasoning" },
+  { slug: "rl-environments-verifiers", title: "RL Environments & Verifiers", color: "#129879", icon: "ListChecks", short: "RL environments" },
   { slug: "diffusion-flow-matching", title: "Diffusion & Flow Matching", color: "#BC82F4", icon: "Waves", short: "Diffusion" },
   { slug: "voice-audio", title: "Voice & Audio", color: "#36A7A0", icon: "AudioLines", short: "Voice & audio" },
   { slug: "vision-multimodal", title: "Vision & Multimodal", color: "#7792EE", icon: "ScanEye", short: "Vision" },

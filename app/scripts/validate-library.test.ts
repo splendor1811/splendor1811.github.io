@@ -15,6 +15,20 @@ function fixture() {
 }
 
 describe("public library reference validation", () => {
+  test("checks activity dates against the Vietnam calendar day of the capture", () => {
+    const data = fixture();
+    const item = { ...data.intake.entries[0], id: "x-repost-123", capturedAt: "2026-12-14T17:00:00Z", activityDay: "2026-12-15", sourceOrder: 1 };
+    const check = (patch: Record<string,unknown>) =>
+      validateLibraryReferences({...data,intake:{...data.intake,entries:[{...item,...patch}]}});
+    expect(() => check({})).not.toThrow();
+    expect(() => check({activityDay:"2026-12-16"})).toThrow("cannot follow capture");
+    expect(() => check({activityDay:"2026-12-15T07:00:00Z"})).toThrow("YYYY-MM-DD");
+    expect(() => check({id:"edge-123"})).toThrow("social source");
+    expect(() => check({sourceOrder:-1})).toThrow("source order");
+    expect(() => validateLibraryReferences({...data,intake:{...data.intake,coverage:{
+      reviewFrom:"2026-12-15",reviewThrough:"2026-11-29",
+    }}})).toThrow("ends before it begins");
+  });
   test("accepts a coherent sourced library and empty optional sidecars", () => {
     expect(() => validateLibraryReferences(fixture())).not.toThrow();
     expect(() => validateLibraryReferences({ ...fixture(), provenance: {}, intake: { updatedAt: null, coverage: {}, entries: [] } })).not.toThrow();

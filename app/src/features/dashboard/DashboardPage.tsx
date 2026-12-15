@@ -1,165 +1,131 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
-import { ArrowUpRight, ArrowRight, Search, BookOpen, Bookmark, Repeat, Network, Plus, Clock3 } from "lucide-react";
+import { Search, BookOpen, BookMarked, Repeat2, Bookmark, Layers, Library, Plus } from "lucide-react";
 import { PageContainer } from "@/components/PageHeader";
 import { TopicIcon } from "@/components/TopicIcon";
 import { ResourceRow } from "@/components/ResourceRow";
-import { Button, Kbd } from "@/components/ui/primitives";
+import { Button } from "@/components/ui/primitives";
 import { topics, topicBySlug, priorityQueue } from "@/lib/content";
-import { useResources, usePendingIds, useAddedTimestamps } from "@/hooks/publishing";
+import { useResources, useAddedTimestamps } from "@/hooks/publishing";
 import { useProgressMap, useReviewCount } from "@/hooks/personal";
 import { db } from "@/lib/db";
-import { formatDate } from "@/lib/utils";
-import { intake } from "@/lib/intake";
-import { compareRecentlyAdded, recentPendingReposts } from "@/lib/recent";
-import atlasConstellation from "@/assets/research-constellation.webp";
+import { getIntakeOrigin, intake, latestCheck as date, reviewPeriod } from "@/lib/intake";
+import { calendarLabel, captureDay, timelineGroups } from "@/lib/source-timeline";
+import { compareRecentlyAdded } from "@/lib/recent";
+import { cn } from "@/lib/utils";
+
+const feeds = [
+  {origin:"x", name:"X reposts", Icon:Repeat2},
+  {origin:"bookmarks", name:"X bookmarks", Icon:Bookmark},
+  {origin:"linkedin", name:"LinkedIn saved", Icon:BookMarked},
+] as const;
+const batch = intake.entries.filter(e => date && captureDay(e.capturedAt) === date);
+const highlightedIds = new Set(batch.map(e=>e.resourceId).filter(Boolean));
+const trending = timelineGroups(batch.filter(e=>e.domainSlug),true).slice(0,5);
 
 export function DashboardPage() {
   const navigate = useNavigate();
   const resources = useResources();
-  const pending = usePendingIds();
   const addedAt = useAddedTimestamps();
   const progress = useProgressMap();
   const reviews = useReviewCount();
   const [query, setQuery] = useState("");
+  const [selection,setSelection] = useState("");
   const notes = useLiveQuery(async () => (await db.notes.toArray()).filter(n => n.body.trim()).length, [], 0);
   const reading = resources.filter(r => progress.get(r.id) === "reading");
-  const complete = resources.filter(r => progress.get(r.id) === "completed").length;
-  const seen = new Set<string>();
-  const picks = [...priorityQueue.map(p => resources.find(r => r.url === p.url)), ...resources.filter(r => r.markers.startHere || r.markers.star)]
-    .filter((r): r is typeof resources[number] => !!r && !seen.has(r.id) && !!seen.add(r.id));
-  const spotlight = reading[0] ?? picks.find(r => progress.get(r.id) !== "completed") ?? resources[0];
-  const desk = (reading.length ? reading : picks).filter(r => r.id !== spotlight?.id).slice(0, 4);
-  const domainCounts = topics.map(t => ({...t, count: resources.filter(r => r.topicSlug === t.slug).length}));
-  const recent = [...resources].sort((a,b) => compareRecentlyAdded(a,b,addedAt)).slice(0, 3);
-  const newReposts = recentPendingReposts(intake.entries);
+  const byUrl = new Map(resources.map(r=>[r.url,r]));
+  const priorities = priorityQueue.flatMap(p=>byUrl.get(p.url) ?? []);
+  const picks = [...new Set([...priorities, ...resources.filter(r=>r.markers.star)])];
+  const fresh = picks.filter(r=>highlightedIds.has(r.id));
+  const choices = (fresh.length ? fresh : picks).slice(0,3);
+  const spotlight = choices.find(r=>r.id===selection) ?? choices.find(r=>progress.get(r.id)!=="completed") ?? choices[0];
+  const recent = [...resources].sort((a,b)=>compareRecentlyAdded(a,b,addedAt)).slice(0,4);
+  const topic = spotlight && topicBySlug.get(spotlight.topicSlug);
 
-  return <PageContainer>
-    <div className="mb-8 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] font-semibold uppercase tracking-[.12em] text-muted-foreground">
-      <span className="pulse-chip bg-accent">Live knowledge signal</span>
-      <span>{new Intl.DateTimeFormat("en", {weekday:"long", day:"numeric", month:"long", year:"numeric"}).format(new Date())}</span>
-    </div>
-    <section className="grid items-center gap-8 xl:grid-cols-[1.05fr_1fr]">
-      <div className="min-w-0 pb-2 pt-2">
-        <p className="rail mb-4 text-primary">Observe · connect · understand</p>
-        <h1 className="font-display text-[clamp(3.25rem,6.2vw,6.5rem)] font-semibold leading-[.94] tracking-[-0.055em]">Your research.<br/><span className="pulse-highlight">In motion.</span></h1>
-        <p className="mt-7 max-w-[48ch] text-lg leading-relaxed text-muted-foreground">Track the ideas shaping modern AI. Connect papers, courses and field notes into one living knowledge system.</p>
-        <form onSubmit={e => {e.preventDefault();navigate("/library"+(query.trim()?"?q="+encodeURIComponent(query.trim()):""));}} className="mt-8 flex min-w-0 items-center gap-3 rounded-lg border-2 border-border bg-surface p-2 pl-4 shadow-raised">
-          <Search size={22} className="text-primary"/>
-          <input aria-label="Search your research library" value={query} onChange={e=>setQuery(e.target.value)} placeholder="What are you exploring?" className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-faint"/>
-          <Button type="submit" size="icon" aria-label="Search library"><ArrowRight size={20}/></Button>
-        </form>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
-          <span className="font-mono font-semibold uppercase tracking-wider">Explore</span>
-          {topics.filter(t=>["reinforcement-learning","diffusion-flow-matching","efficient-inference-serving"].includes(t.slug)).map(t=><Link key={t.slug} to={"/topics/"+t.slug} className="pulse-link inline-flex min-h-11 min-w-11 items-center justify-center">{t.short}</Link>)}
-          <span className="ml-auto hidden items-center gap-1.5 sm:flex"><Kbd>⌘ K</Kbd> quick search</span>
-        </div>
+  return <PageContainer className="max-w-[1220px]">
+    <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Reading desk</h1>
+        <Link to="/sources?when=latest" className="mt-1 inline-flex min-h-10 items-center gap-2 text-sm font-semibold underline underline-offset-4 lg:hidden">
+          {batch.length} new sources · {reviewPeriod}
+        </Link>
       </div>
-      <div className="pulse-panel relative hidden min-w-0 overflow-hidden xl:block">
-        <div className="atlas-surface absolute inset-0"/>
-        <img src={atlasConstellation} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-multiply dark:mix-blend-screen"/>
-        <div className="relative flex items-center justify-between px-5 pt-5"><span className="pulse-chip bg-[#bc82f4]"><Network size={14}/> Knowledge map</span><Link to="/graph" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-border bg-accent shadow-subtle" aria-label="Explore knowledge graph"><ArrowUpRight size={20}/></Link></div>
-        <KnowledgeAtlas count={resources.length}/>
-        <p className="relative px-5 pb-5 text-xs text-muted-foreground">Connections follow the related topics in your library.</p>
-      </div>
-    </section>
+      <form onSubmit={e=>{e.preventDefault();navigate("/library"+(query.trim()?"?q="+encodeURIComponent(query.trim()):""));}}
+        className="hidden w-full items-center gap-2 rounded-lg border border-border bg-surface py-0.5 pl-4 pr-1 sm:flex sm:w-80">
+        <input aria-label="Search your research library" value={query} onChange={e=>setQuery(e.target.value)} placeholder={"Search "+resources.length+" resources"} className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"/>
+        <Button type="submit" size="icon" variant="ghost" aria-label="Search library"><Search size={19}/></Button>
+      </form>
+    </header>
 
-    <div className="my-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-      {[{label:"Resources collected",value:resources.length,to:"/library"},{label:"Research topics",value:topics.length,to:"/topics"},{label:"Currently reading",value:reading.length,to:"/library?status=reading"},{label:"Notes written",value:notes,to:"/activity"}].map(s=>
-        <Link key={s.label} to={s.to} className="pulse-panel-sm group flex min-h-[100px] flex-col justify-center gap-1 px-4 transition-transform hover:-translate-y-1">
-          <span className="font-display text-4xl font-semibold tabular-nums tracking-tight group-hover:text-primary">{s.value}</span><span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{s.label}</span>
-        </Link>)}
-    </div>
-
-    <DomainPulseChart domains={domainCounts} total={resources.length} />
-
-    <div className="mt-10 grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1.65fr)_minmax(260px,1fr)]">
-      <section className="min-w-0">
-        <div className="mb-4 flex items-center justify-between gap-3"><h2 className="font-display text-xl font-semibold tracking-tight">{reading.length ? "Back to your reading desk" : "A good place to begin"}</h2><Link to="/library?star=1" className="flex min-h-11 items-center gap-1 text-xs font-medium text-primary">Reading picks <ArrowUpRight size={15}/></Link></div>
-        {spotlight && <article className="pulse-panel relative overflow-hidden bg-[#ffd21e] p-5 sm:p-7">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-foreground"><BookOpen size={16}/>{reading.length?"Continue reading":"From your priority queue"}<span className="ml-auto rounded-full border-2 border-border bg-surface px-2 py-1">{spotlight.type}</span></div>
-          <h3 className="mt-5 max-w-[32ch] font-display text-[clamp(1.3rem,2vw,1.75rem)] font-semibold leading-snug tracking-tight"><Link to={"/resource/"+spotlight.id} className="hover:text-primary">{spotlight.title}</Link></h3>
-          <p className="mt-3 line-clamp-3 max-w-[62ch] text-sm leading-relaxed text-foreground/70">{spotlight.summary}</p>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><span className="text-xs text-muted-foreground">{spotlight.source} · {formatDate(spotlight.dateRaw,spotlight.dateSort)}</span><Button asChild><Link to={"/resource/"+spotlight.id}>Open reading notes <ArrowUpRight size={16}/></Link></Button></div>
-        </article>}
-        <div className="mt-4 divide-y divide-border">{desk.map((r,index)=><ResourceRow key={r.id} resource={r} pending={pending.has(r.id)} tone={index}/>)}</div>
-      </section>
-      <aside className="min-w-0">
-        <div className="mb-4 flex items-center justify-between"><h2 className="font-display text-xl font-semibold tracking-tight">Explore a topic</h2><Link to="/topics" className="flex min-h-11 items-center gap-1 text-xs font-medium text-primary">View all <ArrowUpRight size={15}/></Link></div>
-        <div className="pulse-panel-sm divide-y-2 divide-border overflow-hidden px-4">{[...domainCounts].sort((a,b)=>b.count-a.count).slice(0,6).map((t,index)=>
-          <Link key={t.slug} to={"/topics/"+t.slug} className="group flex min-h-[72px] items-center gap-3 py-3">
-            <span className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-border text-foreground ${["bg-[#3b6ff5]","bg-[#ff8a1f]","bg-[#62c889]","bg-[#bc82f4]","bg-[#ff7277]","bg-[#ffd21e]"][index]}`}><TopicIcon name={t.icon} size={19}/></span>
-            <span className="min-w-0 flex-1"><span className="block text-sm font-medium group-hover:text-primary">{t.title}</span><span className="mt-1 block text-xs text-muted-foreground">{t.count} resources</span></span><ArrowUpRight size={16} className="text-faint"/>
-          </Link>)}</div>
-        <div className="pulse-panel-sm mt-5 bg-[#bc82f4] p-5 text-foreground">
-          <div className="flex items-center gap-2 text-sm font-medium"><Bookmark size={17} className="text-primary"/> Your reading practice</div>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{complete ? complete+" resources completed. Every note adds a connection." : "Mark a resource as reading, capture a thought, and make it yours."}</p>
-          <Link to={reviews.due ? "/review" : "/roadmap"} className="mt-3 flex min-h-11 items-center gap-2 text-sm font-medium text-primary"><Repeat size={16}/>{reviews.due ? reviews.due+" resources due for review" : "Find a learning path"}<ArrowUpRight size={15}/></Link>
+    {reading[0] && <Link className="mb-5 flex min-h-12 items-center gap-3 rounded-lg border border-border/30 bg-surface px-4 py-2 hover:border-border" to={"/resource/"+reading[0].id}>
+      <BookOpen size={18}/><span className="shrink-0 text-sm font-semibold">Continue reading</span><span className="truncate">{reading[0].title}</span>
+    </Link>}
+    <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(280px,1fr)]">
+      {spotlight && <section className="pulse-panel flex min-w-0 flex-col overflow-hidden" aria-label="Reading picks">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/30 bg-accent px-5 py-3 text-accent-foreground sm:px-6">
+          <h2 className="inline-flex items-center gap-2 font-display text-xl font-semibold"><BookOpen size={19}/>Read first</h2>
+          <span className="text-sm font-semibold">{fresh.length ? calendarLabel(date) : "Priority queue"}</span>
         </div>
-      </aside>
-    </div>
-    {newReposts.length > 0 && <section className="mt-9 border-t border-border pt-6" aria-labelledby="new-reposts-heading">
-      <div className="mb-2 flex items-center justify-between gap-3"><div><h2 id="new-reposts-heading" className="font-display text-xl font-semibold">New reposts to review</h2><p className="mt-1 text-xs text-muted-foreground">Discovered recently; source material has not yet been reviewed for the Library.</p></div><Link to="/sources?origin=x&status=needs-review" className="flex min-h-11 items-center gap-1 text-xs font-medium text-primary">Source inbox <ArrowUpRight size={15}/></Link></div>
-      <div className="grid gap-3 md:grid-cols-3">{newReposts.map(entry => <article key={entry.id} className="min-w-0 rounded-xl border border-border bg-surface p-4">
-        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"><Clock3 size={14}/> Awaiting source review</span>
-        <h3 className="mt-2 text-sm font-semibold leading-relaxed"><a href={entry.url} target="_blank" rel="noreferrer" className="hover:text-primary">{entry.title} <ArrowUpRight size={14} className="inline"/></a></h3>
-        <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted-foreground">{entry.note}</p>
-      </article>)}</div>
-    </section>}
-    <section className="mt-9 border-t border-border pt-6">
-      <div className="mb-2 flex items-center justify-between gap-3"><div><h2 className="font-display text-xl font-semibold">Recently added to your Library</h2><p className="mt-1 text-xs text-muted-foreground">Ordered by when each source entered the Library, not its publication date.</p></div><Link to="/library?sort=added" className="flex min-h-11 items-center text-xs font-medium text-primary">Browse all <ArrowUpRight size={15}/></Link></div>
-      <div className="divide-y divide-border">{recent.map((r,index)=><ResourceRow key={r.id} resource={r} addedAt={addedAt.get(r.id)} tone={index}/>)}</div>
-    </section>
-    <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 text-xs text-muted-foreground"><span>Second Brain · Built around your curiosity.</span><Link to="/add" className="flex min-h-11 items-center gap-2 text-primary"><Plus size={16}/> Save something worth reading</Link></footer>
-  </PageContainer>;
-}
-
-function DomainPulseChart({domains,total}: {domains: Array<(typeof topics)[number] & {count:number}>; total:number}) {
-  const rows=[...domains].sort((a,b)=>b.count-a.count).slice(0,9);
-  const max=Math.max(...rows.map(row=>row.count));
-  const colors=["#3b6ff5","#ff8a1f","#2f8f5b","#a35bf0","#e5484d","#ffd21e","#36a7a0","#ef78b7","#7792ee"];
-  return <section className="pulse-panel overflow-hidden" aria-labelledby="domain-pulse-title">
-    <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-border px-5 py-4 sm:px-6">
-      <div><p className="rail text-primary">Library distribution</p><h2 id="domain-pulse-title" className="mt-1 font-display text-2xl font-semibold">Research signal by domain</h2></div>
-      <div className="flex items-baseline gap-2"><span className="font-display text-4xl font-semibold tabular-nums">{total}</span><span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">total sources</span></div>
-    </div>
-    <div className="atlas-surface overflow-x-auto px-4 pb-5 pt-7 sm:px-6" aria-label="Scrollable chart of the nine largest research domains">
-      <div className="relative min-w-[680px]">
-        <div className="absolute inset-x-0 bottom-[74px] top-0 grid grid-rows-4" aria-hidden>{[0,1,2,3].map(line=><span key={line} className="border-t border-foreground/10" />)}</div>
-        <div className="relative grid h-[230px] grid-cols-9 items-end gap-4">
-          {rows.map((row,index)=><Link key={row.slug} to={`/topics/${row.slug}`} className="group flex h-full min-w-0 flex-col justify-end" aria-label={`${row.title}: ${row.count} resources`}>
-            <span className="mb-2 text-center font-mono text-[10px] font-semibold tabular-nums text-foreground">{row.count}</span>
-            <span className="mx-auto w-full max-w-14 rounded-t-md border-2 border-b-0 border-border transition-all group-hover:-translate-y-1 group-hover:brightness-105" style={{height:`${Math.max(24,row.count/max*138)}px`,backgroundColor:colors[index]}} />
-            <span className="flex h-[62px] items-start justify-center border-t-2 border-border pt-2 text-center font-mono text-[9px] font-semibold uppercase leading-tight tracking-tight text-muted-foreground">{row.short}</span>
+        <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <div role="group" aria-label="Choose a reading pick" className="mb-4 flex flex-wrap gap-2">
+            {choices.map(r=><button key={r.id} type="button" aria-pressed={r.id===spotlight.id} onClick={()=>setSelection(r.id)}
+              className={cn("min-h-11 rounded-full border px-3 text-sm font-semibold",r.id===spotlight.id?"border-foreground bg-foreground text-background":"border-border/40 hover:bg-muted")}>
+              {topicBySlug.get(r.topicSlug)?.short ?? r.type}
+            </button>)}
+          </div>
+          <div aria-live="polite">
+            <p className="text-sm text-muted-foreground">{spotlight.type} · {spotlight.source}</p>
+            <h3 className="mt-2 max-w-[34ch] font-display text-3xl font-semibold leading-[1.12] tracking-tight"><Link to={"/resource/"+spotlight.id} className="hover:underline">{spotlight.title}</Link></h3>
+            <p className="mb-5 mt-3 max-w-[65ch] text-[17px] leading-relaxed">{spotlight.summary}</p>
+          </div>
+          <div className="mt-auto flex flex-wrap items-center gap-4">
+            <Link to={"/resource/"+spotlight.id} className="inline-flex min-h-11 items-center rounded-lg bg-foreground px-4 font-semibold text-background">Reading notes</Link>
+            <a className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={spotlight.url} target="_blank" rel="noreferrer">Original {spotlight.type==="Blog"?"article":"source"}</a>
+            {topic && <Link className="ml-auto inline-flex min-h-11 items-center text-sm font-semibold hover:underline" to={"/topics/"+topic.slug}>Explore topic</Link>}
+          </div>
+        </div>
+      </section>}
+      <aside className="min-w-0 rounded-xl border border-border/40 bg-surface p-5 sm:p-6">
+        <h2 className="font-display text-2xl font-semibold">Latest check</h2>
+        <p className="mt-1 text-base text-muted-foreground">{reviewPeriod} · {batch.length} new sources</p>
+        <div className="my-4 divide-y divide-border/20 border-y border-border/20">
+          {feeds.map(({origin,name,Icon})=><Link key={origin} to={"/sources?origin="+origin+"&when=latest"} className="flex min-h-14 items-center gap-3 font-semibold hover:underline">
+            <Icon size={19}/>{name}<span className="ml-auto tabular-nums">{batch.filter(e=>getIntakeOrigin(e)===origin).length}</span>
           </Link>)}
         </div>
-      </div>
+        <p className="text-sm leading-relaxed text-muted-foreground">Reposts use the day you shared them. For saves without a date, the inbox shows when they first appeared here.</p>
+        <Link to="/sources?when=latest" className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border font-semibold hover:bg-muted"><Layers size={17}/>Browse by date or topic</Link>
+      </aside>
     </div>
-  </section>;
-}
 
-function KnowledgeAtlas({count}: {count:number}) {
-  const pastels=["#c9d8ff","#ffd0e5","#dec7fa","#c7ebd3","#e5cff8","#bde7e2","#d1d9fb","#c8dafa","#ffd5ad","#bee4e1","#ffeb91","#ffbec1","#c2e1cc","#ffdcad"];
-  const nodes = topics.map((t,i) => ({...t,tone:pastels[i%pastels.length],x:300+235*Math.cos(i/topics.length*Math.PI*2-Math.PI/2),y:210+165*Math.sin(i/topics.length*Math.PI*2-Math.PI/2)}));
-  const positions = new Map(nodes.map(n=>[n.slug,n]));
-  const edges = new Set<string>();
-  return <svg viewBox="0 0 600 420" className="relative w-full" role="img" aria-labelledby="atlas-title atlas-description">
-    <title id="atlas-title">Your research topics</title><desc id="atlas-description">{topics.length} topics connected by the related-topic links in your library. Open the knowledge graph to explore.</desc>
-    {nodes.flatMap(n=>n.relatedSlugs.map(slug=> {
-      const to=positions.get(slug); const key=[n.slug,slug].sort().join(":");
-      if(!to||edges.has(key)) return null; edges.add(key);
-      return <path key={key} d={`M ${n.x} ${n.y} Q 300 210 ${to.x} ${to.y}`} stroke={n.color} strokeOpacity=".34" strokeWidth="1.6" fill="none"/>;
-    }))}
-    <circle cx="305" cy="215" r="49" fill="hsl(var(--foreground))"/>
-    <circle cx="300" cy="210" r="49" fill="#ffd21e" stroke="hsl(var(--foreground))" strokeWidth="3"/>
-    <text x="300" y="208" textAnchor="middle" fill="hsl(var(--accent-foreground))" fontSize="28" fontWeight="600" fontFamily="Fredoka, sans-serif">{count}</text>
-    <text x="300" y="228" textAnchor="middle" fill="hsl(var(--accent-foreground))" fontSize="12" fontFamily="Source Sans 3, sans-serif">resources</text>
-    {nodes.map(n=><g key={n.slug}>
-      <rect x={n.x-37} y={n.y-13} width="78" height="32" rx="9" fill="hsl(var(--foreground))"/>
-      <rect x={n.x-40} y={n.y-16} width="78" height="32" rx="9" fill={n.tone} stroke="hsl(var(--border))" strokeWidth="2"/>
-      <circle cx={n.x-32} cy={n.y-8} r="3.5" fill={n.color} stroke="hsl(var(--border))" strokeWidth="1"/>
-      <text x={n.x} y={n.y+4} textAnchor="middle" fontSize="10.5" fontWeight="600" fontFamily="Fredoka, sans-serif" fill="hsl(var(--foreground))">{topicBySlug.get(n.slug)?.short}</text>
-    </g>)}
-  </svg>;
+    <div className="mt-9 grid min-w-0 items-start gap-7 lg:grid-cols-[minmax(0,1.65fr)_minmax(280px,1fr)]">
+      <section className="min-w-0">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 border-b border-border pb-2">
+          <h2 className="font-display text-2xl font-semibold">{reading.length ? "In progress" : "Recently added"}</h2>
+          <Link to={reading.length?"/library?status=reading":"/library?sort=added"} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline"><Library size={16}/>View library</Link>
+        </div>
+        <div className="divide-y divide-border/30">{(reading.length?reading.slice(0,4):recent).map((r,index)=><ResourceRow key={r.id} resource={r} addedAt={addedAt.get(r.id)} tone={index}/>)}</div>
+      </section>
+      <section className="min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 border-b border-border pb-2">
+          <h2 className="font-display text-2xl font-semibold">Topics in this update</h2>
+          <Link to="/sources?when=latest&group=topic" className="inline-flex min-h-11 items-center text-sm font-semibold hover:underline">View all</Link>
+        </div>
+        {trending.map(({key,items})=>{
+          const domain = topicBySlug.get(key);
+          return domain && <Link key={key} to={"/sources?when=latest&domain="+key} className="group flex min-h-14 items-center gap-3 border-b border-border/20 py-2">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border/30" style={{backgroundColor:domain.color+"38"}}><TopicIcon name={domain.icon} size={17}/></span>
+            <span className="font-semibold group-hover:underline">{domain.title}</span>
+            <span className="ml-auto tabular-nums">{items.length}</span>
+          </Link>;
+        })}
+      </section>
+    </div>
+    <footer className="mt-7 flex flex-wrap items-center gap-x-6 border-t border-border py-3 text-sm font-semibold">
+      {[["/graph", topics.length+" topics on the graph"],["/review",reviews.due+" due for review"],["/activity",notes+" notes"],["/library?star=1","Priority queue"]].map(([to,label])=>
+        <Link key={to} to={to} className="inline-flex min-h-11 items-center hover:underline">{label}</Link>)}
+      <Link to="/add" className="ml-auto inline-flex min-h-11 items-center gap-1 hover:underline"><Plus size={16}/>Save resource</Link>
+    </footer>
+  </PageContainer>;
 }

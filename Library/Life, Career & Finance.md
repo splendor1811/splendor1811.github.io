@@ -5,6 +5,11 @@
 A separate home for practical reading beyond AI research: personal finance, career development, habits, and reflective self-improvement. These essays are perspectives to evaluate in context, not financial or mental-health advice.
 
 ### Personal finance & career
+<!-- resource-id: life-career-finance__jinyan-su-choosing-a-phd -->
+- **[If I Could Do It Again, I’d Still Do a PhD](https://x.com/SuJinyan6/status/2131928463003259117)** · `Blog` · Jinyan Su · *2026-12-13*
+  Su asks what a PhD offered her at graduation, when she had few contacts or clear career options. Choosing her own research questions and learning to say no changed what work she could pursue. She advises weighing the adviser and real job offers against what you still want to learn.
+  *Key concepts:* Graduate research, Career decisions, Mentorship, Research independence
+
 <!-- resource-id: life-career-finance__how-to-build-wealth-as-a-career-person -->
 - **[How to Build Wealth as a Career Person](https://asheradeniyi.com/2026/04/10/how-to-build-wealth-as-a-career-person/)** · `Blog` · Asher Adeniyi / Asher's Blog · *2026-04-10*
   Argues that an employed career can build wealth when growing professional value is paired with retaining income and acquiring assets. The essay distinguishes salary from owned wealth, and covers cross-functional usefulness, documenting outcomes, learning, and avoiding lifestyle inflation. It is a general framework, not a personalized investment recommendation.

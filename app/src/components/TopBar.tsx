@@ -8,7 +8,7 @@ import { PRIMARY_NAV } from "@/lib/nav";
 import { useAuth } from "@/features/auth/AuthProvider";
 import { cn } from "@/lib/utils";
 
-const headlineNav = PRIMARY_NAV.filter(item => ["/", "/library", "/topics", "/roadmap"].includes(item.to));
+const headlineNav = PRIMARY_NAV.filter(item => ["/", "/library", "/topics", "/sources", "/roadmap"].includes(item.to));
 
 export function TopBar() {
   const { setCommandOpen, theme, toggleTheme } = useUI();
@@ -19,7 +19,7 @@ export function TopBar() {
         <Dialog.Trigger asChild><Button variant="outline" size="icon" aria-label="Open all navigation"><Menu size={20} /></Button></Dialog.Trigger>
         <Link to="/" className="min-w-0 flex-1 overflow-hidden rounded-md xl:flex-none"><Logo size={34}/></Link>
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 rounded-full border-2 border-border bg-surface p-1 xl:flex">
-          {headlineNav.map(item => <NavLink key={item.to} to={item.to} end={item.to === "/"} className={({isActive}) => cn("rounded-full px-4 py-2 text-sm font-semibold transition-colors", isActive ? "bg-accent text-foreground" : "hover:bg-muted")}>{item.label}</NavLink>)}
+          {headlineNav.map(item => <NavLink key={item.to} to={item.to} end={item.to === "/"} className={({isActive}) => cn("rounded-full px-3 py-2 text-sm font-semibold transition-colors", isActive ? "bg-accent text-accent-foreground" : "hover:bg-muted")}>{item.to==="/sources"?"Sources":item.label}</NavLink>)}
         </nav>
         <button onClick={() => setCommandOpen(true)} className="hidden h-11 min-w-0 items-center gap-2 rounded-md border-2 border-border bg-surface px-3 text-sm text-muted-foreground shadow-subtle transition-transform hover:-translate-y-0.5 md:flex md:w-[235px]" aria-label="Search resources, topics and concepts">
           <Search size={18} className="text-primary"/><span className="truncate">Search the signal</span><span className="ml-auto"><Kbd>⌘K</Kbd></span>

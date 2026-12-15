@@ -133,6 +133,12 @@ Supervised fine-tuning, preference optimization, parameter-efficient adaptation,
 
 
 ### Distillation: critical analysis & pitfalls
+
+<!-- resource-id: post-training-alignment__current-rl-paradigm -->
+- **[Current RL Paradigm](https://www.yuggupta.com/blog/current-rl-paradigm)** · `Blog` · Yug Gupta · *2026-12-12* · ⭐
+  Gupta compares four ways of teaching from a student’s own attempts. On a tiny arithmetic model, exact action KL reached 83.65% versus 51.50% with sampled gradients. On SVAMP, even the strongest three-seed average fell below the baseline of always answering 4.
+  *Key concepts:* On-policy distillation, Self-distillation, Multi-teacher distillation, Variance
+
 <!-- resource-id: on-policy-distillation__unmasking-on-policy-distillation-where-it-helps-where-it-hurts-and-why -->
 - **[Unmasking On-Policy Distillation: Where It Helps, Where It Hurts, and Why](https://arxiv.org/pdf/2605.10889)** · `Paper` · arXiv · *2026-05-12*
   Provides theory and experiments dissecting when OPD improves vs. degrades a student, tracing the difference to teacher-student distribution mismatch and alignment-score distributions across reasoning and instruction-following tasks.

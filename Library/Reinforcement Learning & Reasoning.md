@@ -178,6 +178,12 @@ Training Agents 3: Reinforcement Learning
 
 
 ### Hands-on & lab writeups
+
+<!-- resource-id: reinforcement-learning__scaling-pretraining-and-rl-sample-efficiency -->
+- **[How scaling pretraining affects RL sample efficiency](https://promontorylabs.com/blog/warm-start-rl/)** · `Blog` · Promontory Labs · *—*
+  Three small Transformers learn tic-tac-toe against the same opponent. At a 97% draw target, the largest model needed 200 PPO episodes after 100 supervised steps versus 800 without pretraining. A short warm-up could slow progress toward the harder 99% target.
+  *Key concepts:* Sample efficiency, PPO, Pretraining, Scaling
+
 <!-- resource-id: reinforcement-learning__how-to-finetune-llms-to-think-with-reinforcement-learning-grpo-from-scratch -->
 - **[How to finetune LLMs to THINK with Reinforcement Learning (GRPO from scratch!)](https://www.youtube.com/watch?v=yGkJj_4bjpE)** · `Video` · Neural Breakdown with AVB (YouTube) · *2025-06-29* · ⚠️unverified
   A from-scratch PyTorch walkthrough of Group Relative Policy Optimization (GRPO), showing how to train small language models to reason step-by-step with RL — the full loop: rollouts, group-relative advantages, reward design, and the policy update.
@@ -435,6 +441,12 @@ Training Agents 3: Reinforcement Learning
   *Key concepts:* RLVR, PyTorch, Reward design, Fine-tuning, Hands-on learning
 
 ### Reward design & robustness
+
+<!-- resource-id: reinforcement-learning__experience-is-more-than-just-reward -->
+- **[Experience Is More Than Just Reward](https://curiosityindulged.blog/posts/experience_more_than_reward)** · `Blog` · Prabhat Nagarajan · *2026-11-29*
+  An agent receives a score and an observation after acting. The observation shows what the action changed, even when the reward is sparse. Nagarajan argues that an agent should learn to predict the parts of the environment that help it reach its goal.
+  *Key concepts:* Reward design, Model-based RL, Auxiliary objectives, Sparse rewards
+
 
 <!-- resource-id: reinforcement-learning__reward-hacking-in-reinforcement-learning -->
 - **[Reward Hacking in Reinforcement Learning](https://lilianweng.github.io/posts/2024-11-28-reward-hacking/)** · `Blog` · Lilian Weng / Lil'Log · *2024-11-28*

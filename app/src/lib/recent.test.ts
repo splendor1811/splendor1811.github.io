@@ -74,7 +74,9 @@ test("earlier repost additions remain present while newer Library imports lead R
     "reinforcement-learning__rollout-training-mismatch-llm-rl",
     "efficient-inference-serving__validated-kubernetes-runtime-nvidia-dynamo",
   ];
-  const sorted = [...resources].sort((a, b) => compareRecentlyAdded(a, b, dates));
+  // Retain the November regression fixture when subsequent imports arrive.
+  const sorted = resources.filter(r => (dates.get(r.id) ?? 0) < Date.parse("2026-12-01T00:00:00+07:00"))
+    .sort((a, b) => compareRecentlyAdded(a, b, dates));
   const newest = sorted.slice(0, novemberLinkedInIds.length);
   expect(new Set(newest.map(resource => resource.id))).toEqual(new Set(novemberLinkedInIds));
   const novemberXBatch = sorted.slice(novemberLinkedInIds.length, novemberLinkedInIds.length + novemberXIds.length);

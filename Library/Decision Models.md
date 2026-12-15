@@ -23,6 +23,12 @@ Models and interfaces that turn state into bounded, machine-consumable decisions
   *Key concepts:* Decision models, Routing, Classification, Natural-language criteria, Small language models, Model-based scoring
 
 ### Evaluation, calibration & limits
+
+<!-- resource-id: decision-models__jev-enomics -->
+- **[Jev-enomics](https://witheveryday.ai/field-notes/jev-enomics)** · `Blog` · Everyday AI · *—* · ⭐
+  On the same supplier requests, a tuned Kev model picked the right match 96% of the time versus Jev’s 89%. Its confident errors slipped through the team’s acceptance rule four times as often. The authors show how to measure wrong accepts alongside review workload and cost.
+  *Key concepts:* Calibration, Brier loss, Confidence thresholds, Selective prediction
+
 <!-- resource-id: decision-models__evaluating-and-benchmarking-jev -->
 - **[Evaluating and Benchmarking the System One Model Jev](https://arxiv.org/abs/2609.37647)** · `Paper` · Tobias Deußer, Rajkumar Ramamurthy, Lorenz Sparrenberg and Rafet Sifa · *2026-09-29* · ⭐
   Evaluates Jev 1.13 zero-shot across 37 datasets and 346,009 requests, with released code and raw responses. The study finds strong classification and selective-prediction results while documenting weaker low-resource language, fine-grained label, rubric, and sequential-control behavior; tuned thresholds materially change binary-task results, so default probabilities should not be treated as deployment-ready policy.

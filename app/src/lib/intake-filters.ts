@@ -9,17 +9,33 @@ export interface IntakeEntry {
   note: string;
   verifiedAt?: string;
   capturedAt?: string;
+  /** Local calendar day from an activity-specific source, never a post timestamp. */
+  activityDay?: string;
+  /** Newest first within a source capture, independent of crawl time. */
+  sourceOrder?: number;
 }
 export interface SourceIntake {
   updatedAt: string | null;
-  coverage: {edgeWindows?:number;edgeTabs?:number;edgeUniqueUrls?:number;xStatus?:string;xComplete?:boolean;linkedinStatus?:string;linkedinComplete?:boolean};
+  coverage: {
+    reviewFrom?: string;
+    reviewThrough?: string;
+    edgeWindows?: number;
+    edgeTabs?: number;
+    edgeUniqueUrls?: number;
+    xStatus?: string;
+    xComplete?: boolean;
+    bookmarkStatus?: string;
+    linkedinStatus?: string;
+    linkedinComplete?: boolean;
+  };
   entries: IntakeEntry[];
 }
 
 export const INTAKE_ORIGINS = [
-  { value: "edge", label: "Edge tabs" },
   { value: "x", label: "X reposts" },
+  { value: "bookmarks", label: "X bookmarks" },
   { value: "linkedin", label: "LinkedIn saved" },
+  { value: "edge", label: "Edge tabs" },
   { value: "lilianweng", label: "Lilian Weng" },
   { value: "followup", label: "Follow-up sources" },
   { value: "other", label: "Other sources" },
@@ -30,6 +46,7 @@ export type IntakeOrigin = typeof INTAKE_ORIGINS[number]["value"];
 /** Acquisition is encoded in stable inventory IDs, not the source's publisher. */
 export function getIntakeOrigin(entry: Pick<IntakeEntry, "id">): IntakeOrigin {
   if (entry.id.startsWith("edge-")) return "edge";
+  if (entry.id.startsWith("x-bookmark-")) return "bookmarks";
   if (entry.id.startsWith("x-")) return "x";
   if (entry.id.startsWith("linkedin-")) return "linkedin";
   if (entry.id.startsWith("lilianweng-")) return "lilianweng";

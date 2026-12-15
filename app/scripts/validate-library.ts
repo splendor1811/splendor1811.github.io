@@ -96,6 +96,14 @@ export function validateLibraryReferences(input: {
   const intake = record(input.intake, "Intake");
   if (intake.updatedAt !== null) recordDate(intake.updatedAt, "Intake.updatedAt");
   const coverage = record(intake.coverage, "Intake.coverage");
+  for (const field of ["reviewFrom", "reviewThrough"]) {
+    if (coverage[field] === undefined) continue;
+    recordDate(coverage[field], "Intake.coverage." + field);
+    if (String(coverage[field]).length !== 10) throw new Error("Expected a calendar day for " + field);
+  }
+  if (typeof coverage.reviewFrom === "string" && typeof coverage.reviewThrough === "string" && coverage.reviewFrom > coverage.reviewThrough) {
+    throw new Error("Intake review range ends before it begins");
+  }
   for (const key of ["edgeWindows", "edgeTabs", "edgeUniqueUrls"]) {
     const count = coverage[key];
     if (count !== undefined && (typeof count !== "number" || !Number.isSafeInteger(count) || count < 0)) {
@@ -103,6 +111,7 @@ export function validateLibraryReferences(input: {
     }
   }
   if (coverage.xStatus !== undefined && typeof coverage.xStatus !== "string") throw new Error("Intake.coverage.xStatus must be a string");
+  if (coverage.bookmarkStatus !== undefined) text(coverage.bookmarkStatus, "Intake.coverage.bookmarkStatus");
   if (coverage.xComplete !== undefined && typeof coverage.xComplete !== "boolean") throw new Error("Intake.coverage.xComplete must be a boolean");
   if (coverage.linkedinStatus !== undefined && typeof coverage.linkedinStatus !== "string") throw new Error("Intake.coverage.linkedinStatus must be a string");
   if (coverage.linkedinComplete !== undefined && typeof coverage.linkedinComplete !== "boolean") throw new Error("Intake.coverage.linkedinComplete must be a boolean");
@@ -117,6 +126,18 @@ export function validateLibraryReferences(input: {
     validatePublicReference(entry.url, `Intake ${id}.url`);
     if (entry.verifiedAt !== undefined) recordDate(entry.verifiedAt, `Intake ${id}.verifiedAt`);
     if (entry.capturedAt !== undefined) recordDate(entry.capturedAt, `Intake ${id}.capturedAt`);
+    if (entry.activityDay !== undefined) {
+      recordDate(entry.activityDay, `Intake ${id}.activityDay`);
+      if (String(entry.activityDay).length !== 10 || !/^(x-repost-|x-bookmark-|linkedin-saved-)/.test(id)) {
+        throw new Error(`Intake ${id}.activityDay requires a social source and a YYYY-MM-DD date`);
+      }
+      if (typeof entry.capturedAt === "string" && Date.parse(entry.activityDay + "T00:00:00+07:00") > Date.parse(entry.capturedAt)) {
+        throw new Error(`Intake ${id}.activityDay cannot follow capture`);
+      }
+    }
+    if (entry.sourceOrder !== undefined && (typeof entry.sourceOrder !== "number" || !Number.isSafeInteger(entry.sourceOrder) || entry.sourceOrder < 1)) {
+      throw new Error(`Invalid intake source order for ${id}`);
+    }
     if (typeof entry.status !== "string" || !["imported", "existing", "needs-review"].includes(entry.status)) throw new Error(`Intake ${id}.status is invalid`);
     if (entry.domainSlug !== undefined) domain(entry.domainSlug, `Intake ${id}.domainSlug`);
     if (entry.resourceId !== undefined || entry.status !== "needs-review") resource(entry.resourceId, `Intake ${id}.resourceId`);
