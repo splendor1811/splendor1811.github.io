@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { canonicalUrl } from "../src/lib/canonical-url";
+import { addRepostRows, collectReposts } from "./repost-intake";
+import { parseSubpage } from "../src/data/parser/parse";
 import { validateLibraryReferences } from "./validate-library";
 
 const repo = resolve(import.meta.dir, "../..");
@@ -118,44 +120,31 @@ async function main() {
     ...content.resources.map((resource: any) => canonicalUrl(resource.url)),
     ...intake.entries.map((entry: any) => canonicalUrl(entry.url)),
   ]);
-  const candidates: Record<string, unknown>[] = [];
+  const candidates: { url: string }[] = [];
+  const edits = new Map<string, string>();
 
   const tab = locateRepostTab();
   if (tab) {
     try {
-      const captured = command("bun", [capturePath, "--window", tab.windowId, "--tab", tab.tabId, "--pages", "60", "--preserve-scroll", "--skip-focused"], { maxBuffer: 8 * 1024 * 1024, timeout: 180_000 });
+      const captured = command("bun", [capturePath, "--window", tab.windowId, "--tab", tab.tabId, "--pages", "250", "--preserve-scroll", "--skip-focused"], { maxBuffer: 8 * 1024 * 1024, timeout: 600_000 });
       const reportLine = captured.split("\n").reverse().find(line => line.startsWith("{"));
       const report = reportLine ? JSON.parse(reportLine) : null;
       if (!report?.output || report.stopReason === "capture-error" || report.stopReason === "scheduled-capture-stopped-when-tab-became-focused") throw new Error("X timeline capture did not complete; details are in the local sync log.");
       const snapshot = JSON.parse(readFileSync(report.output, "utf8"));
-      const seen = new Set(intake.entries.map((entry: any) => entry.id));
-      const roots = snapshot.posts.filter((post: any) => ["You reposted", "Bạn đã đăng lại"].includes(post.socialContext));
-      const relevant = roots.filter((post: any) => {
-        const text = `${post.text ?? ""} ${post.links?.map((link: any) => link.label).join(" ") ?? ""}`;
-        // An external link alone is not enough: finance/lifestyle reposts do
-        // not belong in the public AI research inbox.
-        return /\b(ai|ml|llm|model|training|inference|serving|reinforcement|rlvr|grpo|diffusion|flow matching|gpu|cuda|kernel|agent|benchmark|evaluation|eval|dataset|tokenizer|post-training|distillation|transformer|attention|neural|speech|audio)\b/i.test(text);
-      });
-      for (const post of relevant.slice(0, 50)) {
-        const idPart = post.statusUrl?.match(/\/status\/(\d+)/)?.[1];
-        const author = post.statusUrl?.match(/^https:\/\/x\.com\/([A-Za-z0-9_]{1,15})\/status\//)?.[1];
-        if (!idPart || !author) continue;
-        const id = `x-repost-${idPart}`;
-        if (seen.has(id)) continue;
-        candidates.push({
-          id,
-          capturedAt: checkedAt,
-          title: `X repost for source review · @${author}`,
-          url: post.statusUrl,
-          source: `X · @${author}`,
-          status: "needs-review",
-          note: `Captured automatically from the visible repost timeline on ${now.toISOString().slice(0, 10)}. Check the post, the author’s replies for source links, and any linked material. Exact repost time is unavailable; no technical summary has been reviewed.`,
-        });
-        seen.add(id);
+      const batch = collectReposts(snapshot.posts, new Set(intake.entries.map((entry: {id:string}) => entry.id)), checkedAt);
+      for (const [title, rows] of batch.pages) {
+        const path = resolve(repo, "Library", title + ".md");
+        const markdown = addRepostRows(readFileSync(path, "utf8"), rows);
+        const topic = content.topics.find((t: {title:string}) => t.title === title);
+        const parsed = parseSubpage({ ...topic, markdown });
+        content.resources = content.resources.filter((r: {topicSlug:string}) => r.topicSlug !== topic.slug).concat(parsed.resources);
+        edits.set(path, markdown);
       }
+      candidates.push(...batch.entries);
       results.x = "checked";
-      results.xCandidates = candidates.length;
+      results.xCandidates = batch.entries.length;
     } catch (error) {
+      edits.clear();
       results.x = "skipped";
       results.reason = String(error);
     }
@@ -181,10 +170,13 @@ async function main() {
   }
   intake.entries.push(...candidates);
   intake.updatedAt = checkedAt;
-  intake.coverage.xStatus = `${intake.coverage.xStatus} Weekly sync checked ${checkedAt.slice(0, 10)}; ${candidates.length} unreviewed references were added.`;
+  if (results.xCandidates) {
+    intake.coverage.xStatus = `The weekly check on ${checkedAt.slice(0,10)} added ${results.xCandidates} posts from the visible Reposts tab. Posts enter the Library before review. The visible feed cannot prove full account coverage.`;
+  }
   validateLibraryReferences({ resources: content.resources, topicSlugs: new Set(content.topics.map((topic: any) => topic.slug)), provenance, intake });
+  for (const [path, markdown] of edits) writeFileSync(path, markdown);
   atomicWrite(intakePath, intake);
-  command("git", ["add", "--", "Library/intake.json"]);
+  command("git", ["add", "--", "Library/intake.json", ...edits.keys()]);
   command("git", ["commit", "-m", `Second Brain weekly inbox sync ${checkedAt.slice(0, 10)}`]);
   try {
     command("git", ["-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential", "push", publicRepo, "main"]);

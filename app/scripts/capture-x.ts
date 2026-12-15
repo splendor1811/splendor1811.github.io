@@ -29,6 +29,8 @@ const frames: unknown[] = [];
 let originalScrollY: number | null = null;
 let stopReason = "page-limit";
 let noNew = 0;
+const matchedPosts = new Set<string>();
+let knownInSequence = 0;
 
 function execute(javascript: string) {
   // Direct lookup avoids hundreds of Apple Events when the owner has many tabs.
@@ -50,7 +52,7 @@ function execute(javascript: string) {
   return execFileSync("osascript",["-l","JavaScript","-e",jxa],{encoding:"utf8",timeout:25000,maxBuffer:5*1024*1024}).trim();
 }
 
-const snapshot = `JSON.stringify({url:location.href,title:document.title,scrollY:scrollY,scrollHeight:document.documentElement.scrollHeight,text:document.body.innerText.slice(-1800),articles:[...document.querySelectorAll('article[data-testid="tweet"]')].map(a=>{const date=a.querySelector('time');const status=date?.closest('a')?.href||[...a.querySelectorAll('a[href*="/status/"]')].map(x=>x.href).find(x=>/\\/status\\/\\d+$/.test(x));return {statusUrl:status||null,originalPublishedAt:date?.dateTime||null,repostedAt:null,socialContext:a.querySelector('[data-testid="socialContext"]')?.innerText||'',author:a.querySelector('[data-testid="User-Name"]')?.innerText||'',text:a.querySelector('[data-testid="tweetText"]')?.innerText||'',isTruncated:!!a.querySelector('[data-testid="tweet-text-show-more-link"]'),links:[...a.querySelectorAll('a[href]')].filter(l=>l.href.includes('/status/')||!/^https:\\/\\/(?:www\\.)?(?:x|twitter)\\.com\\//.test(l.href)).map(l=>({url:l.href,label:l.textContent})),quotedText:[...a.querySelectorAll('[data-testid="tweetText"]')].slice(1).map(t=>t.innerText)};})})`;
+const snapshot = `JSON.stringify({url:location.href,title:document.title,scrollY:scrollY,scrollHeight:document.documentElement.scrollHeight,text:document.body.innerText.slice(-1800),articles:[...document.querySelectorAll('article[data-testid="tweet"]')].map(a=>{const date=a.querySelector('time');const status=date?.closest('a')?.href||[...a.querySelectorAll('a[href*="/status/"]')].map(x=>x.href).find(x=>/\\/status\\/\\d+$/.test(x));return {statusUrl:status||null,originalPublishedAt:date?.dateTime||null,repostedAt:null,socialContext:a.querySelector('[data-testid="socialContext"]')?.innerText.trim()||'',author:a.querySelector('[data-testid="User-Name"]')?.innerText||'',text:a.querySelector('[data-testid="tweetText"]')?.innerText||'',isTruncated:!!a.querySelector('[data-testid="tweet-text-show-more-link"]'),links:[...a.querySelectorAll('a[href]')].filter(l=>l.href.includes('/status/')||!/^https:\\/\\/(?:www\\.)?(?:x|twitter)\\.com\\//.test(l.href)).map(l=>({url:l.href,label:l.textContent})),quotedText:[...a.querySelectorAll('[data-testid="tweetText"]')].slice(1).map(t=>t.innerText)};})})`;
 
 function save() {
   const report = {
@@ -84,7 +86,13 @@ try {
       if(!article.statusUrl) continue;
       const id = article.statusUrl.match(/\/status\/(\d+)/)?.[1];
       const inFeed = bookmarks || ["You reposted", "Bạn đã đăng lại"].includes(article.socialContext);
-      if (inFeed && id && known.has(id)) overlap.add(id);
+      if (inFeed && id && !matchedPosts.has(id)) {
+        matchedPosts.add(id);
+        if (known.has(id)) {
+          overlap.add(id);
+          knownInSequence++;
+        } else knownInSequence = 0;
+      }
       // Keep repost and non-repost observations distinct so a pinned original
       // cannot overwrite a later repost observation of the same status.
       const key=article.statusUrl+"|"+(bookmarks ? "bookmark" : article.socialContext);
@@ -94,7 +102,9 @@ try {
     frames.push({page,observedAt,url:frame.url,scrollY:frame.scrollY,scrollHeight:frame.scrollHeight,articleCount:frame.articles.length,newCount:added});
     noNew=added?0:noNew+1;
     console.log(JSON.stringify({page,captured:posts.size,newCount:added}));
-    if (known.size && overlap.size >= Math.min(2,known.size)) {
+    // Old links can appear above gaps. Continue until a run of distinct
+    // familiar posts spans multiple scrolling frames.
+    if (known.size && knownInSequence >= Math.min(bookmarks ? 2 : 20, known.size) && (bookmarks || page >= 3)) {
       stopReason = "previous-feed-checkpoint";
       break;
     }
@@ -102,7 +112,7 @@ try {
     if(page%20===0) save();
     if(/rate limit|try again later|something went wrong|giới hạn tốc độ/i.test(frame.text) && !frame.articles.length){stopReason="browser-error-or-rate-limit";break;}
     if(noNew>=8){stopReason="no-new-visible-posts-not-proof-of-completeness";break;}
-    if(page+1<limit){execute("window.scrollBy(0, Math.max(500, innerHeight * .8)); 'scrolled'");await Bun.sleep(1400);}
+    if(page+1<limit){execute("window.scrollBy(0, Math.max(320, innerHeight * .7)); 'scrolled'");await Bun.sleep(1400);}
   }
 } catch(error){stopReason="capture-error";console.error(String(error));process.exitCode=1;}
 finally {

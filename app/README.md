@@ -77,12 +77,12 @@ favorites and reading progress remain attached. Old topic URLs redirect to their
   are only known to have been present **by** that date; their earlier individual addition dates
   cannot be reconstructed from this repository. Newly curated entries can explicitly set
   `provenance.addedAt` until committed, but only a commit-backed date is independently auditable.
-- `../Library/intake.json` powers **Sources & inbox**, including pending references and explicit
-  coverage limits. Only curated public references belong in this file. Pending X reposts with a
-  capture timestamp appear in the dashboard's review feed, but are not represented as Library
-  resources until explicitly added. A scoped source note is enough to add one; full-paper review is
-  not a prerequisite. The Library's “Recently added”
-  sort uses Library addition times; publication dates remain a separate sort.
+- `../Library/intake.json` powers **Sources & inbox**. Keep one public permalink per X
+  repost ID. Several posts can link to the same Library resource. The Library and command
+  menu accept an X link or status ID, including links with an old handle or share suffix.
+  Only activity-specific evidence supports a repost date. The timeline retains its own
+  ordering, and “First seen” dates come from capture records. “Recently added” uses the
+  first Library commit. These dates can differ from the publication date.
 - `bun scripts/capture-edge.ts` inventories open Edge tabs and compares normalized URLs against
   the generated library. Raw browser snapshots and audit evidence stay in ignored `.local-audit/`;
   they are not bundled or published. Run the content parser before a fresh comparison.
@@ -92,20 +92,20 @@ favorites and reading progress remain attached. Old topic URLs redirect to their
   credentials or posts anything. Private checkpoints are saved every 20 scroll frames. Timeline observations alone
   cannot prove a complete repost archive, and original tweet dates are not repost dates.
 
-Capture is an inventory step, not automatic knowledge creation. Read the primary source,
-check existing entries, write a concise sourced note, then record its verification status.
-Unreadable or metadata-only sources stay in the inbox until reviewed.
+Use the Reposts tab as the inventory. Compare status IDs across overlapping views
+and earlier captures. Search may help establish a day for a post but can miss entries.
+Keep the post in the Library even if it has no caption, no external links or no
+confirmed repost date. Mark limited summaries unverified and describe the review
+scope in provenance. Update the same resource ID when more information is available.
 
 On the owner's Mac, `com.splendor1811.second-brain-weekly-sync` runs every Monday at 09:00
 Asia/Ho_Chi_Minh. It checks the newest matching `Splendor1811/reposts` tab in signed-in Edge
-and Lilian Weng's public RSS feed. New links are committed to `Library/intake.json` as
-`needs-review` when the visible post/card contains AI-research terms, then pushed to `main`
-(which triggers the Pages deployment); an unrelated external link alone is not enough to
-enter the public AI inbox, and no article is
-automatically summarized or promoted into the curated library. It will not sweep other Edge
-tabs. X is skipped if Edge or that exact repost tab is unavailable, or if the tab is focused;
-visible timeline capture cannot prove complete coverage and does not inspect author replies,
-so inbox notes explicitly ask for manual source-link checking. Runs require this Mac to be
+and Lilian Weng's public RSS feed. Each newly observed repost gets an inbox row and
+a Markdown entry marked unverified. Topic hints only affect filing. The weekly job
+publishes the permalink and author with a pending summary, keeping raw captures local.
+RSS items enter the review queue separately. Pushing to `main` triggers Pages deployment.
+X is skipped if Edge or that exact repost tab is unavailable or if the tab is focused.
+Visible timeline capture cannot prove complete coverage. Runs require this Mac to be
 awake, network access, Edge's Apple Events JavaScript permission, and `gh` authentication.
 
 To inspect it: `launchctl print gui/$(id -u)/com.splendor1811.second-brain-weekly-sync`.
