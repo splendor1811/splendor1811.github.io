@@ -271,3 +271,242 @@ Model architecture, attention mechanisms, scaling laws, and end-to-end pre-train
 - **[Perplexity and Intelligence](https://openai.com/index/perplexity-and-intelligence/)** · `Blog` · Jakub Pachocki / OpenAI · *2026-11-22*
   Argues that held-out pretraining cross-entropy remains a durable measure of the latent capability substrate beneath prompting and post-training, and proposes cross-lab perplexity transparency as one input to shared safety pacing limits. The post also states the metric's major weaknesses: incompatible datasets and mixtures, no direct mapping to valued tasks, omission of post-training gains, and an unknown entropy floor.
   *Key concepts:* Perplexity, Cross-entropy loss, Pretraining progress, Emergent capabilities, AI safety pacing
+
+### X reposts
+
+<!-- resource-id: x-repost-2132383941831373188 -->
+- **[Gem²a: Cross-Loop Differential Attention with On-Policy Reverse Distillation](https://x.com/raymin0223/status/2132383941831373188)** · `Post` · Sangmin Bae / @raymin0223 on X · *2026-12-14*
+  Sangmin Bae runs the middle layers of Gemma 4 E4B once or twice. A second pass reads messages from the first, while a larger teacher guides training. On the same checkpoint, a second pass added 1.44 percentage points on average across three tasks. It helped AppWorld and τ² but reduced AgentHop accuracy by 3.30 points.
+  *Key concepts:* Gemma, Looped Transformers, On-policy distillation, GRPO
+
+<!-- resource-id: x-repost-2132159551126548629 -->
+- **[How Inkling 2 Mini thinks without writing extra tokens](https://x.com/TensorTonic/status/2132159551126548629)** · `Blog` · TensorTonic / @TensorTonic on X · *2026-12-14*
+  TensorTonic follows one token through a looped Transformer. Inkling 2 Mini runs its middle layers three times and passes information between loops, spending more computation on the token without lengthening the generated response.
+  *Key concepts:* Looped Transformers, Inkling
+
+<!-- resource-id: x-repost-2130099031476933043 -->
+- **[Pretraining Beam 2.0](https://x.com/eliebakouch/status/2130099031476933043)** · `Post` · @eliebakouch on X · *2026-12-08*
+  Reflection explains how the team used smaller runs to make decisions about architecture and optimization before the main training run. The report connects residual-stream design to the reliability of scaling forecasts.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2040487873854542324 -->
+- **[Shared KV caches and per-layer embeddings in Gemma 4](https://x.com/cwolferesearch/status/2040487873854542324)** · `Post` · @cwolferesearch on X · *2026-04-05*
+  Wolfe explains how reusing keys and values across layers reduces attention state. A separate mechanism injects token information into individual layers in smaller Gemma 4 variants. The larger dense and MoE variants omit that mechanism.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2128508504067436763 -->
+- **[MiniMax M4 release and architecture](https://x.com/MiniMax_AI/status/2128508504067436763)** · `Post` · @MiniMax_AI on X · *2026-12-03*
+  The launch post introduces MiniMax M4 and points to the model report, product documentation and pricing. The benchmark comparisons come from the releasing team.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2128515382382063951 -->
+- **[Active computation in the MiniMax M4 architecture](https://x.com/eliebakouch/status/2128515382382063951)** · `Post` · @eliebakouch on X · *2026-12-03*
+  A technical commentary looks at how mixture-of-experts routing and attention determine the work performed for each token. It distinguishes the parameters a model stores from the subset it activates.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2125530684551037289 -->
+- **[What is a loop Transformer?](https://x.com/arjunkocher/status/2125530684551037289)** · `Post` · @arjunkocher on X · *2026-11-25*
+  An introduction to reusing layers within each token’s forward pass and how recurrence changes the computation available for a prediction.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2124808962570690696 -->
+- **[Scaling loop depth for coding](https://x.com/ZixuanLi_/status/2124808962570690696)** · `Post` · @ZixuanLi_ on X · *2026-11-23*
+  Zixuan Li points to a coding model that spends more computation on repeated passes through layers and raises the question of scaling model size next.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2124819027797364761 -->
+- **[Looking for earlier work on looped Transformers](https://x.com/arjunkocher/status/2124819027797364761)** · `Post` · @arjunkocher on X · *2026-11-23*
+  The author asks which earlier recurrent network papers provide useful context for looped Transformer architectures.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2124768085613728249 -->
+- **[An interpretation of the Inkling 2 Small report](https://x.com/khazzz1c/status/2124768085613728249)** · `Post` · @khazzz1c on X · *2026-11-23*
+  A reading recommendation points to a detailed Chinese-language discussion of Thinking Machines Lab’s looped architecture.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2122721434262786095 -->
+- **[K2 Horizon’s technical report on building six models](https://x.com/IFM_AI/status/2122721434262786095)** · `Post` · @IFM_AI on X · *2026-11-17*
+  The report follows architecture choices, training and inference across six models. The post points readers to where implementation trade-offs appear in the report.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2120581656558121192 -->
+- **[Why pretraining for agents needs more than language-model loss](https://x.com/SmartPig_Joe/status/2120581656558121192)** · `Blog` · Jiaxuan Zou / @SmartPig_Joe on X · *2026-11-12*
+  Jiaxuan Zou compares MAI, Beam, Mistral and Nemotron. The reports suggest testing multi-turn tool use during continued pretraining, because a lower token loss can hide a weak starting point for agent RL.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2104187512302497959 -->
+- **[Balancing MoE experts with quantiles](https://x.com/alessio__serra/status/2104187512302497959)** · `Post` · @alessio__serra on X · *2026-09-27* · ⚠️unverified
+  A short animation illustrates how quantile balancing can distribute tokens across experts.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2103775584455450761 -->
+- **[Replacing a dense layer with experts](https://x.com/_avichawla/status/2103775584455450761)** · `Post` · @_avichawla on X · *2026-09-26* · ⚠️unverified
+  An interview question asks what happens when an expert layer replaces a dense feed-forward network.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2102394156731535413 -->
+- **[MiMo-V2.6 and architectural simplicity](https://x.com/rasbt/status/2102394156731535413)** · `Post` · @rasbt on X · *2026-09-22* · ⚠️unverified
+  The author relates the model’s benchmark results to its conventional architecture choices.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2099372835773018166 -->
+- **[Causal encoder-decoder models and finite caches](https://x.com/arjunkocher/status/2099372835773018166)** · `Post` · @arjunkocher on X · *2026-09-14* · ⚠️unverified
+  The post discusses using an encoder-decoder design to manage long contexts under a finite memory budget.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2098855613384319333 -->
+- **[How attention variants change the KV cache](https://x.com/techNmak/status/2098855613384319333)** · `Post` · @techNmak on X · *2026-09-13* · ⚠️unverified
+  A comparison of multi-head, multi-query, grouped-query and latent attention through their serving costs.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2098099548321411210 -->
+- **[Engram and sparse hashing](https://x.com/bingxu_/status/2098099548321411210)** · `Post` · @bingxu_ on X · *2026-09-11* · ⚠️unverified
+  The author draws a connection between language-model memory and hashing in recommendation systems.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2098142625819672603 -->
+- **[The encoder-decoder design of DeepSeek V4.1](https://x.com/rasbt/status/2098142625819672603)** · `Post` · @rasbt on X · *2026-09-11* · ⚠️unverified
+  Commentary on how the model reorganizes the work done during encoding and generation.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2098093028439368110 -->
+- **[DeepSeek V4.1 Flash architecture](https://x.com/arjunkocher/status/2098093028439368110)** · `Post` · @arjunkocher on X · *2026-09-10* · ⚠️unverified
+  A walkthrough of the model’s main architectural changes.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2097934528006557828 -->
+- **[Parameter activation during encoding and decoding](https://x.com/nrehiew_/status/2097934528006557828)** · `Post` · @nrehiew_ on X · *2026-09-10* · ⚠️unverified
+  A model breakdown compares total parameter count with the subsets used for each phase.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2097677950262939931 -->
+- **[Looped Transformers and GPT-6 Astra](https://x.com/rasbt/status/2097677950262939931)** · `Post` · @rasbt on X · *2026-09-09* · ⚠️unverified
+  A long-form discussion of how repeating layers changes the computation a Transformer can perform.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2096579872542097535 -->
+- **[A visual path from attention to GPT-2](https://x.com/neural_avb/status/2096579872542097535)** · `Post` · @neural_avb on X · *2026-09-06* · ⚠️unverified
+  A visual architecture guide builds up the components of a Transformer from attention.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2092806938992259280 -->
+- **[Experiments from the Qwen 3.8-Next report](https://x.com/nrehiew_/status/2092806938992259280)** · `Post` · @nrehiew_ on X · *2026-08-27* · ⚠️unverified
+  A guide to the empirical results accompanying the model release.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2085577703038820504 -->
+- **[A minimal implementation of Kimi Delta Attention](https://x.com/arjunkocher/status/2085577703038820504)** · `Post` · @arjunkocher on X · *2026-08-07* · ⚠️unverified
+  A compact code example isolates the attention mechanism used in Kimi K3.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2086113275184619562 -->
+- **[How Kimi K3 represents position](https://x.com/nrehiew_/status/2086113275184619562)** · `Post` · @nrehiew_ on X · *2026-08-08* · ⚠️unverified
+  The author examines whether recurrent state in Delta Attention supplies the positional information usually provided by RoPE.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2082857029056549264 -->
+- **[A walkthrough of Kimi K3](https://x.com/businessbarista/status/2082857029056549264)** · `Post` · @businessbarista on X · *2026-07-30* · ⚠️unverified
+  The recommended explainer traces the main components of the model and how they fit together.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2082394202231676989 -->
+- **[Learning Kimi K3 by implementing it](https://x.com/TensorTonic/status/2082394202231676989)** · `Post` · @TensorTonic on X · *2026-07-29* · ⚠️unverified
+  A hands-on tutorial asks readers to reconstruct the architecture in code.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2081981608643752092 -->
+- **[Catching up on recent language models](https://x.com/AM09_21/status/2081981608643752092)** · `Post` · @AM09_21 on X · *2026-07-28* · ⚠️unverified
+  The author recommends an overview for readers familiar with the earlier Qwen generation.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-1986079207513075854 -->
+- **[Studying Delta Attention and DeltaNet](https://x.com/nrehiew_/status/1986079207513075854)** · `Post` · @nrehiew_ on X · *2025-11-05* · ⚠️unverified
+  A reading recommendation on recurrent attention and how the model updates its state.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2079935460265382048 -->
+- **[A podcast on open-weight models](https://x.com/natolambert/status/2079935460265382048)** · `Post` · @natolambert on X · *2026-07-22* · ⚠️unverified
+  The discussion covers Kimi K3, Qwen and developments in publicly released models.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2078271715155853331 -->
+- **[Building frontier models at Moonshot](https://x.com/cgtwts/status/2078271715155853331)** · `Post` · @cgtwts on X · *2026-07-18* · ⚠️unverified
+  A conversation with Yang Zhilin about the research and engineering behind Kimi K3.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2077698690542653443 -->
+- **[Sliding window attention](https://x.com/NielsRogge/status/2077698690542653443)** · `Post` · @NielsRogge on X · *2026-07-16* · ⚠️unverified
+  A local attention window limits how much recent context each token can directly attend to.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2074532904009421260 -->
+- **[Comparing representations across 38 models](https://x.com/eliebakouch/status/2074532904009421260)** · `Post` · @eliebakouch on X · *2026-07-07* · ⚠️unverified
+  The author uses centered kernel alignment to compare layer geometry within and across open models.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2065899594253316195 -->
+- **[A repository of model documentation](https://x.com/ziwenxu_/status/2065899594253316195)** · `Post` · @ziwenxu_ on X · *2026-06-14* · ⚠️unverified
+  The post links to a third-party document about Claude Fable. Its contents have not been independently authenticated.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2061802537049591896 -->
+- **[What happens during mid-training?](https://x.com/NielsRogge/status/2061802537049591896)** · `Post` · @NielsRogge on X · *2026-06-02* · ⚠️unverified
+  An explanation of the stage between general pretraining and the final adaptation of a language model.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2061266317815296322 -->
+- **[MiniMax M3 launch](https://x.com/MiniMax_AI/status/2061266317815296322)** · `Post` · @MiniMax_AI on X · *2026-06-01* · ⚠️unverified
+  The release introduces an open-weight model and reports results for coding and agent benchmarks.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2059470969249608089 -->
+- **[The M2 technical paper](https://x.com/RyanLeeMiniMax/status/2059470969249608089)** · `Post` · @RyanLeeMiniMax on X · *2026-05-27* · ⚠️unverified
+  The team collects its earlier work on the open M2 release in an arXiv paper.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2058986872261489030 -->
+- **[Pretraining smaller models](https://x.com/LaurenceLiang1/status/2058986872261489030)** · `Post` · @LaurenceLiang1 on X · *2026-05-26* · ⚠️unverified
+  The author explores learning to pretrain models between 100 million and one billion parameters.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2058206420927951191 -->
+- **[Implementing DeepSeek Sparse Attention](https://x.com/rasbt/status/2058206420927951191)** · `Post` · @rasbt on X · *2026-05-23* · ⚠️unverified
+  A from-scratch implementation demonstrates the model’s sparse attention mechanism.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2051874866895446296 -->
+- **[Writing attention on a whiteboard](https://x.com/wsl8297/status/2051874866895446296)** · `Post` · @wsl8297 on X · *2026-05-06* · ⚠️unverified
+  A technical interview guide asks readers to implement attention and Transformer layers without high-level library calls.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2050411139578953999 -->
+- **[DeepSeek V4 in twenty minutes](https://x.com/neural_avb/status/2050411139578953999)** · `Post` · @neural_avb on X · *2026-05-02* · ⚠️unverified
+  A visual walkthrough explains the architecture and its main components.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2049549363181977958 -->
+- **[When embeddings dominate the parameter count](https://x.com/maximelabonne/status/2049549363181977958)** · `Post` · @maximelabonne on X · *2026-04-30* · ⚠️unverified
+  An example illustrates how vocabulary and embedding size affect the memory budget of a model.
+  *Key concepts:* Architecture
+
+<!-- resource-id: x-repost-2049066844925936041 -->
+- **[Implementing compressed sparse attention](https://x.com/arjunkocher/status/2049066844925936041)** · `Post` · @arjunkocher on X · *2026-04-28* · ⚠️unverified
+  A code walkthrough reconstructs the attention method described in the DeepSeek V4 paper.
+  *Key concepts:* Architecture
+
+### LinkedIn saved posts
+
+<!-- resource-id: linkedin-saved-7538325547622490112 -->
+- **[Teaching a frozen Gemma model to think twice](https://www.linkedin.com/feed/update/urn:li:activity:7538325547622490112/)** · `Post` · LinkedIn saved · Justinas Zaliaduonis · *—* · ⚠️unverified
+  Fermisense trains a small fusion module to carry information from a first pass back into a frozen Gemma backbone. The experiment asks how much a second pass can add while keeping the base weights fixed.
+  *Key concepts:* Architecture
+
+<!-- resource-id: linkedin-saved-7524378552234827777 -->
+- **[Three resources on mixture-of-experts models](https://www.linkedin.com/feed/update/urn:li:activity:7524378552234827777/)** · `Post` · LinkedIn Saved · Aritra Roy Gosthipaty · *—* · ⚠️unverified
+  The author collects three starting points for learning about mixture-of-experts architectures.
+  *Key concepts:* Architecture
+
+<!-- resource-id: linkedin-saved-7524199942492631040 -->
+- **[Training mixture-of-experts models in practice](https://www.linkedin.com/feed/update/urn:li:activity:7524199942492631040/)** · `Post` · LinkedIn Saved · Thomas Wolf · *—* · ⚠️unverified
+  A discussion of lessons from large-scale MoE training highlights the operational details that can be hard to infer from published architectures.
+  *Key concepts:* Architecture

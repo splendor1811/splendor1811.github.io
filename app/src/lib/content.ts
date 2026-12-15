@@ -68,4 +68,4 @@ export function resourcesForTag(tag: string): Resource[] {
   return ids.map((id) => resourceById.get(id)!).filter(Boolean);
 }
 
-export const TYPES: Resource["type"][] = ["Blog", "Paper", "Video", "Course", "Book", "Repo", "News"];
+export const TYPES: Resource["type"][] = ["Blog", "Paper", "Post", "Video", "Course", "Book", "Repo", "News"];

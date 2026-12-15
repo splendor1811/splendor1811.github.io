@@ -547,3 +547,277 @@ Training Agents 3: Reinforcement Learning
 - **[Rollout–Training Mismatch in LLM RL](https://zhoutongfu.github.io/zhoutong-ai-blog/posts/rl-mismatch-mitigation/)** · `Blog` · Zhoutong Fu · *2026-11-08* · ⭐
   Separates a token's current trainer-to-rollout ratio into weight movement and same-version forward disagreement, then compares TIS/MIS, forward quantization alignment, score centering, sampler KL, and TII plus unclipped importance sampling. Its central caution is that token-level correction can repair action frequencies at recorded histories but cannot recreate current-policy histories, continuations, cached state, or terminal credit; complete recipes therefore need numerical, staleness, variance, and learning-quality checks at a defined compute budget.
   *Key concepts:* Training–inference mismatch, Importance sampling, Score centering, Trainer–inference invariance, Asynchronous RL
+
+### X reposts
+
+<!-- resource-id: x-repost-2132493320257675382 -->
+- **[Tuning RL for one answer or thousands of attempts](https://x.com/dair_ai/status/2132493320257675382)** · `Post` · @dair_ai on X · *2026-12-14*
+  Budget-Distribution RL weights training examples according to how many attempts users get. The paper’s coding experiments show a trade-off. A policy optimized for many samples can solve more distinct tasks while giving up some first-try accuracy.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2132632282414657914 -->
+- **[How Tinker aligns the trainer with the sampler](https://x.com/tinkerapi/status/2132632282414657914)** · `Post` · @tinkerapi on X · *2026-12-15*
+  Tinker reports that most supported models now produce identical per-token log probabilities during sampling and training. This removes one source of error when the trainer computes a policy update.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2131910724373152026 -->
+- **[Can sequential RL retain skills across domains?](https://x.com/y_watanabe1208/status/2131910724373152026)** · `Post` · @y_watanabe1208 on X · *2026-12-13*
+  A discussion of Nemotron-Cascade examines training on one domain at a time. Earlier skills largely survived, and some transferred to later tasks. The study leaves open which training order works best and when a mixed curriculum wins.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2131487905801797758 -->
+- **[Implementing GRPO step by step](https://x.com/yacinelearning/status/2131487905801797758)** · `Post` · @yacinelearning on X · *2026-12-12* · ⚠️unverified
+  The post introduces a practical session on assembling a GRPO training loop. The recording is linked from the original post.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2131339024203690177 -->
+- **[When RL helped on ARC-AGI-3](https://x.com/tufalabs/status/2131339024203690177)** · `Post` · @tufalabs on X · *2026-12-11*
+  Tufa Labs reports gains on held-out games for its 27B model, while its competition model saw no gain. The two results make the starting model and the training setup important parts of the comparison.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2131476692052869363 -->
+- **[RL training infrastructure with Nan Jiang](https://x.com/yacinelearning/status/2131476692052869363)** · `Post` · @yacinelearning on X · *2026-12-12* · ⚠️unverified
+  A tutorial with Modal engineer Nan Jiang focuses on the infrastructure required to run reinforcement learning experiments.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2131276139595456712 -->
+- **[How post-training algorithms differ](https://x.com/YuvrajS9886/status/2131276139595456712)** · `Post` · @YuvrajS9886 on X · *2026-12-11*
+  The guide starts with PPO and works through GRPO, RLOO and related variants. Comparing how they estimate an advantage and limit policy updates makes the formulas easier to relate to implementation choices.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2131061696508682255 -->
+- **[Scaling RL from one agent to many](https://x.com/_lewtun/status/2131061696508682255)** · `Post` · @_lewtun on X · *2026-12-10*
+  Lewis Tunstall’s ETH lecture follows the systems cost of long agent trajectories. It connects rollout scheduling, KV-cache pressure and weight synchronization to the difficulty of training multiple agents together.
+  *Key concepts:* Multi-agent RL, Weight synchronization
+
+<!-- resource-id: x-repost-2130350213780869529 -->
+- **[More rollouts per prompt or more training steps?](https://x.com/cwolferesearch/status/2130350213780869529)** · `Post` · @cwolferesearch on X · *2026-12-09*
+  In the math experiments Wolfe reviews, extra attempts on one prompt eventually stop helping much. Once that point is reached, the remaining budget buys more improvement when spent on additional updates. Harder problems can move that threshold.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2129538336746541129 -->
+- **[Auditing trajectories and selecting RL tasks](https://x.com/alacheng/status/2129538336746541129)** · `Post` · @alacheng on X · *2026-12-06*
+  Two guides address different points in the training loop. One inspects rollouts for behavior hidden by aggregate scores. The other explains how to select supervised examples that can provide reliable feedback during RL.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2128561205245886839 -->
+- **[Post-training on questions spanning several years of records](https://x.com/alterralabsai/status/2128561205245886839)** · `Post` · @alterralabsai on X · *2026-12-04*
+  Alterra Labs reports a large accuracy gain for a Qwen model trained on tasks that require connecting information across years of records. The numbers describe the team’s own evaluation.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2128177311975632960 -->
+- **[A practical guide to reading RL trajectories](https://x.com/wjqkoko/status/2128177311975632960)** · `Post` · @wjqkoko on X · *2026-12-03*
+  Jiaqi Wang explains how to inspect individual rollouts for behavior changes. Looking at what happened before the final reward can expose brittle shortcuts and recurring mistakes hidden by a training curve.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2127879971565666335 -->
+- **[Should the inference sampler define the RLVR target?](https://x.com/mnoukhov/status/2127879971565666335)** · `Post` · @mnoukhov on X · *2026-12-02*
+  Sampler Replay treats the deployed sampler as the policy of interest. This reverses the usual framing of distribution mismatch and changes which probabilities the training update should use.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2125376976957603938 -->
+- **[To Stability and Beyond](https://x.com/zhiyuan_zhou_/status/2125376976957603938)** · `Post` · @zhiyuan_zhou_ on X · *2026-11-25*
+  In a new recording of a CoRL talk, Zhiyuan Zhou discusses how the stability of reinforcement learning can limit the ability to scale training.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2125534304008655339 -->
+- **[RLCR and shared rewards for teams of agents](https://x.com/GenReasoning/status/2125534304008655339)** · `Post` · @GenReasoning on X · *2026-11-25*
+  A shared reward trains agents to coordinate with a message board across 150 environments. The team studies whether splitting up long tasks can reduce latency.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2125304203568673198 -->
+- **[Numerical stability in MAI’s reinforcement learning infrastructure](https://x.com/ChinmayKak/status/2125304203568673198)** · `Post` · @ChinmayKak on X · *2026-11-25*
+  The author examines how training and inference systems can compute different token probabilities. One technique simulates lower precision on the learner to narrow the mismatch.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2124073331402145908 -->
+- **[RIPO and score centering for agent training](https://x.com/alacheng/status/2124073331402145908)** · `Post` · @alacheng on X · *2026-11-21*
+  The post puts two approaches to stabilizing large-scale policy updates side by side and provides references for following each line of work.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2122827271161454709 -->
+- **[A reading list on score centering and training stability](https://x.com/cwolferesearch/status/2122827271161454709)** · `Post` · @cwolferesearch on X · *2026-11-18*
+  Cameron Wolfe groups research on numerical discrepancies between rollout and training systems, off-policy updates and importance sampling.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2120187085059428408 -->
+- **[How SFT, rewards and distillation interact in Beam](https://x.com/juan__garciag/status/2120187085059428408)** · `Post` · @juan__garciag on X · *2026-11-10*
+  The post highlights lessons from Beam’s technical report about initial supervised behavior, reward design and what gets transferred from larger policies.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2120256839665188900 -->
+- **[When is a critic worth the expense?](https://x.com/jaswwei/status/2120256839665188900)** · `Post` · @jaswwei on X · *2026-11-11*
+  A critic can reduce gradient variance and the number of costly trajectories needed. The post weighs those savings against the compute required to train and run a value model.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2120419265501331515 -->
+- **[Choosing PPO or GRPO as the batch size changes](https://x.com/ChinmayKak/status/2120419265501331515)** · `Post` · @ChinmayKak on X · *2026-11-11*
+  This commentary considers how task complexity, batch size and critic quality affect the relative cost of PPO and GRPO.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2118767808297459864 -->
+- **[Common ingredients in recent agent RL recipes](https://x.com/ChinmayKak/status/2118767808297459864)** · `Post` · @ChinmayKak on X · *2026-11-07*
+  The author sees several reports converging on score centering, agent-based graders and training across multiple execution environments.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2115390983818944513 -->
+- **[A glossary of reinforcement learning](https://x.com/dongxi_nlp/status/2115390983818944513)** · `Post` · @dongxi_nlp on X · *2026-10-28*
+  The author uses examples to connect states, actions, policies and rewards to what happens during a learning episode.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2114327139181019309 -->
+- **[Recursive self-improvement and continuous learning](https://x.com/alacheng/status/2114327139181019309)** · `Post` · @alacheng on X · *2026-10-25*
+  A reading recommendation on how to define self-improvement, which parts of a learning system can change and how to measure progress.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2112572273081110761 -->
+- **[What should a benchmark for self-improvement measure?](https://x.com/lu__jasper/status/2112572273081110761)** · `Post` · @lu__jasper on X · *2026-10-20* · ⚠️unverified
+  The author asks whether speeding up an individual training task captures the wider problem of improving the learning process.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2110839750060065216 -->
+- **[A reading path for RL and inference systems](https://x.com/DavidRBellamy/status/2110839750060065216)** · `Post` · @DavidRBellamy on X · *2026-10-16* · ⚠️unverified
+  A short curriculum connects large-scale training, rollout engines and the systems work required to move weights between them.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2110776316387848254 -->
+- **[Five readings on PPO and critic stability](https://x.com/lu__jasper/status/2110776316387848254)** · `Post` · @lu__jasper on X · *2026-10-15* · ⚠️unverified
+  A paper list on stabilizing value estimates and policy updates during language-model RL, including the GLM team’s SAO work.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2106428822220648952 -->
+- **[A reinforcement learning tutorial](https://x.com/Hi_Mrinal/status/2106428822220648952)** · `Post` · @Hi_Mrinal on X · *2026-10-03* · ⚠️unverified
+  The quoted author introduces a new blog post about reinforcement learning.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2102136275708879078 -->
+- **[MiMo’s planned RL data release](https://x.com/eliebakouch/status/2102136275708879078)** · `Post` · @eliebakouch on X · *2026-09-22* · ⚠️unverified
+  The author highlights the proposed release of the training examples and supporting framework.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2094777120601829407 -->
+- **[Where PPO’s importance ratio comes from](https://x.com/cwolferesearch/status/2094777120601829407)** · `Post` · @cwolferesearch on X · *2026-09-01* · ⚠️unverified
+  The post explains why the objective compares the probability of a sampled action under two policies.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2088821110456390007 -->
+- **[Berkeley CS 185 and 285, spring 2026](https://x.com/caglar_ee/status/2088821110456390007)** · `Post` · @caglar_ee on X · *2026-08-16* · ⚠️unverified
+  A recommendation for Sergey Levine’s deep reinforcement learning lectures.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2088759791128825975 -->
+- **[Deep reinforcement learning lecture recordings](https://x.com/svlevine/status/2088759791128825975)** · `Post` · @svlevine on X · *2026-08-16* · ⚠️unverified
+  The instructor points readers to the latest recordings for CS 185 and 285.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2080931306972815797 -->
+- **[Estimating KL and its gradients](https://x.com/ChinmayKak/status/2080931306972815797)** · `Post` · @ChinmayKak on X · *2026-07-25* · ⚠️unverified
+  A discussion of how the estimator used for a KL value can affect the gradient used in training.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2081018219746468088 -->
+- **[Over-optimization and reward hacking](https://x.com/natolambert/status/2081018219746468088)** · `Post` · @natolambert on X · *2026-07-25* · ⚠️unverified
+  A lecture connects reward maximization to sycophancy and other unintended model behaviors.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2027347229913014759 -->
+- **[Scaling RL at McGill](https://x.com/sivareddyg/status/2027347229913014759)** · `Post` · @sivareddyg on X · *2026-02-27* · ⚠️unverified
+  A recommendation for Rishabh Agarwal’s guest lecture on reinforcement learning for language models.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2027128659702681751 -->
+- **[Slides on scaling RL for language models](https://x.com/agarwl_/status/2027128659702681751)** · `Post` · @agarwl_ on X · *2026-02-27* · ⚠️unverified
+  The lecturer shares the slides from a McGill talk on large-scale RL.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2076450759856853336 -->
+- **[Modern RL algorithms from first principles](https://x.com/konstmish/status/2076450759856853336)** · `Post` · @konstmish on X · *2026-07-13* · ⚠️unverified
+  The author recommends the opening installment of a series on reinforcement learning algorithms.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2075649532747301102 -->
+- **[Infrastructure behind a long-horizon RL recipe](https://x.com/zhzHNN/status/2075649532747301102)** · `Post` · @zhzHNN on X · *2026-07-11* · ⚠️unverified
+  The commentary connects several training, inference and kernel projects to the systems work behind a model.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2073914850187907096 -->
+- **[Training a reasoning model with GRPO](https://x.com/VukRosic99/status/2073914850187907096)** · `Post` · @VukRosic99 on X · *2026-07-06* · ⚠️unverified
+  A hands-on experiment applies group-relative policy optimization to mathematical reasoning.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2069711336389615907 -->
+- **[Why GLM might move away from GRPO](https://x.com/bookwormengr/status/2069711336389615907)** · `Post` · @bookwormengr on X · *2026-06-24* · ⚠️unverified
+  The post points to a Chinese-language analysis of policy optimization choices for GLM.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2069074557550399929 -->
+- **[A survey of agentic RL frameworks](https://x.com/cwolferesearch/status/2069074557550399929)** · `Post` · @cwolferesearch on X · *2026-06-22* · ⚠️unverified
+  The blog compares how more than ten training systems organize agents, rollouts and learning.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2064821207959302343 -->
+- **[Learning from tool responses](https://x.com/samsja19/status/2064821207959302343)** · `Post` · @samsja19 on X · *2026-06-11* · ⚠️unverified
+  Next-token prediction on selected tool outputs could give an agent information beyond a scalar reward.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2061914706579984551 -->
+- **[Inside the MAI-Thinking-1 report](https://x.com/yvbbrjdr/status/2061914706579984551)** · `Post` · @yvbbrjdr on X · *2026-06-03* · ⚠️unverified
+  A recommendation for the technical details published alongside Microsoft’s reasoning model.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2061877335960281459 -->
+- **[Reading Microsoft’s reasoning model report](https://x.com/eliebakouch/status/2061877335960281459)** · `Post` · @eliebakouch on X · *2026-06-03* · ⚠️unverified
+  The post highlights the breadth of the 109-page technical report on MAI-Thinking-1.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2056466783994061026 -->
+- **[Learning knowledge during RL](https://x.com/willcb/status/2056466783994061026)** · `Post` · @willcb on X · *2026-05-19* · ⚠️unverified
+  A brief reaction to a proposed training objective for acquiring information during reinforcement learning.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2055234238660927577 -->
+- **[Hands-on Modern RL in English](https://x.com/sheriyuo/status/2055234238660927577)** · `Post` · @sheriyuo on X · *2026-05-15* · ⚠️unverified
+  The authors announce a downloadable English edition of the reinforcement learning tutorial.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2052458473938374658 -->
+- **[Training a small model for spreadsheet retrieval](https://x.com/alexstauffer_/status/2052458473938374658)** · `Post` · @alexstauffer_ on X · *2026-05-08* · ⚠️unverified
+  The team reports an RL experiment that adapts a 3B model to a narrow retrieval task.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2052209464812671476 -->
+- **[Reinforcement learning for knowledge awareness](https://x.com/kalomaze/status/2052209464812671476)** · `Post` · @kalomaze on X · *2026-05-07* · ⚠️unverified
+  The linked post examines whether a model can learn to recognize the limits of its knowledge.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2052133438006702517 -->
+- **[Study questions for Sutton and Barto](https://x.com/real_deep_ml/status/2052133438006702517)** · `Post` · @real_deep_ml on X · *2026-05-07* · ⚠️unverified
+  The author provides questions to use alongside the introductory reinforcement learning textbook.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2050855420911321407 -->
+- **[Kevin Murphy’s overview of reinforcement learning](https://x.com/_avichawla/status/2050855420911321407)** · `Post` · @_avichawla on X · *2026-05-03* · ⚠️unverified
+  A recommended survey for readers looking for a broad view of RL.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2049824464456851638 -->
+- **[The Bellman equation explained](https://x.com/VizuaraAI/status/2049824464456851638)** · `Post` · @VizuaraAI on X · *2026-04-30* · ⚠️unverified
+  A lesson connects an immediate reward with the value of the state that follows.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: x-repost-2048053151182602610 -->
+- **[GRPO on models under one billion parameters](https://x.com/neural_avb/status/2048053151182602610)** · `Post` · @neural_avb on X · *2026-04-25* · ⚠️unverified
+  A fifty-minute video goes through low-level training details with small models.
+  *Key concepts:* RL & reasoning
+
+### LinkedIn saved posts
+
+<!-- resource-id: linkedin-saved-7537094452964790273 -->
+- **[Scaling RL from reasoning models to agents](https://www.linkedin.com/feed/update/urn:li:activity:7537094452964790273/)** · `Post` · LinkedIn saved · Lewis Tunstall · *—* · ⚠️unverified
+  Lewis Tunstall shares his ETH lecture about scaling TRL. The examples connect multi-agent rollouts with weight updates and memory constraints.
+  *Key concepts:* RL & reasoning
+
+<!-- resource-id: linkedin-saved-7522927037825748993 -->
+- **[A day of reinforcement learning with SmolLM-135M](https://www.linkedin.com/feed/update/urn:li:activity:7522927037825748993/)** · `Post` · LinkedIn Saved · Jaydeep Raijada · *—* · ⚠️unverified
+  The author saw much stronger improvements in response formatting than in task ability after a one-day RL run.
+  *Key concepts:* RL & reasoning

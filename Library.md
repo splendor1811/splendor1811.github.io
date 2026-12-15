@@ -28,27 +28,33 @@ A Library organized into 14 AI research domains and one separate area for life, 
 
 | Domain | What's inside | Entries |
 |---|---|---:|
-| [[Foundations & Math]] | Math, ML/LLM courses, interviews, engineering foundations | 27 |
-| [[LLM Architecture & Scaling]] | Attention, architectures, scaling laws, pretraining | 52 |
-| [[Post-Training & Alignment]] | SFT, preference optimization, LoRA, distillation, alignment | 66 |
-| [[Reinforcement Learning & Reasoning]] | RL algorithms, reasoning, rewards, RL infrastructure | 102 |
-| [[RL Environments & Verifiers]] | Task design, grading, environment quality and transfer | 4 |
-| [[Diffusion & Flow Matching]] | Diffusion theory, flow matching, VAEs, text and video generation | 47 |
-| [[Voice & Audio]] | ASR, TTS, audio representations, streaming speech | 46 |
-| [[Vision & Multimodal]] | Vision encoders, video architectures, OCR, multimodal interaction | 13 |
-| [[Agents, Memory & Retrieval]] | Agent foundations, harnesses, context, memory, tool use | 26 |
-| [[Inference & Serving]] | Inference engines, decoding, KV caches, distributed serving | 119 |
-| [[Distributed Training]] | DDP/FSDP, ZeRO, tensor and pipeline parallelism, training systems | 40 |
-| [[GPU, CUDA & Kernels]] | CUDA, Triton, matmul, FlashAttention, profiling, hardware | 75 |
-| [[Decision Models]] | Typed decisions, Jev, routing, calibration, thresholds, failure analysis | 17 |
-| [[Data & Evaluation]] | Training data, human annotation, judges, verifiers, evaluation | 34 |
-| [[Life, Career & Finance]] | Personal finance, career growth, habits, reflective self-development | 4 |
+| [[Foundations & Math]] | Math, ML/LLM courses, interviews, engineering foundations | 46 |
+| [[LLM Architecture & Scaling]] | Attention, architectures, scaling laws, pretraining | 99 |
+| [[Post-Training & Alignment]] | SFT, preference optimization, LoRA, distillation, alignment | 115 |
+| [[Reinforcement Learning & Reasoning]] | RL algorithms, reasoning, rewards, RL infrastructure | 156 |
+| [[RL Environments & Verifiers]] | Task design, grading, environment quality and transfer | 15 |
+| [[Diffusion & Flow Matching]] | Diffusion theory, flow matching, VAEs, text and video generation | 51 |
+| [[Voice & Audio]] | ASR, TTS, audio representations, streaming speech | 56 |
+| [[Vision & Multimodal]] | Vision encoders, video architectures, OCR, multimodal interaction | 17 |
+| [[Agents, Memory & Retrieval]] | Agent foundations, harnesses, context, memory, tool use | 45 |
+| [[Inference & Serving]] | Inference engines, decoding, KV caches, distributed serving | 155 |
+| [[Distributed Training]] | DDP/FSDP, ZeRO, tensor and pipeline parallelism, training systems | 58 |
+| [[GPU, CUDA & Kernels]] | CUDA, Triton, matmul, FlashAttention, profiling, hardware | 116 |
+| [[Decision Models]] | Typed decisions, Jev, routing, calibration, thresholds, failure analysis | 22 |
+| [[Data & Evaluation]] | Training data, human annotation, judges, verifiers, evaluation | 41 |
+| [[Life, Career & Finance]] | Personal finance, career growth, habits, reflective self-development | 22 |
 
-*Total: 672 entries across 15 topics. All original resource IDs are retained when an entry moves domains, preserving notes, highlights, favorites, and reading progress. Existing duplicate entries remain separate for the same reason.*
+*Total: 1,014 entries across 15 topics. All original resource IDs are retained when an entry moves domains, preserving notes, highlights, favorites, and reading progress. Existing duplicate entries remain separate for the same reason.*
 
 Publishers are sources, not domains: use the Source filter to collect Thinking Machines, Lilian Weng, or other publishers. Each resource has one primary subject; cross-domain relationships are stored in provenance. RL is a method and post-training is a training stage, so a resource may connect to both without being duplicated.
 
 ## Source review and intake
+
+### December 16, 2026
+
+The Reposts tab showed 152 distinct posts across two passes, with 150 in common. Two were missing from the source inventory. An earlier timeline capture contained one additional omission. The inventory now links 573 distinct X reposts to 553 Library resources. A shared paper can have several repost links. Repost counts always refer to individual posts.
+
+All 47 reposts, 13 LinkedIn saves and two X bookmarks in the December 15 batch now lead to Library resources. Earlier public references from these feeds also have entries. A post summary may cover only the visible post. Unverified entries keep their original links for further reading. Dates labeled “First seen” record observation when the activity date is unknown.
 
 ### December 15, 2026
 
@@ -56,7 +62,7 @@ The latest check added 47 X reposts and 13 LinkedIn saves above the November 29 
 
 For this first X Bookmarks check, the two posts published since November 29 are included in bookmark order. Publication is used only to limit coverage. The save dates remain unknown. Future checks can stop at the previous checkpoint.
 
-Of 62 new references, ten have new reading notes, two lead to resources already listed, and 50 are queued for review. The ten notes cover eight complete articles, a repository README and a project collection. The inbox preserves separate discovery links for the same work. Coverage is limited to visible results.
+The initial pass created ten new reading notes, linked two references to existing entries and left 50 references awaiting review. The December 16 update added those 50 references to the Library. The ten notes cover eight complete articles, a repository README and a project collection. The inbox preserves separate discovery links for the same work. Coverage is limited to visible results.
 
 ### Earlier checks
 

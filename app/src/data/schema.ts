@@ -2,6 +2,7 @@
 // against ContentBundle at generation time.
 
 export type ResourceType =
+  | "Post"
   | "Blog"
   | "Paper"
   | "Video"

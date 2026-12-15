@@ -359,3 +359,252 @@ Supervised fine-tuning, preference optimization, parameter-efficient adaptation,
 - **[Predicting LoRA size for any dataset](https://engram.com/blog/lora-size)** · `Blog` · Engram · *2026-11-24* · ⭐
   Treats both training data and adapter capacity as information measured in bits, derives a diminishing-return capacity curve for a rank-r update to one weight matrix, then calibrates full-transformer capacity with synthetic datasets of known code length. On Qwen3.5-0.8B, the resulting curves predict the minimum LoRA rank needed to store 95% of several real datasets within roughly 5% error, but the claim rests on the tested model, optimizer, modules, and long-training extrapolation rather than establishing a universal rank rule.
   *Key concepts:* LoRA rank, Information theory, Adapter capacity, Dataset entropy, Parameter-efficient fine-tuning
+
+### X reposts
+
+<!-- resource-id: x-repost-2132494929977065958 -->
+- **[LLM Post-Training and RL from the Ground Up, in Depth](https://x.com/iykshani/status/2132494929977065958)** · `Blog` · Shani Singh / @iykshani on X · *2026-12-14*
+  Shani Singh uses small Qwen experiments to explain how SFT, reward models, PPO and GRPO change a model. When every answer in a group earns the same reward, GRPO loses its learning signal. Examples of loopholes in graders and lucky guesses at high pass@k show why a rising score can overstate what the model learned.
+  *Key concepts:* PPO, GRPO, RLVR, Reward hacking, pass@k
+
+<!-- resource-id: x-repost-2131646682060173344 -->
+- **[On-policy distillation as variational inference](https://x.com/crst_G/status/2131646682060173344)** · `Post` · @crst_G on X · *2026-12-12*
+  The author separates how a student predicts the next token at a given prefix from how often it visits that prefix. This distinction helps explain the relationship between a token-level distillation loss and reverse KL over whole sequences.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2128197059765571652 -->
+- **[Turning production traces into post-training examples](https://x.com/baseten/status/2128197059765571652)** · `Post` · @baseten on X · *2026-12-03*
+  Baseten and Arize use roughly 1,800 traces from an engineering agent to train a model for generating filters. A narrow task with measurable outputs lets the team compare quality, cost and latency.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2127422655183876220 -->
+- **[Post-training Beam at MIT](https://x.com/brandondamos/status/2127422655183876220)** · `Post` · @brandondamos on X · *2026-11-30*
+  Brandon Amos describes Beam’s asynchronous training run and the problem of coordinating rollouts at scale. The seminar overview reports over 100 million rollouts in four weeks and continuing gains across the team’s evaluations.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2126711171277304053 -->
+- **[Open language models and the future of post-training](https://x.com/natolambert/status/2126711171277304053)** · `Post` · @natolambert on X · *2026-11-28*
+  Nathan Lambert’s recorded talk traces the rise of post-training and asks how automated research loops might change the next set of research problems.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2126329405093867686 -->
+- **[Adapting open models to a specific task](https://x.com/ClementDelangue/status/2126329405093867686)** · `Post` · @ClementDelangue on X · *2026-11-27*
+  The author argues that a team can close a gap on a narrow task by training an open model for the task’s actual constraints and comparing the resulting cost.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2126025460416921661 -->
+- **[Teaching Qwen to translate Lao through distillation](https://x.com/togethercompute/status/2126025460416921661)** · `Blog` · Together AI / @togethercompute on X · *2026-11-27*
+  Together AI studies why a model asked for Lao often responds in Thai. Distillation from Kimi and experiments with different language mixtures show that more varied examples beat adding passes over the same small dataset in their test.
+  *Key concepts:* Distillation, Translation
+
+<!-- resource-id: x-repost-2124152733145923892 -->
+- **[Open problems in language-model post-training](https://x.com/natolambert/status/2124152733145923892)** · `Post` · @natolambert on X · *2026-11-21*
+  Nathan Lambert’s slides trace how post-training developed and outline research questions motivating his work at Trillium Labs.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2123169814067982842 -->
+- **[Ambient SFT and forgetting on small datasets](https://x.com/giannis_daras/status/2123169814067982842)** · `Post` · @giannis_daras on X · *2026-11-19*
+  The authors treat the starting model as an imperfect teacher whose coarse predictions are still useful. The aim is to adapt to a new task while keeping earlier capabilities.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2122366636472869015 -->
+- **[Weight averaging and merging across training stages](https://x.com/datologyai/status/2122366636472869015)** · `Post` · @datologyai on X · *2026-11-16*
+  DatologyAI describes averaging checkpoints during pretraining, merging weights around context extension and trying model merging during verifiable-reward training.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2122364467149484267 -->
+- **[How training diversity changes SFT generalization](https://x.com/gurtej__gill_/status/2122364467149484267)** · `Post` · @gurtej__gill_ on X · *2026-11-16*
+  A paper discussion asks how much of the apparent generalization gap between SFT and RL comes from the variety of demonstrations available to the supervised model.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2118002834561990836 -->
+- **[Training agents and controlling reasoning effort in Mistral Large 4](https://x.com/SergioPaniego/status/2118002834561990836)** · `Post` · @SergioPaniego on X · *2026-11-04*
+  Sergio Paniego highlights agents that help build training environments and describes distilling multiple reasoning budgets into a model with selectable effort levels.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2117599953153294341 -->
+- **[Combining specialist policies with multi-domain on-policy distillation](https://x.com/SergioPaniego/status/2117599953153294341)** · `Blog` · Sergio Paniego / @SergioPaniego on X · *2026-11-03*
+  Sergio Paniego walks through using TRL to teach one student from specialized RL models. Each expert provides feedback on the student’s own responses for its domain.
+  *Key concepts:* MOPD, TRL
+
+<!-- resource-id: x-repost-2117332544492277820 -->
+- **[Continual learning from off-policy data](https://x.com/ChenHenryWu/status/2117332544492277820)** · `Post` · @ChenHenryWu on X · *2026-11-03*
+  The authors study how to add capabilities to a post-trained model while retaining prior behavior. They compare model merging with other ways of incorporating off-policy examples.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2110283567729352736 -->
+- **[How SFT, DPO and RLVR use different feedback](https://x.com/_avichawla/status/2110283567729352736)** · `Post` · @_avichawla on X · *2026-10-14* · ⚠️unverified
+  A workshop recommendation compares learning from demonstrations, ranked preferences and answers that a verifier can check.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2108317422969102606 -->
+- **[Weight merging revisited](https://x.com/lu__jasper/status/2108317422969102606)** · `Post` · @lu__jasper on X · *2026-10-09* · ⚠️unverified
+  A look at renewed interest in combining the weights of trained models.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2107573049658650911 -->
+- **[Multi-teacher on-policy distillation](https://x.com/cwolferesearch/status/2107573049658650911)** · `Post` · @cwolferesearch on X · *2026-10-07* · ⚠️unverified
+  Several teachers can give a student feedback on sequences the student generated.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2105767527842222104 -->
+- **[Incompatible teachers in Nemotron distillation](https://x.com/cwolferesearch/status/2105767527842222104)** · `Post` · @cwolferesearch on X · *2026-10-02* · ⚠️unverified
+  The Nemotron reports raise a practical question about combining specialists whose training signals disagree.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2104323778641809819 -->
+- **[Learning from open Nemotron releases](https://x.com/cwolferesearch/status/2104323778641809819)** · `Post` · @cwolferesearch on X · *2026-09-28* · ⚠️unverified
+  The author explains why access to training artifacts makes the post-training recipe easier to study.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2099898800508944871 -->
+- **[Why run RLVR after distillation?](https://x.com/xiye_nlp/status/2099898800508944871)** · `Post` · @xiye_nlp on X · *2026-09-15* · ⚠️unverified
+  A paper investigates the gains from adding reinforcement learning after on-policy distillation.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2093562539426623934 -->
+- **[Scaling laws for post-training](https://x.com/thealexker/status/2093562539426623934)** · `Post` · @thealexker on X · *2026-08-29* · ⚠️unverified
+  A reading recommendation on relating post-training compute to improvements in model performance.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2092258193632297315 -->
+- **[Post-Training AI, a practical guide](https://x.com/ben_burtenshaw/status/2092258193632297315)** · `Post` · @ben_burtenshaw on X · *2026-08-25* · ⚠️unverified
+  An announcement of early book chapters on adapting pretrained models.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2088678565625860602 -->
+- **[A reading note on forward KL](https://x.com/harshbhatt7585/status/2088678565625860602)** · `Post` · @harshbhatt7585 on X · *2026-08-16* · ⚠️unverified
+  The author uses student learning as an analogy for distribution matching in distillation.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2086806187572355388 -->
+- **[Liquid AI’s fine-tuning cookbook](https://x.com/helloiamleonie/status/2086806187572355388)** · `Post` · @helloiamleonie on X · *2026-08-10* · ⚠️unverified
+  A collection of practical notebooks for adapting open models to new tasks.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2081792334547873974 -->
+- **[Multi-teacher distillation in Kimi K3](https://x.com/novasarc01/status/2081792334547873974)** · `Post` · @novasarc01 on X · *2026-07-28* · ⚠️unverified
+  The post highlights evidence of specialist teachers in Kimi’s post-training recipe.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2077422153805209661 -->
+- **[An overview of fine-tuning language models](https://x.com/h100envy/status/2077422153805209661)** · `Post` · @h100envy on X · *2026-07-15* · ⚠️unverified
+  An interview with the author of the LLM Course covers adapting pretrained models.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2075698800468152705 -->
+- **[Inside the loss for on-policy distillation](https://x.com/neural_avb/status/2075698800468152705)** · `Post` · @neural_avb on X · *2026-07-11* · ⚠️unverified
+  The article breaks down the components that move the student toward the teacher on student-generated sequences.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2075240393419936189 -->
+- **[An interview with an Unsloth engineer](https://x.com/h100envy/status/2075240393419936189)** · `Post` · @h100envy on X · *2026-07-09* · ⚠️unverified
+  A discussion of how quantization, kernel design and RL affect the cost of training reasoning models.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2072648851765293169 -->
+- **[Six offline distillation losses on shared rollouts](https://x.com/justALEXWORTEGA/status/2072648851765293169)** · `Post` · @justALEXWORTEGA on X · *2026-07-02* · ⚠️unverified
+  The experiment holds the model and math examples fixed to isolate the effect of the loss function.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2067673179536208062 -->
+- **[Lessons from fine-tuning customer models](https://x.com/oneill_c/status/2067673179536208062)** · `Post` · @oneill_c on X · *2026-06-19* · ⚠️unverified
+  A systematic study explores which supervised fine-tuning practices transfer across customer workloads.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2067036636181848528 -->
+- **[Post-training a small Qwen coder model](https://x.com/rasbt/status/2067036636181848528)** · `Post` · @rasbt on X · *2026-06-17* · ⚠️unverified
+  The author discusses how a training recipe can change performance on an older 3B model.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2065849135383589141 -->
+- **[Clarifying the on-policy distillation loss](https://x.com/agarwl_/status/2065849135383589141)** · `Post` · @agarwl_ on X · *2026-06-14* · ⚠️unverified
+  A discussion of what is optimized when a teacher scores the student’s own samples.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2065784155015913570 -->
+- **[Positive feedback in distillation](https://x.com/ChinmayKak/status/2065784155015913570)** · `Post` · @ChinmayKak on X · *2026-06-13* · ⚠️unverified
+  The author discusses why positive feedback may help when the teacher is uncertain about a trajectory.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2065587655329411204 -->
+- **[A call for self-distillation papers](https://x.com/agarwl_/status/2065587655329411204)** · `Post` · @agarwl_ on X · *2026-06-13* · ⚠️unverified
+  A request for recent papers and blogs about on-policy learning from a teacher or an earlier model.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2062547168100282801 -->
+- **[Post-training Nemotron 3 Ultra](https://x.com/novasarc01/status/2062547168100282801)** · `Post` · @novasarc01 on X · *2026-06-04* · ⚠️unverified
+  A reading guide extracts decisions about post-training from NVIDIA’s technical report.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2062509883564433705 -->
+- **[A video introduction to on-policy distillation](https://x.com/NielsRogge/status/2062509883564433705)** · `Post` · @NielsRogge on X · *2026-06-04* · ⚠️unverified
+  A collection of teaching material pairs Sasha Rush’s lecture with a discussion of distillation.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2060769967164056037 -->
+- **[An open stack for continual learning](https://x.com/trajectorylabs/status/2060769967164056037)** · `Post` · @trajectorylabs on X · *2026-05-31* · ⚠️unverified
+  The Trajectory team describes how open training infrastructure such as SkyRL fits into continual learning.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2058561504711205262 -->
+- **[Developments in on-policy distillation](https://x.com/ChinmayKak/status/2058561504711205262)** · `Post` · @ChinmayKak on X · *2026-05-24* · ⚠️unverified
+  A review collects recent papers and methods for training students on their own outputs.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2058917372577157530 -->
+- **[On-policy distillation in plain language](https://x.com/NielsRogge/status/2058917372577157530)** · `Post` · @NielsRogge on X · *2026-05-25* · ⚠️unverified
+  An introduction to feedback from a teacher on examples produced by the student.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2056785269777715478 -->
+- **[Distillation between SFT and RLVR](https://x.com/novasarc01/status/2056785269777715478)** · `Post` · @novasarc01 on X · *2026-05-20* · ⚠️unverified
+  The post considers teacher feedback for tasks where reliable outcome verification is difficult.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2056510299579273447 -->
+- **[Will on-policy distillation last?](https://x.com/natolambert/status/2056510299579273447)** · `Post` · @natolambert on X · *2026-05-19* · ⚠️unverified
+  A survey of recent work motivates a case for continued use of the method in post-training.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2056426857109795110 -->
+- **[Distillation on a student’s own samples](https://x.com/sheriyuo/status/2056426857109795110)** · `Post` · @sheriyuo on X · *2026-05-19* · ⚠️unverified
+  The explanation compares on-policy distillation with supervised training and reward-based learning.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2056047828372504992 -->
+- **[A third reference model in distillation](https://x.com/ChinmayKak/status/2056047828372504992)** · `Post` · @ChinmayKak on X · *2026-05-17* · ⚠️unverified
+  The Hunyuan paper revisits the distillation objective by adding a reference distribution and relating it to implicit rewards.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2054612422741426543 -->
+- **[Two studies of on-policy distillation](https://x.com/nrehiew_/status/2054612422741426543)** · `Post` · @nrehiew_ on X · *2026-05-14* · ⚠️unverified
+  The post flags a pair of survey and analysis papers for further reading.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2053490247241986266 -->
+- **[A visual comparison of SFT, RL and OPD](https://x.com/nrehiew_/status/2053490247241986266)** · `Post` · @nrehiew_ on X · *2026-05-10* · ⚠️unverified
+  The linked illustrations relate three common ways of adapting language models.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2050038277454143918 -->
+- **[From supervised training to self-distillation](https://x.com/willcb/status/2050038277454143918)** · `Post` · @willcb on X · *2026-05-01* · ⚠️unverified
+  The author connects the standard SFT and RL pipeline to on-policy learning from teacher models.
+  *Key concepts:* Post-training
+
+<!-- resource-id: x-repost-2048759884125233453 -->
+- **[Reading about continual learning](https://x.com/sarahookr/status/2048759884125233453)** · `Post` · @sarahookr on X · *2026-04-27* · ⚠️unverified
+  The post reflects on how a trained model might incorporate new information over time.
+  *Key concepts:* Post-training
+
+### LinkedIn saved posts
+
+<!-- resource-id: linkedin-saved-7534639028219039744 -->
+- **[A domain-specific Qwen4 post-training release](https://www.linkedin.com/feed/update/urn:li:activity:7534639028219039744/)** · `Post` · LinkedIn saved · Ben Burtenshaw · *—* · ⚠️unverified
+  Ben Burtenshaw announces an open model, its training data and an evaluation for a specialized Qwen4 variant. The post links to the release materials.
+  *Key concepts:* Post-training
+
+<!-- resource-id: linkedin-saved-7534635338347233281 -->
+- **[Combining two LFM3 specialists with TRL](https://www.linkedin.com/feed/update/urn:li:activity:7534635338347233281/)** · `Post` · LinkedIn saved · Leonie Monigatti · *—* · ⚠️unverified
+  The notebook uses multi-domain on-policy distillation to teach one LFM3 student from two fine-tuned specialists. The student generates responses and receives feedback from the teacher for each domain.
+  *Key concepts:* Post-training

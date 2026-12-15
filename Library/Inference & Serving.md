@@ -622,3 +622,187 @@ Inference engines, speculative decoding, KV-cache management, quantization, and 
 - **[Build a Validated Kubernetes Runtime for NVIDIA Dynamo](https://developer.nvidia.com/blog/build-a-validated-kubernetes-runtime-for-nvidia-dynamo/)** · `Blog` · Stefan Schimanski, Jamie Li, Yuan Chen / NVIDIA · *2026-10-30*
   Shows how NVIDIA AICR packages Dynamo 1.4.2 with pinned GPU drivers, DRA, gang scheduling, health checks, Prometheus, and optional Gateway API components, then snapshots, renders, deploys, and validates that runtime before model workloads are installed. It also distinguishes Dynamo Frontend routing from Gateway API/EPP routing while both consume live KV-cache events; the concrete versions and topology are a reproducible vendor recipe, not timeless Kubernetes guidance.
   *Key concepts:* NVIDIA Dynamo, Kubernetes, KV-cache routing, AICR, Inference infrastructure
+
+### X reposts
+
+<!-- resource-id: x-repost-2131296350713319850 -->
+- **[How GPUs share a long context during inference](https://x.com/divsvash/status/2131296350713319850)** · `Post` · @divsvash on X · *2026-12-11* · ⚠️unverified
+  The recommended article examines how a serving system can divide work across GPUs when a prompt is too long for a single device to process efficiently.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2129362472255799382 -->
+- **[Routing inference requests across caches, hardware and regions](https://x.com/ekzhang1/status/2129362472255799382)** · `Post` · @ekzhang1 on X · *2026-12-06*
+  Eric Zhang examines why a request can finish sooner on a busy server that has its prefix cached. The best route depends on queue depth, hardware, network distance and the latency target.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2127794447152795796 -->
+- **[Building an inference engine one optimization at a time](https://x.com/GuyOnWifi/status/2127794447152795796)** · `Post` · @GuyOnWifi on X · *2026-12-01*
+  The author records each optimization as a separate commit and benchmarks the decoder on an RTX 3060. Readers can trace which changes contributed to the reported speedup.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2123723211602891249 -->
+- **[Four readings on decoding from first principles](https://x.com/cheese_cakee_9/status/2123723211602891249)** · `Post` · @cheese_cakee_9 on X · *2026-11-20*
+  A reading list starts with inference arithmetic and Flash-Decoding to explain where time and memory go during autoregressive generation.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2120083791226294327 -->
+- **[Zero to SGLang, a written course](https://x.com/YichiZ03/status/2120083791226294327)** · `Post` · @YichiZ03 on X · *2026-11-10*
+  The authors announce a free course that introduces inference infrastructure through SGLang and its implementation.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2117989442090598798 -->
+- **[Optimizing DeepSeek V4.1 Flash 1017](https://x.com/thealexker/status/2117989442090598798)** · `Blog` · Alex Ker / @thealexker on X · *2026-11-04*
+  Alex Ker explains how fusing GPU kernels, overlapping launches and reducing CPU work can lower serving latency. The article connects each optimization to how the model moves data and schedules work on the hardware.
+  *Key concepts:* Kernel fusion, DeepSeek, Inference
+
+<!-- resource-id: x-repost-2115859011346342107 -->
+- **[How Cerebras serves multi-trillion-parameter models](https://x.com/seanlie/status/2115859011346342107)** · `Post` · @seanlie on X · *2026-10-30*
+  The post breaks down the memory, communication and computation required to distribute the weights and serve a model too large for one device.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2112703311933747347 -->
+- **[Comparing vLLM and DeepInfer](https://x.com/vllm_project/status/2112703311933747347)** · `Post` · @vllm_project on X · *2026-10-21* · ⚠️unverified
+  The post attributes competitive decode throughput to wide expert parallelism and expert load balancing. The reported comparison depends on the models, hardware and workloads tested.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2112554879206273240 -->
+- **[A companion walkthrough for an inference repository](https://x.com/KranenKyle/status/2112554879206273240)** · `Post` · @KranenKyle on X · *2026-10-20* · ⚠️unverified
+  Kyle Kranen points readers to a Chinese-language article with implementation details that complement the code repository.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2112272656217297224 -->
+- **[Serving models beyond a trillion parameters](https://x.com/philipkiely/status/2112272656217297224)** · `Post` · @philipkiely on X · *2026-10-20* · ⚠️unverified
+  The post examines the routing and communication problems that appear as wider models spread their experts across many accelerators.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2102485768942080174 -->
+- **[The systems side of inference speed](https://x.com/techNmak/status/2102485768942080174)** · `Post` · @techNmak on X · *2026-09-23* · ⚠️unverified
+  A discussion of serving overhead and why model execution explains only part of request latency.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2101322427078938991 -->
+- **[Reading SGLang source code](https://x.com/YichiZ03/status/2101322427078938991)** · `Post` · @YichiZ03 on X · *2026-09-19* · ⚠️unverified
+  New course chapters walk through the internals of an inference engine.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2100601419695046695 -->
+- **[When prefill and decode should stay together](https://x.com/RedHat_AI/status/2100601419695046695)** · `Post` · @RedHat_AI on X · *2026-09-17* · ⚠️unverified
+  The post uses an example with a short input and a long output to illustrate the cost of splitting serving phases.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2100243812790796297 -->
+- **[Routing prefill and decode](https://x.com/RedHat_AI/status/2100243812790796297)** · `Post` · @RedHat_AI on X · *2026-09-16* · ⚠️unverified
+  The two phases benefit from different placements because they have different cache and compute requirements.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2099448414685810725 -->
+- **[What fits beside a 7B model on an H100?](https://x.com/techNmak/status/2099448414685810725)** · `Post` · @techNmak on X · *2026-09-14* · ⚠️unverified
+  A memory-budget example starts with model weights and accounts for the space needed to run inference.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2099497434141356286 -->
+- **[Cache-aware routing for vLLM](https://x.com/RedHat_AI/status/2099497434141356286)** · `Post` · @RedHat_AI on X · *2026-09-14* · ⚠️unverified
+  Round-robin routing can send a repeated prefix to a replica that has not cached it.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2098403885094252715 -->
+- **[Allocating eight GPUs for inference](https://x.com/navaneethvb/status/2098403885094252715)** · `Post` · @navaneethvb on X · *2026-09-11* · ⚠️unverified
+  The post asks what else determines serving performance once a job has enough devices.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2097008871231672595 -->
+- **[Mathematics for inference engineering](https://x.com/TheVixhal/status/2097008871231672595)** · `Post` · @TheVixhal on X · *2026-09-08* · ⚠️unverified
+  A walkthrough of the calculations used to reason about model serving performance.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2090303084639777095 -->
+- **[Multi-token prediction in Ling 3.0 Flash](https://x.com/jino_rohit/status/2090303084639777095)** · `Post` · @jino_rohit on X · *2026-08-20* · ⚠️unverified
+  A walkthrough of how predicting several tokens can accelerate generation.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2088372085668315231 -->
+- **[Kimi K3 in SGLang](https://x.com/YichiZ03/status/2088372085668315231)** · `Post` · @YichiZ03 on X · *2026-08-15* · ⚠️unverified
+  Illustrated tutorials connect Kimi’s architecture to optimizations in the serving runtime.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2087218170067354032 -->
+- **[A vLLM Office Hours recap](https://x.com/KVCache_AI/status/2087218170067354032)** · `Post` · @KVCache_AI on X · *2026-08-11* · ⚠️unverified
+  Red Hat and the speakers review techniques from a session on serving large models.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2083185434645983657 -->
+- **[DSpark arrives in Speculators](https://x.com/RedHat_AI/status/2083185434645983657)** · `Post` · @RedHat_AI on X · *2026-07-31* · ⚠️unverified
+  A release announcement describes DSpark support and new speculative decoding artifacts.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2081604995980599676 -->
+- **[Learning the basics of inference](https://x.com/Raman_bansal_/status/2081604995980599676)** · `Post` · @Raman_bansal_ on X · *2026-07-27* · ⚠️unverified
+  A short reading recommendation for newcomers to inference systems.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2077795845962158194 -->
+- **[Setting up Dynamo locally](https://x.com/jino_rohit/status/2077795845962158194)** · `Post` · @jino_rohit on X · *2026-07-16* · ⚠️unverified
+  A repository note walks through a local environment for experimenting with inference infrastructure.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2076696728535789840 -->
+- **[Orchestrating multiple inference backends](https://x.com/h100envy/status/2076696728535789840)** · `Post` · @h100envy on X · *2026-07-13* · ⚠️unverified
+  An NVIDIA engineer discusses infrastructure that coordinates vLLM, SGLang and TensorRT-LLM.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2074179925725356498 -->
+- **[DSpark speculative decoding in SGLang](https://x.com/ying11231/status/2074179925725356498)** · `Post` · @ying11231 on X · *2026-07-07* · ⚠️unverified
+  A report on variable-length drafts and confidence-based decisions during generation.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2074204275392307403 -->
+- **[Serving Grok across a large GPU fleet](https://x.com/h100envy/status/2074204275392307403)** · `Post` · @h100envy on X · *2026-07-07* · ⚠️unverified
+  An SGLang engineer describes inference at the scale of a major production deployment.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2073693653101683157 -->
+- **[Inside nano-vLLM](https://x.com/junupark_/status/2073693653101683157)** · `Post` · @junupark_ on X · *2026-07-05* · ⚠️unverified
+  A walkthrough of a small inference engine uses a simpler implementation to explain serving concepts.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2072732126588596593 -->
+- **[Efficient language-model inference, part one](https://x.com/smolix/status/2072732126588596593)** · `Post` · @smolix on X · *2026-07-03* · ⚠️unverified
+  The first session of a five-part course introduces the costs involved in serving language models.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2071151490832666632 -->
+- **[DSpark and the costs of faster decoding](https://x.com/bitpanda88/status/2071151490832666632)** · `Post` · @bitpanda88 on X · *2026-06-28* · ⚠️unverified
+  The author considers the implications of higher speculative decoding throughput for the rest of the serving system.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2066560993178853707 -->
+- **[DFlash support in SGLang Spec V2](https://x.com/zhijianliu/status/2066560993178853707)** · `Post` · @zhijianliu on X · *2026-06-15* · ⚠️unverified
+  The release integrates a block-diffusion approach to generating speculative drafts.
+  *Key concepts:* Inference
+
+<!-- resource-id: x-repost-2047612408923873719 -->
+- **[vLLM-Lens for interpretability at scale](https://x.com/Alan_Cooney_/status/2047612408923873719)** · `Post` · @Alan_Cooney_ on X · *2026-04-24* · ⚠️unverified
+  The release describes a tool for studying internal model behavior with a high-throughput inference engine.
+  *Key concepts:* Inference
+
+### LinkedIn saved posts
+
+<!-- resource-id: linkedin-saved-7528179718030864384 -->
+- **[Agent-aware prefill and decode scheduling](https://www.linkedin.com/feed/update/urn:li:activity:7528179718030864384/)** · `Post` · LinkedIn saved · Hanchen Li · *—* · ⚠️unverified
+  The authors use the sequence of requests generated by agents to adjust how servers allocate prefill and decode work. They report lower latency in the workloads tested.
+  *Key concepts:* Inference
+
+<!-- resource-id: linkedin-saved-7521077904743657472 -->
+- **[Coordinating a GPU fleet with NVIDIA Dynamo](https://www.linkedin.com/feed/update/urn:li:activity:7521077904743657472/)** · `Post` · LinkedIn Saved · Shashvath Bhaskar · *—* · ⚠️unverified
+  An overview of how Dynamo places requests across inference engines such as vLLM, SGLang and TensorRT-LLM.
+  *Key concepts:* Inference
+
+<!-- resource-id: linkedin-saved-7523783824573509632 -->
+- **[Bringing inference engineering to a Mac](https://www.linkedin.com/feed/update/urn:li:activity:7523783824573509632/)** · `Post` · LinkedIn Saved · Zhang Jiejing · *—* · ⚠️unverified
+  An engineer explores which techniques from datacenter GPU serving transfer to running models locally on a personal computer.
+  *Key concepts:* Inference
+
+<!-- resource-id: linkedin-saved-7522960186748334080 -->
+- **[Benchmarking inference with NVIDIA AIPerf](https://www.linkedin.com/feed/update/urn:li:activity:7522960186748334080/)** · `Post` · LinkedIn Saved · Tarun Sharma · *—* · ⚠️unverified
+  A guide connects GPU utilization to throughput and latency measurements for inference deployments.
+  *Key concepts:* Inference

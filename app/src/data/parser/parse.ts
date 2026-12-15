@@ -16,6 +16,7 @@ export function parseResourceIdComment(line: string): string | null {
 }
 
 const RESOURCE_TYPES: ResourceType[] = [
+  "Post",
   "Blog",
   "Paper",
   "Video",

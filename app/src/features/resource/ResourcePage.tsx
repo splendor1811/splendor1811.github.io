@@ -13,6 +13,8 @@ import { NoteEditor } from "./NoteEditor";
 import { Highlights } from "./Highlights";
 import { EditResourceDialog } from "./EditResourceDialog";
 import { topicBySlug, relatedResources } from "@/lib/content";
+import { repostsByResource } from "@/lib/intake";
+import { calendarLabel } from "@/lib/source-timeline";
 import { useIsFavorite } from "@/hooks/personal";
 import { useResources, usePublishingConfigured, usePendingIds } from "@/hooks/publishing";
 import { db, toggleFavorite, setRating } from "@/lib/db";
@@ -109,6 +111,17 @@ export function ResourcePage() {
                 <dd className="mt-1 text-sm font-medium text-foreground"><time dateTime={dateParts?.month ? resource.dateRaw.trim() : undefined}>{formatDate(resource.dateRaw, resource.dateSort)}</time></dd>
               </div>
             )}
+            {repostsByResource.get(resource.id)?.map(post => (
+              <div key={post.id}>
+                <dt className="text-xs text-muted-foreground">{post.activityDay ? "Reposted on X" : "X repost"}</dt>
+                <dd className="mt-1 text-sm font-medium">
+                  {post.activityDay && <time dateTime={post.activityDay}>{calendarLabel(post.activityDay)}</time>}
+                  <a href={post.url} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-1.5 text-primary hover:underline">
+                    {post.source.match(/@[\w]+/)?.[0] ?? "Open post"}<ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+            ))}
           </dl>
 
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
@@ -224,7 +237,7 @@ function SourceRecord({ provenance, resourceUrl }: { provenance: NonNullable<Res
       {provenance.verification && <p className="mt-3 text-sm font-medium text-foreground">{provenance.verification === "primary" ? "Primary source checked" : "Metadata checked; content unverified"}</p>}
       {(provenance.capturedAt || provenance.verifiedAt) && (
         <dl className="mt-3 space-y-2 text-xs">
-          {provenance.capturedAt && <div className="flex flex-wrap justify-between gap-x-3 gap-y-1"><dt className="text-muted-foreground">Saved on</dt><dd className="font-medium text-foreground"><time dateTime={provenance.capturedAt}>{formatRecordDate(provenance.capturedAt)}</time></dd></div>}
+          {provenance.capturedAt && <div className="flex flex-wrap justify-between gap-x-3 gap-y-1"><dt className="text-muted-foreground">First seen</dt><dd className="font-medium text-foreground"><time dateTime={provenance.capturedAt}>{formatRecordDate(provenance.capturedAt)}</time></dd></div>}
           {provenance.verifiedAt && <div className="flex flex-wrap justify-between gap-x-3 gap-y-1"><dt className="text-muted-foreground">Verified on</dt><dd className="font-medium text-foreground"><time dateTime={provenance.verifiedAt}>{formatRecordDate(provenance.verifiedAt)}</time></dd></div>}
         </dl>
       )}

@@ -67,16 +67,23 @@ interface IntakeFilters {
 
 const normalizeQuery = (text: string) => text.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
 
+/** Copied links can include tracking parameters, a photo suffix or an old handle. */
+export function xStatusId(input: string): string | undefined {
+  return input.trim().match(/^(?:https?:\/\/)?(?:(?:www|mobile)\.)?(?:twitter|x)\.com\/(?:[\w]+|i\/web)\/status\/(\d+)(?:[/?#]|$)/i)?.[1];
+}
+
 export function filterIntakeEntries(
   entries: readonly IntakeEntry[],
   { query = "", status = "all", domain = "", origin = "" }: IntakeFilters = {},
   domainTitle: (slug: string) => string | undefined = () => undefined,
 ): IntakeEntry[] {
   const needle = normalizeQuery(query.trim());
+  const postId = xStatusId(query);
   return entries.filter(entry => {
     if (status !== "all" && entry.status !== status) return false;
     if (domain && entry.domainSlug !== domain) return false;
     if (origin && getIntakeOrigin(entry) !== origin) return false;
+    if (postId) return xStatusId(entry.url) === postId;
     const domainText = entry.domainSlug ? `${entry.domainSlug} ${domainTitle(entry.domainSlug) ?? ""}` : "";
     return normalizeQuery(`${entry.title} ${entry.url} ${entry.source} ${entry.note} ${domainText}`).includes(needle);
   });

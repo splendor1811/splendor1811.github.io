@@ -2,21 +2,31 @@
 
 import MiniSearch from "minisearch";
 import { resources, topics } from "@/lib/content";
+import { repostsByResource, xStatusId } from "@/lib/intake";
 import type { Resource } from "@/data/schema";
 
 const normalizeTerm = (term: string) => term.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
 
 export function createResourceSearch(items: Resource[]) {
   const index = new MiniSearch({
-    fields: ["title", "summary", "source", "concepts", "type"],
+    fields: ["title", "summary", "source", "concepts", "type", "postIds", "postAuthors"],
     processTerm: normalizeTerm,
     searchOptions: { boost: { title: 4, concepts: 2 }, fuzzy: 0.2, prefix: true, combineWith: "AND" },
   });
-  index.addAll(items.map(r => ({ ...r, concepts: r.keyConcepts.join(" ") })));
+  index.addAll(items.map(r => {
+    // Several different reposts may point to one existing paper or blog.
+    const posts = repostsByResource.get(r.id) ?? [];
+    const postIds = new Set([xStatusId(r.url), ...posts.map(p => xStatusId(p.url))]);
+    return { ...r, concepts: r.keyConcepts.join(" "),
+      postIds: [...postIds].filter(Boolean).join(" "),
+      postAuthors: posts.map(p => p.source).join(" ") };
+  }));
   return index;
 }
 
 export function runResourceSearch(index: ReturnType<typeof createResourceSearch>, query: string) {
+  const postId = xStatusId(query) ?? query.trim().match(/^\d{15,20}$/)?.[0];
+  if (postId) return index.search(postId, { fields: ["postIds"], fuzzy: false, prefix: false });
   return query.trim() ? index.search(query) : [];
 }
 

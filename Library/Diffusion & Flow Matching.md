@@ -255,3 +255,25 @@ This section separates discrete token diffusion (SEDD, MDLM, LLaDA, Dream), cont
 - **[I love to build in the open.](https://www.linkedin.com/feed/update/urn:li:activity:7494059622740160512/)** · `Blog` · Aritra Roy Gosthipaty / LinkedIn · *2026-08-14* · ⚠️unverified
   Saved by the owner from a LinkedIn post by Aritra Roy Gosthipaty. No external source URL was exposed in the expanded card, so the post permalink is retained as the resource URL.
   *Key concepts:* Diffusion and flow matching, LinkedIn saved post
+
+### X reposts
+
+<!-- resource-id: x-repost-2094469365651611979 -->
+- **[Why diffusion generation is slow](https://x.com/PackBropagated/status/2094469365651611979)** · `Post` · @PackBropagated on X · *2026-08-31* · ⚠️unverified
+  A mathematical perspective on the repeated work needed to generate a sample.
+  *Key concepts:* Diffusion
+
+<!-- resource-id: x-repost-2090054330359648444 -->
+- **[The mathematics of diffusion models](https://x.com/Hi_Mrinal/status/2090054330359648444)** · `Post` · @Hi_Mrinal on X · *2026-08-19* · ⚠️unverified
+  A collection of reading material on how noise and denoising produce samples.
+  *Key concepts:* Diffusion
+
+<!-- resource-id: x-repost-2055658937782038543 -->
+- **[The cost of training diffusion language models](https://x.com/berryxia/status/2055658937782038543)** · `Post` · @berryxia on X · *2026-05-16* · ⚠️unverified
+  The post discusses a training recipe through the lens of its reported compute requirements.
+  *Key concepts:* Diffusion
+
+<!-- resource-id: x-repost-2053224952623661207 -->
+- **[Policy gradients for diffusion language models](https://x.com/probablynotaz9/status/2053224952623661207)** · `Post` · @probablynotaz9 on X · *2026-05-10* · ⚠️unverified
+  A paper investigates applying direct policy gradients to diffusion post-training.
+  *Key concepts:* Diffusion

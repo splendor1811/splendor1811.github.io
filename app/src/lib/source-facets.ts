@@ -6,6 +6,7 @@ type SourceReference = Pick<Resource, "url" | "source">;
 export function sourceFacet(resource: SourceReference): string {
   try {
     const host = new URL(resource.url).hostname.replace(/^www\./, "").toLowerCase();
+    if (host === "x.com" || host === "twitter.com") return "X";
     if (host === "thinkingmachines.ai") return "Thinking Machines";
     if (host === "lilianweng.github.io") return "Lilian Weng";
   } catch {

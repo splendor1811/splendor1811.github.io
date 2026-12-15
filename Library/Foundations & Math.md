@@ -150,3 +150,100 @@ Mathematical foundations, core ML and language-model courses, and the engineerin
 - **[While reading the "Profiling in PyTorch" blog series on Hugging Face, I found an efficient setup: running the PyTorch profiler on Modal without a loca](https://www.linkedin.com/feed/update/urn:li:activity:7492272364630745088/)** · `Blog` · Thomas J. Fan / LinkedIn · *2026-08-09* · ⚠️unverified
   Saved by the owner from a LinkedIn post by Thomas J. Fan. No external source URL was exposed in the expanded card, so the post permalink is retained as the resource URL.
   *Key concepts:* AI foundations, LinkedIn saved post
+
+### X reposts
+
+<!-- resource-id: x-repost-2126400582613426390 -->
+- **[Dive into Deep Learning, second edition](https://x.com/smolix/status/2126400582613426390)** · `Post` · @smolix on X · *2026-11-28*
+  Alex Smola introduces an expanded edition covering Transformers, state space models, reinforcement learning, diffusion, parallelism and additional mathematical foundations.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2106765350490804275 -->
+- **[Reading shared by @techNmak](https://x.com/techNmak/status/2106765350490804275)** · `Post` · @techNmak on X · *2026-10-04* · ⚠️unverified
+  The post links to a document without describing its subject.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2107346563345662171 -->
+- **[Pavel Mavrin’s algorithms playlist](https://x.com/techNmak/status/2107346563345662171)** · `Post` · @techNmak on X · *2026-10-06* · ⚠️unverified
+  A recommendation for a sequence of 61 free lectures about algorithms and problem solving.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2100586476270739483 -->
+- **[Three lecture recommendations](https://x.com/SubhoGhosh02/status/2100586476270739483)** · `Post` · @SubhoGhosh02 on X · *2026-09-17* · ⚠️unverified
+  The author recommends lectures 114, 67 and 103 in the linked series.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2096820962905973112 -->
+- **[A reading recommendation from Lily Zhang’s work](https://x.com/jino_rohit/status/2096820962905973112)** · `Post` · @jino_rohit on X · *2026-09-07* · ⚠️unverified
+  The author recommends an article by Lily Zhang. The caption does not give its subject.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2094431588234731744 -->
+- **[How to read deep learning papers](https://x.com/yacinelearning/status/2094431588234731744)** · `Post` · @yacinelearning on X · *2026-08-31* · ⚠️unverified
+  A short tutorial introduces a workflow for finding and evaluating the important parts of a research paper.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2094364485871923547 -->
+- **[A CERN lecture on training language models](https://x.com/_lewtun/status/2094364485871923547)** · `Post` · @_lewtun on X · *2026-08-31* · ⚠️unverified
+  A recorded seminar gives an overview of the language-model training process.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2092257150135574559 -->
+- **[NTU research group slides](https://x.com/xuyan923r/status/2092257150135574559)** · `Post` · @xuyan923r on X · *2026-08-25* · ⚠️unverified
+  The author shares recent papers and personal observations from a summer research meeting.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2090541099136032848 -->
+- **[A talk by @willcb](https://x.com/mervenoyann/status/2090541099136032848)** · `Post` · @mervenoyann on X · *2026-08-21* · ⚠️unverified
+  The post recommends a recorded talk. Its subject is absent from the short caption.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2090275480608088404 -->
+- **[Stanford’s language modeling overview](https://x.com/FinanceYF5/status/2090275480608088404)** · `Post` · @FinanceYF5 on X · *2026-08-20* · ⚠️unverified
+  A lecture moves from byte-pair encoding and tokenization to Transformer architectures.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2081415567697658072 -->
+- **[A first research write-up](https://x.com/ChinmayKak/status/2081415567697658072)** · `Post` · @ChinmayKak on X · *2026-07-26* · ⚠️unverified
+  The post shares a researcher’s account of the problem they worked on over several weeks.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2080364013175865585 -->
+- **[A research reading log](https://x.com/starlitmatcha/status/2080364013175865585)** · `Post` · @starlitmatcha on X · *2026-07-24* · ⚠️unverified
+  The author plans to post observations as they work through a reading.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2074168975295230022 -->
+- **[How to approach learning AI](https://x.com/yacinelearning/status/2074168975295230022)** · `Post` · @yacinelearning on X · *2026-07-06* · ⚠️unverified
+  A conversation with Mandy Lu about choosing what to study and where to start.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2059648995132367277 -->
+- **[Alternatives to end-to-end backpropagation](https://x.com/hardmaru/status/2059648995132367277)** · `Post` · @hardmaru on X · *2026-05-27* · ⚠️unverified
+  A research discussion asks whether training can reduce the memory needed to keep an entire network active.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2052945667451134003 -->
+- **[Mathematical foundations of reinforcement learning](https://x.com/wsl8297/status/2052945667451134003)** · `Post` · @wsl8297 on X · *2026-05-09* · ⚠️unverified
+  A textbook recommendation for readers who want to derive algorithms as well as implement them.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2049654631937327172 -->
+- **[Open Data Structures by Pat Morin](https://x.com/vivekgalatage/status/2049654631937327172)** · `Post` · @vivekgalatage on X · *2026-04-30* · ⚠️unverified
+  A freely available textbook for studying data structures and their implementations.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2049927062324965472 -->
+- **[A blog recommendation from Hanchung Lee](https://x.com/TheZachMueller/status/2049927062324965472)** · `Post` · @TheZachMueller on X · *2026-05-01* · ⚠️unverified
+  The post points readers to Lee’s writing without naming the article in its caption.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2049651140766449783 -->
+- **[A free listening recommendation](https://x.com/nrehiew_/status/2049651140766449783)** · `Post` · @nrehiew_ on X · *2026-04-30* · ⚠️unverified
+  The post recommends a recording without describing its subject in the caption.
+  *Key concepts:* Foundations
+
+<!-- resource-id: x-repost-2047926897246433762 -->
+- **[Harvard’s machine learning systems course](https://x.com/ChungHa4/status/2047926897246433762)** · `Post` · @ChungHa4 on X · *2026-04-25* · ⚠️unverified
+  The course materials teach the systems skills needed to build and operate machine learning applications.
+  *Key concepts:* Foundations

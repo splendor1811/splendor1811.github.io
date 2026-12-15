@@ -10,7 +10,7 @@ import { topics, topicBySlug, priorityQueue } from "@/lib/content";
 import { useResources, useAddedTimestamps } from "@/hooks/publishing";
 import { useProgressMap, useReviewCount } from "@/hooks/personal";
 import { db } from "@/lib/db";
-import { getIntakeOrigin, intake, latestCheck as date, reviewPeriod } from "@/lib/intake";
+import { getIntakeOrigin, intake, latestCheck as date, reviewPeriod, reposts } from "@/lib/intake";
 import { calendarLabel, captureDay, timelineGroups } from "@/lib/source-timeline";
 import { compareRecentlyAdded } from "@/lib/recent";
 import { cn } from "@/lib/utils";
@@ -94,7 +94,8 @@ export function DashboardPage() {
             <Icon size={19}/>{name}<span className="ml-auto tabular-nums">{batch.filter(e=>getIntakeOrigin(e)===origin).length}</span>
           </Link>)}
         </div>
-        <p className="text-sm leading-relaxed text-muted-foreground">Reposts use the day you shared them. For saves without a date, the inbox shows when they first appeared here.</p>
+        <p className="text-sm leading-relaxed text-muted-foreground">“Reposted” shows the day you shared a post. “First seen” shows when we found it if the date is unknown.</p>
+        <Link to="/sources?origin=x" className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4 hover:text-primary"><Repeat2 size={16}/>View all {reposts.length} X reposts</Link>
         <Link to="/sources?when=latest" className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border font-semibold hover:bg-muted"><Layers size={17}/>Browse by date or topic</Link>
       </aside>
     </div>

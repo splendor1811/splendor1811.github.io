@@ -95,3 +95,32 @@ Models and interfaces that turn state into bounded, machine-consumable decisions
 - **[Is It Okay to Skip Calibration for FP8 Quantization?](https://www.jaebok-lee.com/posts/en/fp8-quantization)** · `Blog` · Jaebok Lee / LinkedIn · *2026-10-03* · ⚠️unverified
   Saved by the owner from a LinkedIn post by Jaebok Lee. The post exposed the linked source used above; the LinkedIn permalink is retained in provenance.
   *Key concepts:* Decision models, LinkedIn saved post
+
+### X reposts
+
+<!-- resource-id: x-repost-2132514071199031533 -->
+- **[Decision Models: Jev, Kev, Mammoth, Nimble, and More](https://x.com/cwolferesearch/status/2132514071199031533)** · `Post` · Cameron R. Wolfe / @cwolferesearch on X · *2026-12-14*
+  Cameron Wolfe compares how models choose among fixed options for routing, tool use and extraction. Some score token labels and others learn a decision head. Two practical tests emerge. Shuffle the options to expose shortcuts, then check whether answers scored at 90% confidence are actually right about nine times in ten.
+  *Key concepts:* Decision models, Calibration, Data augmentation
+
+<!-- resource-id: x-repost-2101907071272931789 -->
+- **[RLCD and the training of Jev](https://x.com/di_zhang_fdu/status/2101907071272931789)** · `Post` · @di_zhang_fdu on X · *2026-09-21* · ⚠️unverified
+  An introduction to a training method used for structured decisions.
+  *Key concepts:* Decisions
+
+<!-- resource-id: x-repost-2101563610644496464 -->
+- **[Turning an open model into a local decision engine](https://x.com/_avichawla/status/2101563610644496464)** · `Post` · @_avichawla on X · *2026-09-20* · ⚠️unverified
+  A guide to adapting an open language model to choose among a fixed set of outputs.
+  *Key concepts:* Decisions
+
+### LinkedIn saved posts
+
+<!-- resource-id: linkedin-saved-7538278966709698560 -->
+- **[Comparing decision models and calibrating confidence](https://www.linkedin.com/feed/update/urn:li:activity:7538278966709698560/)** · `Post` · LinkedIn saved · Cameron R. Wolfe, Ph.D. · *—* · ⚠️unverified
+  Wolfe explains how to turn routing and tool selection into fixed-choice predictions. He covers auditing labels, varying option order and checking that the reported confidence matches accuracy.
+  *Key concepts:* Decisions
+
+<!-- resource-id: linkedin-saved-7524481100052627457 -->
+- **[How Liquid AI builds decision models](https://www.linkedin.com/feed/update/urn:li:activity:7524481100052627457/)** · `Post` · LinkedIn Saved · Leonie Monigatti · *—* · ⚠️unverified
+  Slides from AI Engineer Shanghai describe the team’s attempt to understand Jev and build its own models for structured choices.
+  *Key concepts:* Decisions

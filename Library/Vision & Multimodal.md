@@ -82,3 +82,25 @@ Vision encoders, video models, multimodal fusion, and real-time interaction acro
 - **[I am starting a blog on AI architectures.](https://gargighosh1.substack.com/p/evolution-of-attention-over-the-years)** · `Blog` · Gargi Ghosh / LinkedIn · *2026-09-10* · ⚠️unverified
   Saved by the owner from a LinkedIn post by Gargi Ghosh. The post exposed the linked source used above; the LinkedIn permalink is retained in provenance.
   *Key concepts:* Vision and multimodal, LinkedIn saved post
+
+### X reposts
+
+<!-- resource-id: x-repost-2104216919033192746 -->
+- **[Motion design with an AI assistant](https://x.com/0xMovez/status/2104216919033192746)** · `Post` · @0xMovez on X · *2026-09-27* · ⚠️unverified
+  The post discusses why generated animations converge on similar layouts and how to direct the design.
+  *Key concepts:* Vision
+
+<!-- resource-id: x-repost-2053112502842544285 -->
+- **[Training a small multimodal model from scratch](https://x.com/QingQ77/status/2053112502842544285)** · `Post` · @QingQ77 on X · *2026-05-09* · ⚠️unverified
+  A 0.1B model combines text, image and speech input with text and streaming speech output.
+  *Key concepts:* Vision
+
+<!-- resource-id: x-repost-2049118941197328408 -->
+- **[MiniCPM-o 4.5 technical report](https://x.com/OpenBMB/status/2049118941197328408)** · `Post` · @OpenBMB on X · *2026-04-28* · ⚠️unverified
+  The authors introduce a report on their multimodal model and its design changes.
+  *Key concepts:* Vision
+
+<!-- resource-id: x-repost-2049102594962870525 -->
+- **[An unsuccessful ChartQA experiment](https://x.com/sodakeyEatsMush/status/2049102594962870525)** · `Post` · @sodakeyEatsMush on X · *2026-04-28* · ⚠️unverified
+  The author reports seeing no gain from an initial SFT and GRPO experiment on a chart-reading vision-language model.
+  *Key concepts:* Vision

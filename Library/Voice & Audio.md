@@ -242,3 +242,57 @@ Speech recognition, speech synthesis, audio representations, and spoken interact
 - **[Speech-to-speech crossed 10k GitHub stars after two years of work!](https://github.com/huggingface/speech-to-speech)** · `Repo` · Andrés Marafioti / LinkedIn · *2026-08-03* · ⚠️unverified
   Saved by the owner from a LinkedIn post by Andrés Marafioti. The post exposed the linked source used above; the LinkedIn permalink is retained in provenance.
   *Key concepts:* Voice and audio, LinkedIn saved post
+
+### X reposts
+
+<!-- resource-id: x-repost-2102421991240401113 -->
+- **[Turn taking in voice assistants](https://x.com/alexxubyte/status/2102421991240401113)** · `Post` · @alexxubyte on X · *2026-09-22* · ⚠️unverified
+  The post examines why a spoken assistant may interrupt someone who has not finished speaking.
+  *Key concepts:* Voice & audio
+
+<!-- resource-id: x-repost-2096914876346359816 -->
+- **[Open audio models for local devices](https://x.com/SamuelZengML/status/2096914876346359816)** · `Post` · @SamuelZengML on X · *2026-09-07* · ⚠️unverified
+  A team looks back at several generations of on-device audio releases.
+  *Key concepts:* Voice & audio
+
+<!-- resource-id: x-repost-2084754585563111444 -->
+- **[Four perspectives on in-context speech synthesis](https://x.com/NanaHou_/status/2084754585563111444)** · `Post` · @NanaHou_ on X · *2026-08-05* · ⚠️unverified
+  The post groups modern text-to-speech approaches by how they use context.
+  *Key concepts:* Voice & audio
+
+<!-- resource-id: x-repost-2059243470469185617 -->
+- **[MOSS-TTS version 1.5](https://x.com/ModelScope2022/status/2059243470469185617)** · `Post` · @ModelScope2022 on X · *2026-05-26* · ⚠️unverified
+  The post introduces an updated speech synthesis model and links to a demonstration.
+  *Key concepts:* Voice & audio
+
+<!-- resource-id: x-repost-2052033331546698209 -->
+- **[Building a first voice agent](https://x.com/manthanguptaa/status/2052033331546698209)** · `Post` · @manthanguptaa on X · *2026-05-06* · ⚠️unverified
+  An account of the difference between implementing a voice agent and speaking to it on an actual call.
+  *Key concepts:* Voice & audio
+
+### LinkedIn saved posts
+
+<!-- resource-id: linkedin-saved-7538221671024095232 -->
+- **[A 1.7B model for streaming audio decisions](https://www.linkedin.com/feed/update/urn:li:activity:7538221671024095232/)** · `Post` · LinkedIn saved · Matt Henderson · *—* · ⚠️unverified
+  The Dialog team adapts an ASR model to answer questions about an unfinished audio stream. It varies the questions and cutoff times during training and tunes the audio encoder more slowly.
+  *Key concepts:* Voice & audio
+
+<!-- resource-id: linkedin-saved-7531005036211085312 -->
+- **[TurnMoshi for dialogue turn taking](https://www.linkedin.com/feed/update/urn:li:activity:7531005036211085312/)** · `Post` · LinkedIn Saved · Sathvik Udupa · *—* · ⚠️unverified
+  The team adds probes to a full-duplex speech model, then prunes and distills it into a smaller system that predicts when a speaker will yield the floor.
+  *Key concepts:* Voice & audio
+
+<!-- resource-id: linkedin-saved-7524144787520946176 -->
+- **[Tool use in speech-to-speech models](https://www.linkedin.com/feed/update/urn:li:activity:7524144787520946176/)** · `Post` · LinkedIn Saved · Neethu Mariam Joy · *—* · ⚠️unverified
+  A review of recent speech model releases considers why calling tools during conversation is still difficult for native speech systems.
+  *Key concepts:* Voice & audio
+
+<!-- resource-id: linkedin-saved-7523483969367986177 -->
+- **[Audio decision models for voice applications](https://www.linkedin.com/feed/update/urn:li:activity:7523483969367986177/)** · `Post` · LinkedIn Saved · Hasan Jilani · *—* · ⚠️unverified
+  Specialized models can interpret conversational cues and return structured decisions independently of the main language model.
+  *Key concepts:* Voice & audio
+
+<!-- resource-id: linkedin-saved-7523963070520610816 -->
+- **[Hima ASR for Indian languages](https://www.linkedin.com/feed/update/urn:li:activity:7523963070520610816/)** · `Post` · LinkedIn Saved · Prahaladha Reddy · *—* · ⚠️unverified
+  The author introduces an open-weight speech model that supports transcription and speech-based decisions in several Indian languages.
+  *Key concepts:* Voice & audio

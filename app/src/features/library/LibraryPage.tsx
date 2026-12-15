@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Search, SlidersHorizontal, X, ArrowUpDown, LayoutGrid, Rows3, Star, CalendarDays } from "lucide-react";
 import { PageContainer, PageHeader } from "@/components/PageHeader";
 import { ResourceCard } from "@/components/ResourceCard";
@@ -9,6 +9,7 @@ import { Input, Button } from "@/components/ui/primitives";
 import { DropdownMenu, DropdownTrigger, DropdownContent, DropdownItem } from "@/components/ui/dropdown";
 import { topics, TYPES } from "@/lib/content";
 import { createResourceSearch, runResourceSearch } from "@/lib/search";
+import { reposts } from "@/lib/intake";
 import { sourceFacet, matchesSource } from "@/lib/source-facets";
 import { useResources, usePendingIds, useAddedTimestamps } from "@/hooks/publishing";
 import { useProgressMap } from "@/hooks/personal";
@@ -177,14 +178,18 @@ export function LibraryPage() {
             type="search"
             value={query}
             onChange={(event) => updateParam("q", event.target.value, true)}
-            placeholder="Search a paper, a concept, an author…"
+            placeholder="Search by title, @author or X link"
             className="h-14 bg-card pl-12 pr-4 text-base shadow-raised"
             autoComplete="off"
           />
         </div>
       </div>
 
-      <div className="mt-5 flex min-w-0 flex-wrap items-center gap-2">
+      <Link to="/sources?origin=x" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4 hover:text-primary">
+        All {reposts.length} X reposts by date or topic
+      </Link>
+
+      <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
         <label htmlFor="library-topic" className="sr-only">Filter by topic</label>
         <select
           id="library-topic"

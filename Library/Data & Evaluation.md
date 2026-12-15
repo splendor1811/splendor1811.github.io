@@ -185,3 +185,42 @@ Training data generation, expert data curation, verifiers, judges, and evaluatio
 - **[Initial Pre-Training Checkpoints for Marin “Mochi” 535B-A23B](https://openathena.ai/blog/marin-mochi-pretraining-checkpoints/)** · `Blog` · David Hall / Open Athena · *2026-11-17*
   Announces 57 intermediate checkpoints across an 18.2T-token run, including ten long-context checkpoints, for researchers studying large-model learning dynamics. The team also reports missed benchmark contamination, limits comparative eval claims, and distinguishes these raw base checkpoints from safety- or instruction-tuned assistants while explaining its artifact-release risk assessment.
   *Key concepts:* Intermediate checkpoints, Pretraining dynamics, Benchmark contamination, Open science, Release risk
+
+### X reposts
+
+<!-- resource-id: x-repost-2129294817524072924 -->
+- **[Define a good answer before evaluating a model](https://x.com/_abhishek__13/status/2129294817524072924)** · `Post` · @_abhishek__13 on X · *2026-12-06*
+  Baseten recommends writing down the conditions an answer must satisfy before building an evaluator. These criteria give people a common basis for checking examples, deciding how to grade them and comparing checkpoints.
+  *Key concepts:* Data & eval
+
+<!-- resource-id: x-repost-2127502221768372717 -->
+- **[Estimating post-training gains from perplexity](https://x.com/nrehiew_/status/2127502221768372717)** · `Post` · @nrehiew_ on X · *2026-12-01*
+  Fit benchmark scores against perplexity, then inspect how far each checkpoint falls above or below the fitted curve. The residual is proposed as a diagnostic for how much extra performance post-training unlocked.
+  *Key concepts:* Data & eval
+
+<!-- resource-id: x-repost-2122366648338547195 -->
+- **[Does a pretraining data advantage survive post-training?](https://x.com/datologyai/status/2122366648338547195)** · `Post` · @datologyai on X · *2026-11-16*
+  DatologyAI reports that the advantage of curated data survived post-training and increased with model size in its experiments. The comparison pairs model quality with pretraining compute.
+  *Key concepts:* Data & eval
+
+<!-- resource-id: x-repost-2124031636136514040 -->
+- **[Evaluating agents with Terminal-Bench](https://x.com/zainhas/status/2124031636136514040)** · `Post` · @zainhas on X · *2026-11-21*
+  A Stanford guest lecture introduces the benchmark and the challenges of evaluating agents that must complete tasks in a terminal.
+  *Key concepts:* Data & eval
+
+<!-- resource-id: x-repost-2066590807184793759 -->
+- **[A discussion of synthetic training data](https://x.com/yacinelearning/status/2066590807184793759)** · `Post` · @yacinelearning on X · *2026-06-16* · ⚠️unverified
+  A Hugging Face guest explains the role of synthetic examples in training and evaluation.
+  *Key concepts:* Data & eval
+
+### LinkedIn saved posts
+
+<!-- resource-id: linkedin-saved-7523774103225507841 -->
+- **[FinePhrase and synthetic pretraining data](https://www.linkedin.com/feed/update/urn:li:activity:7523774103225507841/)** · `Post` · LinkedIn Saved · Joel Niklaus’ post · *—* · ⚠️unverified
+  The slides explain how the team rewrote web pages in many ways to build a 486-billion-token synthetic dataset for pretraining.
+  *Key concepts:* Data & eval
+
+<!-- resource-id: linkedin-saved-7523380490968551424 -->
+- **[Langfuse’s evaluation setup for chat agents](https://www.linkedin.com/feed/update/urn:li:activity:7523380490968551424/)** · `Post` · LinkedIn Saved · Langfuse · *—* · ⚠️unverified
+  The team shares reusable parts of its production evaluation process and explains which checks need to be specific to the application.
+  *Key concepts:* Data & eval

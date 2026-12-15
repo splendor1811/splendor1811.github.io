@@ -217,3 +217,95 @@ ZeRO and FSDP reduce per-device memory by partitioning model states instead of r
 - **[AI Performance Engineering: From GPU Kernels to LLM Inference](https://www.amazon.com/dp/B0H4X6QWR1?lv=shuf&bestFormat=true&social_share=cm_sw_r_ffobk_cp_ud_dp_KY3HMTANZRM7X98P6TAY&channelId=704&ref_=cm_sw_r_ffobk_cp_ud_dp_KY3HMTANZRM7X98P6TAY&plpRedirect=mhFallback)** · `Blog` · Srinivasa Rao Bittla / LinkedIn · *2026-08-09* · ⚠️unverified
   Saved by the owner from a LinkedIn post by Srinivasa Rao Bittla. The post exposed 2 source links; the first is used above; the LinkedIn permalink is retained in provenance.
   *Key concepts:* Distributed training, LinkedIn saved post
+
+### X reposts
+
+<!-- resource-id: x-repost-2130027197356511616 -->
+- **[Choosing a parallelism plan for Kimi K3](https://x.com/anijain2305/status/2130027197356511616)** · `Post` · @anijain2305 on X · *2026-12-08*
+  The TorchTitan team filters out configurations that cannot fit in memory, accounts for activation storage and estimates time per step. The analysis includes slowdowns from communication competing with computation.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2130185633411006794 -->
+- **[A TorchTitan systems reading recommendation](https://x.com/jino_rohit/status/2130185633411006794)** · `Post` · @jino_rohit on X · *2026-12-08* · ⚠️unverified
+  The author recommends a technical article from the TorchTitan team. The short post leaves the specific technique to the linked discussion.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2126714970557821292 -->
+- **[What teams learn between large training runs](https://x.com/zhang_benita/status/2126714970557821292)** · `Post` · @zhang_benita on X · *2026-11-28*
+  Yikang Shen discusses how teams learn to improve convergence, reliability and data quality. The interview explains why the experience of earlier runs matters as clusters grow.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2127484755746902284 -->
+- **[Distributed ML Systems from the hardware up](https://x.com/yangzhouy/status/2127484755746902284)** · `Post` · @yangzhouy on X · *2026-12-01*
+  Yang Zhou’s course connects accelerator memory and interconnects to collectives, parallel training and kernel fusion. The final lessons compare the design choices behind different accelerators.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2118975791702675608 -->
+- **[Weekly readings on MoE training and agent tooling](https://x.com/ariG23498/status/2118975791702675608)** · `Post` · @ariG23498 on X · *2026-11-07*
+  A roundup connects the Hugging Face MoE training handbook with work on training adapters across different agent harnesses.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2118412817116369254 -->
+- **[The MoE Training Handbook](https://x.com/Nouamanetazi/status/2118412817116369254)** · `Post` · @Nouamanetazi on X · *2026-11-06*
+  The authors organize their mixture-of-experts training experience into a guide covering performance profiling, optimization and large cluster runs.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2111327145784213716 -->
+- **[Distributed systems and data structures at MIT](https://x.com/vivekgalatage/status/2111327145784213716)** · `Post` · @vivekgalatage on X · *2026-10-17* · ⚠️unverified
+  A discussion of the Google File System leads to two MIT courses on distributed systems and advanced data structures.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2107356700965793815 -->
+- **[Scaling pretraining to 768 B200 GPUs](https://x.com/hmdolatabadi/status/2107356700965793815)** · `Post` · @hmdolatabadi on X · *2026-10-06* · ⚠️unverified
+  The post highlights profiling plots that explain how a large training run was scaled.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2100283184164274369 -->
+- **[Scheduling a shared GPU pool](https://x.com/RedHat_AI/status/2100283184164274369)** · `Post` · @RedHat_AI on X · *2026-09-17* · ⚠️unverified
+  A discussion of how different arrival patterns affect multiple teams competing for accelerator capacity.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2095542345324249197 -->
+- **[MIT’s distributed systems course](https://x.com/MIT_CSAIL/status/2095542345324249197)** · `Post` · @MIT_CSAIL on X · *2026-09-03* · ⚠️unverified
+  A free course on building reliable systems that run across multiple machines.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2092810962474500150 -->
+- **[NVIDIA AI infrastructure and operations course](https://x.com/DanKornas/status/2092810962474500150)** · `Post` · @DanKornas on X · *2026-08-27* · ⚠️unverified
+  An exam preparation course covers the systems and operations behind accelerator deployments.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2090918065634684997 -->
+- **[Following the open Marin 535B training run](https://x.com/percyliang/status/2090918065634684997)** · `Post` · @percyliang on X · *2026-08-22* · ⚠️unverified
+  The release points readers to the artifacts and decisions behind an ongoing training run.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2077075070233846125 -->
+- **[Collective communication in TPU and GPU clusters](https://x.com/gordic_aleksa/status/2077075070233846125)** · `Post` · @gordic_aleksa on X · *2026-07-14* · ⚠️unverified
+  A technical post examines how devices exchange data during distributed computation.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2076337674122629351 -->
+- **[Training reasoning models over the internet](https://x.com/h100envy/status/2076337674122629351)** · `Post` · @h100envy on X · *2026-07-12* · ⚠️unverified
+  Prime Intellect engineers discuss coordinating model training across geographically separated machines.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2069358241692398047 -->
+- **[A systems reading recommendation](https://x.com/neural_avb/status/2069358241692398047)** · `Post` · @neural_avb on X · *2026-06-23* · ⚠️unverified
+  The author recommends the attached material to infrastructure engineers.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2064536708180562003 -->
+- **[Distributed training, part one](https://x.com/ickma2311/status/2064536708180562003)** · `Post` · @ickma2311 on X · *2026-06-10* · ⚠️unverified
+  Lecture 19 of Efficient AI introduces how to spread the work of training across devices.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2061822062273183846 -->
+- **[Distributed training fundamentals](https://x.com/nrehiew_/status/2061822062273183846)** · `Post` · @nrehiew_ on X · *2026-06-02* · ⚠️unverified
+  A recorded talk introduces the basic ideas behind training across machines.
+  *Key concepts:* Distributed
+
+<!-- resource-id: x-repost-2049551656816439604 -->
+- **[Reasoning about model training and serving costs](https://x.com/dwarkesh_sp/status/2049551656816439604)** · `Post` · @dwarkesh_sp on X · *2026-04-30* · ⚠️unverified
+  Reiner Pope uses blackboard calculations to infer how large training and inference systems work.
+  *Key concepts:* Distributed

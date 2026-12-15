@@ -386,3 +386,212 @@ Curated resources for going deep on GPU programming — from CUDA fundamentals a
 - **[Jeff Dean & Gemini team QA at NeurIPS ‘25](https://gdymind.com/2025/03/28/vllm-P-D-disaggregation/)** · `Blog` · Huibing Dong / LinkedIn · *2026-08-02* · ⚠️unverified
   Saved by the owner from a LinkedIn post by Huibing Dong. The post exposed 29 source links; the first is used above; the LinkedIn permalink is retained in provenance.
   *Key concepts:* GPU and kernels, LinkedIn saved post
+
+### X reposts
+
+<!-- resource-id: x-repost-2130072231011344743 -->
+- **[A primer on GPUs and kernel optimization](https://x.com/itsnamgyu/status/2130072231011344743)** · `Post` · @itsnamgyu on X · *2026-12-08*
+  This reading recommendation points to the first part of a series on GPU execution and writing more efficient kernels.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2122775083156635735 -->
+- **[CUDA for LLMs in print](https://x.com/elliotarledge/status/2122775083156635735)** · `Post` · @elliotarledge on X · *2026-11-18*
+  Elliot Arledge announces the completed print edition of a GPU programming book previously released in draft form as CUDA for Deep Learning.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2113049248866722298 -->
+- **[Making CUDA less overwhelming](https://x.com/goyal__pramod/status/2113049248866722298)** · `Post` · @goyal__pramod on X · *2026-10-22* · ⚠️unverified
+  The author recommends a practical introduction for readers learning how CUDA programs run on a GPU.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2111897764812775900 -->
+- **[Four free ways to start learning CUDA](https://x.com/techNmak/status/2111897764812775900)** · `Post` · @techNmak on X · *2026-10-19* · ⚠️unverified
+  A learning list for GPU programming begins with NVIDIA’s modern CUDA C++ material and points readers toward additional practice.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2103923124903493746 -->
+- **[Personal notes on GPUs and CUDA](https://x.com/elliotarledge/status/2103923124903493746)** · `Post` · @elliotarledge on X · *2026-09-27* · ⚠️unverified
+  The quoted author collects lessons from studying GPU programming.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2103206432132800840 -->
+- **[Basic facts about GPUs](https://x.com/goyal__pramod/status/2103206432132800840)** · `Post` · @goyal__pramod on X · *2026-09-25* · ⚠️unverified
+  A recommended introduction to how graphics processors work and what performance optimization involves.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2099033517640609990 -->
+- **[Understanding GPU utilization](https://x.com/techNmak/status/2099033517640609990)** · `Post` · @techNmak on X · *2026-09-13* · ⚠️unverified
+  The author reflects on what utilization measurements do and do not reveal about a workload.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2098749036492706111 -->
+- **[The Jalapeño inference accelerator](https://x.com/siliconcodesign/status/2098749036492706111)** · `Post` · @siliconcodesign on X · *2026-09-12* · ⚠️unverified
+  A systems architecture overview of the proposed accelerator and its role in inference.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2098057360908685358 -->
+- **[FlashAttention and the cost of memory traffic](https://x.com/techNmak/status/2098057360908685358)** · `Post` · @techNmak on X · *2026-09-10* · ⚠️unverified
+  An example shows why counting arithmetic operations can miss the benefit of reducing memory transfers.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2097149853499588971 -->
+- **[What is a GPU kernel?](https://x.com/liao_lucas/status/2097149853499588971)** · `Post` · @liao_lucas on X · *2026-09-08* · ⚠️unverified
+  A guide for readers encountering kernel programming through inference engineering.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2081762065392541951 -->
+- **[Comparing GPU capacity with GPT-2](https://x.com/waterloo_intern/status/2081762065392541951)** · `Post` · @waterloo_intern on X · *2026-07-27* · ⚠️unverified
+  The author uses the size of the original GPT-2 as a scale for modern accelerator memory.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2095355561131020364 -->
+- **[DeepSeek-V3 from roofline to reality](https://x.com/jino_rohit/status/2095355561131020364)** · `Post` · @jino_rohit on X · *2026-09-03* · ⚠️unverified
+  A recommended series applies roofline analysis to the bottlenecks of DeepSeek-V3.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2088686659474759774 -->
+- **[The H100 in Modal’s GPU glossary](https://x.com/kylejeong/status/2088686659474759774)** · `Post` · @kylejeong on X · *2026-08-16* · ⚠️unverified
+  The glossary uses the H100 to introduce accelerator hardware and programming concepts.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2074912810803560497 -->
+- **[Optimizing a QR kernel with Codex](https://x.com/dejavucoder/status/2074912810803560497)** · `Post` · @dejavucoder on X · *2026-07-09* · ⚠️unverified
+  A GPU Mode competitor documents an automated search for faster implementations and compares the result with a baseline.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2086442755748970889 -->
+- **[Experiments with automated kernel writing](https://x.com/maharshii/status/2086442755748970889)** · `Post` · @maharshii on X · *2026-08-09* · ⚠️unverified
+  The author tests how much of the work of writing GPU kernels can be delegated to language models.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2086445823014150633 -->
+- **[Why kernels are a useful test of coding models](https://x.com/maharshii/status/2086445823014150633)** · `Post` · @maharshii on X · *2026-08-09* · ⚠️unverified
+  Outputs can be checked for correctness and timed, providing direct feedback on a generated implementation.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2084628146004140485 -->
+- **[A GPU fundamentals playlist](https://x.com/vivekgalatage/status/2084628146004140485)** · `Post` · @vivekgalatage on X · *2026-08-04* · ⚠️unverified
+  A collection of videos expands on an introductory explanation of GPU execution.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2084052024812069175 -->
+- **[An unusually long PTX instruction](https://x.com/levidiamode/status/2084052024812069175)** · `Post` · @levidiamode on X · *2026-08-03* · ⚠️unverified
+  A GPU programming diary uses an extreme instruction as a way to explore NVIDIA’s low-level language.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2083562354395287789 -->
+- **[Modal’s illustrated GPU glossary](https://x.com/vivekgalatage/status/2083562354395287789)** · `Post` · @vivekgalatage on X · *2026-08-01* · ⚠️unverified
+  A recommendation for a reference covering hardware and GPU programming vocabulary.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2082908642928402558 -->
+- **[Prebuilt Python packages for GPU workloads](https://x.com/charliermarsh/status/2082908642928402558)** · `Post` · @charliermarsh on X · *2026-07-31* · ⚠️unverified
+  Astral explains how publishing binary wheels can spare users from compiling GPU extensions locally.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2083099085213778022 -->
+- **[Choosing the right abstraction for GPU kernels](https://x.com/maharshii/status/2083099085213778022)** · `Post` · @maharshii on X · *2026-07-31* · ⚠️unverified
+  The author evaluates CuTeDSL as a way to express low-level work while retaining control of GPU execution.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2081229434779279788 -->
+- **[Modular’s engineering handbook](https://x.com/junupark_/status/2081229434779279788)** · `Post` · @junupark_ on X · *2026-07-26* · ⚠️unverified
+  The author points readers to Modular’s technical reference site.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2080691511499575537 -->
+- **[Understanding tensor cores through video](https://x.com/MadanKhd/status/2080691511499575537)** · `Post` · @MadanKhd on X · *2026-07-24* · ⚠️unverified
+  A recommendation for a visual introduction to the hardware used in matrix operations.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2080330599928099177 -->
+- **[CUDA Graphs in three videos](https://x.com/mohitwt_/status/2080330599928099177)** · `Post` · @mohitwt_ on X · *2026-07-23* · ⚠️unverified
+  A series explains how to record and replay GPU operations.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2078476129921384804 -->
+- **[A hands-on guide to a first CUDA kernel](https://x.com/v0xium/status/2078476129921384804)** · `Post` · @v0xium on X · *2026-07-18* · ⚠️unverified
+  The post recommends implementing each example as a way to learn how kernels work.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2077412145776496994 -->
+- **[A starting point for AI kernels](https://x.com/TheAhmadOsman/status/2077412145776496994)** · `Post` · @TheAhmadOsman on X · *2026-07-15* · ⚠️unverified
+  The author recommends an introductory resource for understanding kernels used in AI workloads.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2076394873054535898 -->
+- **[Batched QR decomposition on GPUs](https://x.com/Michael_J_Lutz/status/2076394873054535898)** · `Post` · @Michael_J_Lutz on X · *2026-07-13* · ⚠️unverified
+  A competition entry illustrates the optimization decisions behind a high-ranking QR kernel.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2076536322878238902 -->
+- **[From Python to a torch.fx graph](https://x.com/jino_rohit/status/2076536322878238902)** · `Post` · @jino_rohit on X · *2026-07-13* · ⚠️unverified
+  The series explores tracing Python operations into a representation that tools can inspect and transform.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2075863249996915106 -->
+- **[How a GPU schedules work](https://x.com/mike64_t/status/2075863249996915106)** · `Post` · @mike64_t on X · *2026-07-11* · ⚠️unverified
+  The recommended article examines the execution constraints that make some workloads much easier for hardware to run.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2074100161220051321 -->
+- **[Directions in deep learning hardware](https://x.com/vivekgalatage/status/2074100161220051321)** · `Post` · @vivekgalatage on X · *2026-07-06* · ⚠️unverified
+  Bill Dally’s Georgia Tech lecture considers how accelerator design responds to deep learning workloads.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2073984427571687583 -->
+- **[A roadmap for learning CUDA](https://x.com/Ajith532542840/status/2073984427571687583)** · `Post` · @Ajith532542840 on X · *2026-07-06* · ⚠️unverified
+  The author shares a sequence of exercises that build GPU programming skills through practice.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2073244967187927516 -->
+- **[Understanding latency hiding on GPUs](https://x.com/vivekgalatage/status/2073244967187927516)** · `Post` · @vivekgalatage on X · *2026-07-04* · ⚠️unverified
+  Vasily Volkov’s Berkeley report explores how parallel work can cover the cost of waiting for memory.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2072779312277950774 -->
+- **[A study path for AI systems engineering](https://x.com/0x0SojalSec/status/2072779312277950774)** · `Post` · @0x0SojalSec on X · *2026-07-03* · ⚠️unverified
+  The post assembles freely available material on GPU engineering and AI systems.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2072814573753975266 -->
+- **[A model-generated megakernel submission](https://x.com/elliotarledge/status/2072814573753975266)** · `Post` · @elliotarledge on X · *2026-07-03* · ⚠️unverified
+  The author reports a coding model’s performance on a kernel competition submission.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2072711084327284980 -->
+- **[Implementing fast attention for TensorRT-LLM](https://x.com/h100envy/status/2072711084327284980)** · `Post` · @h100envy on X · *2026-07-02* · ⚠️unverified
+  An engineer discusses the implementation choices behind production attention kernels.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2071247270423720193 -->
+- **[Learning CUDA with LeetCUDA](https://x.com/Jolyne_AI/status/2071247270423720193)** · `Post` · @Jolyne_AI on X · *2026-06-28* · ⚠️unverified
+  An open repository offers a sequence of GPU programming exercises from basic to advanced.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2057932592901755242 -->
+- **[Cerebras wafer-scale hardware](https://x.com/elliotarledge/status/2057932592901755242)** · `Post` · @elliotarledge on X · *2026-05-23* · ⚠️unverified
+  A co-founder compares the design of the wafer-scale engine with GPU systems.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2057857033659937220 -->
+- **[How chips work from logic gates up](https://x.com/dwarkesh_sp/status/2057857033659937220)** · `Post` · @dwarkesh_sp on X · *2026-05-22* · ⚠️unverified
+  Reiner Pope’s blackboard lecture connects basic digital circuits to GPUs, TPUs and FPGAs.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2052348407650668730 -->
+- **[Matrix multiplication in CUDA](https://x.com/jino_rohit/status/2052348407650668730)** · `Post` · @jino_rohit on X · *2026-05-07* · ⚠️unverified
+  A recommended tutorial focuses on the implementation of matrix multiplication on GPUs.
+  *Key concepts:* GPU/CUDA
+
+<!-- resource-id: x-repost-2042186384774148308 -->
+- **[CUDA programming on H100s](https://x.com/_PrateekShukla_/status/2042186384774148308)** · `Post` · @_PrateekShukla_ on X · *2026-04-09* · ⚠️unverified
+  A free ten-lesson course covers programming NVIDIA’s Hopper accelerators.
+  *Key concepts:* GPU/CUDA
+
+### LinkedIn saved posts
+
+<!-- resource-id: linkedin-saved-7527774235935744001 -->
+- **[Porting FlashAttention from Triton to CuTe DSL](https://www.linkedin.com/feed/update/urn:li:activity:7527774235935744001/)** · `Post` · LinkedIn Saved · Lewis Won · *—* · ⚠️unverified
+  A direct port loses performance. The author restores optimizations one at a time, starting with a shared-memory layout that reduces bank conflicts.
+  *Key concepts:* GPU/CUDA

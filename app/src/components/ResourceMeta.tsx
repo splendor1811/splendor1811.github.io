@@ -1,10 +1,11 @@
-import { Star, Repeat, AlertTriangle, FileText, ScrollText, Video, GraduationCap, BookMarked, Github, Newspaper } from "lucide-react";
+import { Star, Repeat, AlertTriangle, FileText, ScrollText, Video, GraduationCap, BookMarked, Github, Newspaper, MessageSquareText } from "lucide-react";
 import type { Resource, ResourceType } from "@/data/schema";
 import { Tooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 export const TYPE_STYLE: Record<ResourceType, { color: string; icon: typeof Star }> = {
   Blog: { color: "#7C8CFF", icon: FileText },
+  Post: { color: "#65D5BD", icon: MessageSquareText },
   Paper: { color: "#F5A97F", icon: ScrollText },
   Video: { color: "#FB7185", icon: Video },
   Course: { color: "#4ADE9E", icon: GraduationCap },
